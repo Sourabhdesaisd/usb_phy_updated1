@@ -35,4 +35,4 @@ cdr_unit:
 	./check_log.sh cdr_unit.log CDR_V8_UNIT_PASS
 
 clean:
-	rm -rf xcelium.d xrun.log xrun.history xrun.key waves.shm
+	rm -rf xcelium.d *.log *.history xrun.key 

@@ -11,7 +11,10 @@ package usb_tb_pkg;
   `include "usb_scoreboard.sv"
   `include "usb_coverage.sv"
   `include "usb_env.sv"
+ 
   `include "usb_tests.sv"
+  `include "usb_random_packet_sequences.sv"
+  
   `include "usb_fault_tests.sv"
   `include "usb_matrix_tests.sv"
   `include "usb_recovery_tests.sv"

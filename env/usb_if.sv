@@ -14,4 +14,6 @@ interface usb_if(input logic clk);
   // PHY-01 observation taps, driven in top_tb.
   logic [31:0] phy01_eb_level;
   logic [1:0]  phy01_selected_speed;
+
+  logic loopback_enable;
 endinterface

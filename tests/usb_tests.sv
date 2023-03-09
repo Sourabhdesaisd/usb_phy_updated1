@@ -1234,3 +1234,77 @@ class usb_phy_rx_elastic_flow_test extends usb_base_test;
     phase.drop_objection(this);
   endtask
 endclass
+
+
+class usb_phy_tx_rx_loopback_test extends usb_base_test;
+
+  `uvm_component_utils(usb_phy_tx_rx_loopback_test)
+
+  function new(string n, uvm_component p);
+    super.new(n,p);
+  endfunction
+
+  task run_phase(uvm_phase phase);
+
+    usb_packet p;
+    int timeout;
+
+    phase.raise_objection(this);
+
+    initialize();
+
+    // Enable DUT TX-to-RX loopback
+    vif.loopback_enable = 1'b1;
+
+    repeat(10)
+      @(negedge vif.clk);
+
+    `uvm_info("LOOPBACK",
+      "TX-to-RX loopback enabled",
+      UVM_LOW
+    )
+
+    // Only provide data to the TX side
+    p = packet(8'h55);
+
+    // Register same TX input as expected RX output
+    env.scb.expect_loopback_rx(p);
+
+    // Drive only DUT TX
+    send_tx(p);
+
+    // Wait until the RX monitor receives the packet
+    timeout = 0;
+
+    while(env.scb.rx_observed.size() < 1 &&
+          timeout < 100000) begin
+
+      @(posedge vif.clk);
+      timeout++;
+
+    end
+
+    if(env.scb.rx_observed.size() != 1) begin
+
+      `uvm_error("LOOPBACK_RX_TIMEOUT",
+        "DUT RX did not receive the transmitted TX packet"
+      )
+
+    end
+    else begin
+
+      `uvm_info("LOOPBACK",
+        "RX packet successfully observed",
+        UVM_LOW
+      )
+
+    end
+
+    // Disable loopback after RX completes
+    vif.loopback_enable = 1'b0;
+
+    phase.drop_objection(this);
+
+  endtask
+
+endclass

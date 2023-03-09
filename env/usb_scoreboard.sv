@@ -87,4 +87,34 @@ class usb_scoreboard extends uvm_scoreboard;
       end
     end
   endfunction
+
+
+  function void expect_loopback_rx(usb_packet p);
+
+  usb_packet expected;
+
+  expected = usb_packet::type_id::create(
+      "loopback_expected_rx"
+  );
+
+  expected.speed = p.speed;
+  expected.sof   = p.sof;
+
+  foreach(p.data[i])
+    expected.data.push_back(p.data[i]);
+
+  rx_expected.push_back(expected);
+
+  expected_rx++;
+
+  `uvm_info("LOOPBACK_EXPECT",
+    $sformatf(
+      "Expected RX packet registered from TX input, bytes=%0d",
+      expected.data.size()
+    ),
+    UVM_MEDIUM
+  )
+
+endfunction
+
 endclass

@@ -1,0 +1,374 @@
+# SimVision Command Script (Fri Dec 04 02:28:23 AM IST 2026)
+#
+# Version 20.09.s009
+#
+# You can restore this configuration with:
+#
+#     simvision -input /home/sgeuser8/Desktop/usb_phy_updated/sim/phy_simvision.svcf
+#
+
+
+#
+# Preferences
+#
+preferences set toolbar-Standard-WatchWindow {
+  usual
+  shown 0
+}
+preferences set plugin-enable-svdatabrowser-new 1
+preferences set toolbar-CursorControl-WaveWindow {
+  usual
+  position -anchor e
+}
+preferences set toolbar-Windows-WatchWindow {
+  usual
+  shown 0
+}
+preferences set toolbar-txe_waveform_toggle-WaveWindow {
+  usual
+  position -pos 1
+}
+preferences set plugin-enable-groupscope 0
+preferences set plugin-enable-interleaveandcompare 0
+preferences set plugin-enable-waveformfrequencyplot 0
+preferences set toolbar-SimControl-WatchWindow {
+  usual
+  shown 0
+}
+preferences set toolbar-Windows-WaveWindow {
+  usual
+  position -pos 2
+}
+preferences set toolbar-TimeSearch-WatchWindow {
+  usual
+  shown 0
+}
+
+#
+# Databases
+#
+database require wave -search {
+	./wave.shm/wave.trn
+	/home/sgeuser8/Desktop/usb_phy_updated/sim/wave.shm/wave.trn
+}
+#
+# Groups
+#
+catch {group new -name TX_IN -overlay 0}
+catch {group new -name TX_OUT -overlay 0}
+catch {group new -name TX_OUTPUT -overlay 0}
+catch {group new -name RX_IN -overlay 0}
+catch {group new -name RX_OUT -overlay 0}
+catch {group new -name CDR_IN -overlay 0}
+catch {group new -name CDR_OUT -overlay 0}
+catch {group new -name TOP -overlay 0}
+catch {group new -name PISO -overlay 0}
+catch {group new -name BIT_STUFFER -overlay 0}
+catch {group new -name NRZI -overlay 0}
+catch {group new -name LINE_STATE -overlay 0}
+catch {group new -name EOP -overlay 0}
+catch {group new -name MUX -overlay 0}
+group using TX_IN
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_tx.clk  \
+     wave::top_tb.dut.dut_tx.sie_clk_en  \
+     wave::top_tb.unused_sie_clk  \
+     wave::top_tb.dut.dut_tx.rst_n  \
+     {wave::top_tb.dut.dut_tx.sie_data[7:0]}  \
+     wave::top_tb.dut.dut_tx.sie_sop  \
+     wave::top_tb.dut.dut_tx.sie_eop  \
+     wave::top_tb.dut.dut_tx.sie_valid  \
+     wave::top_tb.dut.dut_tx.sof_packet  \
+     {wave::top_tb.dut.dut_tx.usb_speed[1:0]}  \
+    {### cdivider}
+group using TX_OUT
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_tx.tx_valid  \
+     wave::top_tb.dut.dut_tx.sie_ready  \
+     wave::top_tb.dut.dut_tx.dp  \
+     wave::top_tb.dut.dut_tx.dm 
+group using TX_OUTPUT
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_tx.dp  \
+     wave::top_tb.dut.dut_tx.dm  \
+     wave::top_tb.dut.dut_tx.sie_ready  \
+     wave::top_tb.dut.dut_tx.tx_valid 
+group using RX_IN
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     {wave::top_tb.dut.dut_rx.usb_speed[1:0]}  \
+     wave::top_tb.dut.dut_rx.sample_valid  \
+     wave::top_tb.dut.dut_rx.d_minus  \
+     wave::top_tb.dut.dut_rx.d_plus 
+group using RX_OUT
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     {wave::top_tb.dut.dut_rx.DataOut[7:0]}  \
+     {wave::top_tb.dut.dut_rx.LineState[1:0]}  \
+     wave::top_tb.dut.dut_rx.rx_eop  \
+     wave::top_tb.dut.dut_rx.rx_sop  \
+     wave::top_tb.dut.dut_rx.RxValid  \
+     wave::top_tb.dut.dut_rx.RxActive  \
+     wave::top_tb.dut.dut_rx.RxError  \
+     wave::top_tb.dut.dut_rx.rx_align_err  \
+     wave::top_tb.dut.dut_rx.rx_bus_reset  \
+     wave::top_tb.dut.dut_rx.rx_line_err  \
+     wave::top_tb.dut.dut_rx.rx_stuff_err  \
+     wave::top_tb.dut.dut_rx.rx_sync_err 
+group using CDR_IN
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     {wave::top_tb.dut.dut_cdr.speed[1:0]}  \
+     wave::top_tb.dut.dut_cdr.dm  \
+     wave::top_tb.dut.dut_cdr.dp 
+group using CDR_OUT
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_cdr.dp_out  \
+     wave::top_tb.dut.dut_cdr.dm_out 
+group using TOP
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.analog_d_minus  \
+     wave::top_tb.dut.analog_d_plus  \
+     {wave::top_tb.dut.DataOut[7:0]}  \
+     wave::top_tb.dut.RxValid  \
+     wave::top_tb.dut.RxActive 
+group using PISO
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_tx.u_piso.clk  \
+     wave::top_tb.dut.dut_tx.u_piso.rst_n  \
+     wave::top_tb.dut.dut_tx.u_piso.bit_tick  \
+     {wave::top_tb.dut.dut_tx.u_piso.fifo_data[7:0]}  \
+     wave::top_tb.dut.dut_tx.u_piso.fifo_sop  \
+     wave::top_tb.dut.dut_tx.u_piso.fifo_eop  \
+     wave::top_tb.dut.dut_tx.u_piso.fifo_valid  \
+     wave::top_tb.dut.dut_tx.u_piso.eop_done  \
+     wave::top_tb.dut.dut_tx.u_piso.stuff_ready  \
+     {wave::top_tb.dut.dut_tx.u_piso.usb_speed[1:0]}  \
+     wave::top_tb.dut.dut_tx.u_piso.serial_out  \
+     wave::top_tb.dut.dut_tx.u_piso.busy  \
+     wave::top_tb.dut.dut_tx.u_piso.serial_last  \
+     wave::top_tb.dut.dut_tx.u_piso.serial_nostuff  \
+     wave::top_tb.dut.dut_tx.u_piso.serial_sop  \
+     wave::top_tb.dut.dut_tx.u_piso.serial_valid  \
+     wave::top_tb.dut.dut_tx.u_piso.underrun 
+group using BIT_STUFFER
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_tx.u_stuffer.clk  \
+     wave::top_tb.dut.dut_tx.u_stuffer.rst_n  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_in  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_in_last  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_in_nostuff  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_in_sop  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_in_valid  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_tick  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_out  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_in_ready  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_out_last  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_out_sop  \
+     wave::top_tb.dut.dut_tx.u_stuffer.bit_out_valid 
+group using NRZI
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_tx.u_nrzi.clk  \
+     wave::top_tb.dut.dut_tx.u_nrzi.rst_n  \
+     wave::top_tb.dut.dut_tx.u_nrzi.bit_in  \
+     wave::top_tb.dut.dut_tx.u_nrzi.bit_in_last  \
+     wave::top_tb.dut.dut_tx.u_nrzi.bit_in_sop  \
+     wave::top_tb.dut.dut_tx.u_nrzi.bit_in_valid  \
+     wave::top_tb.dut.dut_tx.u_nrzi.bit_tick  \
+     wave::top_tb.dut.dut_tx.u_nrzi.nrzi_out  \
+     wave::top_tb.dut.dut_tx.u_nrzi.nrzi_out_last  \
+     wave::top_tb.dut.dut_tx.u_nrzi.nrzi_out_valid 
+group using LINE_STATE
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_tx.u_line_conv.nrzi_bit  \
+     wave::top_tb.dut.dut_tx.u_line_conv.nrzi_valid  \
+     {wave::top_tb.dut.dut_tx.u_line_conv.usb_speed[1:0]}  \
+     {wave::top_tb.dut.dut_tx.u_line_conv.line_state[1:0]}  \
+     wave::top_tb.dut.dut_tx.u_line_conv.line_valid 
+group using EOP
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     wave::top_tb.dut.dut_tx.u_eop.clk  \
+     wave::top_tb.dut.dut_tx.u_eop.rst_n  \
+     wave::top_tb.dut.dut_tx.u_eop.bit_tick  \
+     wave::top_tb.dut.dut_tx.u_eop.eop_start  \
+     wave::top_tb.dut.dut_tx.u_eop.last_nrzi_state  \
+     wave::top_tb.dut.dut_tx.u_eop.sof_packet  \
+     {wave::top_tb.dut.dut_tx.u_eop.usb_speed[1:0]}  \
+     wave::top_tb.dut.dut_tx.u_eop.busy  \
+     wave::top_tb.dut.dut_tx.u_eop.eop_done  \
+     {wave::top_tb.dut.dut_tx.u_eop.eop_line_state[1:0]}  \
+     wave::top_tb.dut.dut_tx.u_eop.eop_valid 
+group using MUX
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+     {wave::top_tb.dut.dut_tx.u_mux.data_line_state[1:0]}  \
+     wave::top_tb.dut.dut_tx.u_mux.data_valid  \
+     {wave::top_tb.dut.dut_tx.u_mux.eop_line_state[1:0]}  \
+     wave::top_tb.dut.dut_tx.u_mux.eop_valid  \
+     {wave::top_tb.dut.dut_tx.u_mux.usb_speed[1:0]}  \
+     {wave::top_tb.dut.dut_tx.u_mux.tx_line_state[1:0]}  \
+     wave::top_tb.dut.dut_tx.u_mux.tx_valid 
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+#
+# Waveform windows
+#
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1366x665+-1+27}] != ""} {
+    window geometry "Waveform 1" 1366x665+-1+27
+}
+window target "Waveform 1" on
+waveform using {Waveform 1}
+waveform sidebar select designbrowser
+waveform set \
+    -primarycursor TimeA \
+    -signalnames name \
+    -signalwidth 175 \
+    -units ns \
+    -valuewidth 75
+waveform baseline set -time 0
+
+
+set groupId0 [waveform add -groups TX_IN]
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups TX_OUTPUT]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups RX_IN]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups RX_OUT]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups CDR_IN]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups CDR_OUT]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups TOP]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups PISO]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups BIT_STUFFER]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups NRZI]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups LINE_STATE]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups EOP]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+
+set groupId0 [waveform add -groups MUX]
+waveform hierarchy collapse $groupId0
+
+set id [waveform add -cdivider divider]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dut_tx.dm
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dut_tx.dp
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dut_tx.tx_valid
+	} ]
+
+waveform xview limits 10093346.431058ns 10093450.387411ns
+
+#
+# Waveform Window Links
+#
+
+#
+# Layout selection
+#
+
