@@ -350,66 +350,178 @@ class usb_random_packet_seq extends uvm_sequence #(usb_packet);
   speed_t speed = FS;
   int unsigned packet_count = 50;
   bit drive_external_peer = 1'b0;
+  bit random_speed_each_packet = 1'b0;
   virtual usb_if vif;
   int unsigned packet_kind_count[12];
+  int unsigned packet_speed_kind_count[3][12];
 
   function new(string name = "usb_random_packet_seq");
     super.new(name);
   endfunction
 
-  task body();
+  // This project has a 480 MHz PHY clock. Change speed only after all TX/RX
+  // activity has drained. HS idle is represented by SE0 at this digital CDR
+  // boundary; FS J=10 and LS J=01.
+  task set_speed_when_bus_idle(input speed_t next_speed);
+    int unsigned watchdog;
+    int unsigned settle_clks;
+
+    watchdog = 0;
+    while (!((vif.tx_valid   === 1'b0) &&
+             (vif.sie_valid  === 1'b0) &&
+             (vif.rx_active  === 1'b0) &&
+             (vif.rx_valid   === 1'b0))) begin
+      @(negedge vif.clk);
+      watchdog++;
+      if (watchdog > 1000000)
+        `uvm_fatal("USB_RAND_SPEED_IDLE",
+          $sformatf("Bus did not become idle before speed change to %0d",next_speed))
+    end
+
+    repeat (8) @(negedge vif.clk);
+    if (!((vif.tx_valid  === 1'b0) &&
+          (vif.sie_valid === 1'b0) &&
+          (vif.rx_active === 1'b0) &&
+          (vif.rx_valid  === 1'b0)))
+      `uvm_fatal("USB_RAND_SPEED_RACE","TX/RX became active at speed-change boundary")
+
+    vif.speed = next_speed;
+    case (next_speed)
+      HS: {vif.analog_dp,vif.analog_dm} = 2'b00;
+      FS: {vif.analog_dp,vif.analog_dm} = 2'b10;
+      LS: {vif.analog_dp,vif.analog_dm} = 2'b01;
+      default: `uvm_fatal("USB_RAND_SPEED","Invalid speed enum")
+    endcase
+    // Give the CDR/RX line-state logic a full eight bit-times at the new
+    // selected rate with the new idle polarity before the next packet starts.
+    settle_clks = usb_model::clocks_per_bit(next_speed) * 8;
+    repeat (settle_clks) @(negedge vif.clk);
+    if (!((vif.tx_valid  === 1'b0) &&
+          (vif.sie_valid === 1'b0)))
+      `uvm_fatal("USB_RAND_SPEED_SETTLE", "TX became active during speed settle interval")
+    speed = next_speed;
+  endtask
+
+  task send_packet_kind(input speed_t packet_speed,
+                        input usb_pkt_kind_e selected_kind,
+                        input int unsigned packet_index);
     usb_packet p;
+    int unsigned cpb;
+
+    if (random_speed_each_packet)
+      set_speed_when_bus_idle(packet_speed);
+    else begin
+      if (vif.speed !== packet_speed)
+        `uvm_fatal("USB_RAND_SPEED_FIXED","Fixed-speed sequence and interface speed differ")
+      speed = packet_speed;
+    end
+
+    p = usb_random_packet_factory::make_random_packet(packet_speed,selected_kind);
+    start_item(p);
+    finish_item(p);
+
+    packet_kind_count[selected_kind]++;
+    packet_speed_kind_count[int'(packet_speed)][int'(selected_kind)]++;
+
+    // The SIE driver completes on final-byte acceptance, not wire EOP. Allow
+    // TX to finish; the USB peer already drives the entire RX waveform before
+    // item_done, and this additional settling interval drains RX status.
+    cpb = usb_model::clocks_per_bit(packet_speed);
+    if (drive_external_peer)
+      repeat (2000) @(negedge vif.clk);
+    else
+      repeat ((p.data.size()*10 + 100)*cpb + 100) @(negedge vif.clk);
+
+    `uvm_info("USB_RAND_PKT",
+      $sformatf("packet=%0d kind=%0d bytes=%0d speed=%0d direction=%s",
+                packet_index,selected_kind,p.data.size(),packet_speed,
+                drive_external_peer ? "PEER_TO_DUT_RX" : "DUT_TX"),
+      UVM_MEDIUM)
+  endtask
+
+  task body();
     usb_pkt_kind_e supported[$];
     usb_pkt_kind_e selected_kind;
-    int unsigned cpb;
+    usb_pkt_kind_e plan_kind[$], swap_kind;
+    speed_t selected_speed;
+    speed_t plan_speed[$], swap_speed;
+    int unsigned required_count;
+    int unsigned packet_index;
+    int unsigned s;
+    int i, j;
 
     if (vif == null)
       `uvm_fatal("USB_RAND_SEQ", "virtual usb_if was not assigned")
-
     if (packet_count == 0)
       `uvm_fatal("USB_RAND_SEQ", "packet_count must be greater than zero")
 
-    usb_random_packet_factory::get_supported_packet_kinds(speed, supported);
-    if (packet_count < supported.size())
-      `uvm_fatal("USB_RAND_SEQ",
-        $sformatf("PACKETS=%0d is too small; need at least %0d to guarantee all supported packet kinds",
-                  packet_count, supported.size()))
+    foreach (packet_kind_count[i]) packet_kind_count[i] = 0;
+    foreach (packet_speed_kind_count[i,j]) packet_speed_kind_count[i][j] = 0;
 
-    cpb = usb_model::clocks_per_bit(speed);
-    if (cpb == 0)
-      `uvm_fatal("USB_RAND_SEQ", "invalid USB speed")
+    packet_index = 0;
 
-    foreach (packet_kind_count[i])
-      packet_kind_count[i] = 0;
-
-    for (int unsigned i = 0; i < packet_count; i++) begin
-      if (i < supported.size())
-        selected_kind = supported[i];
-      else
-        selected_kind = supported[$urandom_range(supported.size()-1, 0)];
-
-      p = usb_random_packet_factory::make_random_packet(speed, selected_kind);
-
-      start_item(p);
-      finish_item(p);
-
-      packet_kind_count[selected_kind]++;
-
-      // The SIE driver completes when the final byte is accepted, not when
-      // the complete wire packet has finished. Allow the PHY to finish TX.
-      if (drive_external_peer) begin
-        // usb_peer completes after driving the packet and its built-in idle.
-        repeat (2000) @(negedge vif.clk);
+    if (random_speed_each_packet) begin
+      // Mandatory coverage: one of every packet kind legal at each speed.
+      // LS has 9 kinds, FS 10 and HS 12: minimum 31 packets.
+      required_count = 0;
+      for (s=0;s<3;s++) begin
+        selected_speed = speed_t'(s);
+        usb_random_packet_factory::get_supported_packet_kinds(selected_speed,supported);
+        required_count += supported.size();
       end
-      else begin
-        repeat ((p.data.size()*10 + 100)*cpb + 100) @(negedge vif.clk);
+      if (packet_count < required_count)
+        `uvm_fatal("USB_RAND_SEQ_COVERAGE",
+          $sformatf("PACKETS=%0d; random-speed packet test needs at least %0d for LS/FS/HS packet-kind coverage",packet_count,required_count))
+
+      // Build the complete legal speed/kind matrix, then shuffle it so the
+      // mandatory coverage packets also exercise randomized speed transitions.
+      plan_speed.delete();
+      plan_kind.delete();
+      for (s=0;s<3;s++) begin
+        selected_speed = speed_t'(s);
+        usb_random_packet_factory::get_supported_packet_kinds(selected_speed,supported);
+        foreach (supported[k]) begin
+          plan_speed.push_back(selected_speed);
+          plan_kind.push_back(supported[k]);
+        end
+      end
+      for (i=int'(plan_speed.size())-1;i>0;i--) begin
+        j=$urandom_range(i,0);
+        swap_speed=plan_speed[i];
+        plan_speed[i]=plan_speed[j];
+        plan_speed[j]=swap_speed;
+        swap_kind=plan_kind[i];
+        plan_kind[i]=plan_kind[j];
+        plan_kind[j]=swap_kind;
+      end
+      foreach (plan_speed[k]) begin
+        send_packet_kind(plan_speed[k],plan_kind[k],packet_index);
+        packet_index++;
       end
 
-      `uvm_info("USB_RAND_PKT",
-        $sformatf("packet=%0d kind=%0d bytes=%0d speed=%0d direction=%s",
-                  i, selected_kind, p.data.size(), speed,
-                  drive_external_peer ? "PEER_TO_DUT_RX" : "DUT_TX"),
-        UVM_MEDIUM)
+      // Remaining packets choose speed and legal packet kind independently.
+      while (packet_index < packet_count) begin
+        selected_speed = speed_t'($urandom_range(2,0));
+        usb_random_packet_factory::get_supported_packet_kinds(selected_speed,supported);
+        selected_kind = supported[$urandom_range(supported.size()-1,0)];
+        send_packet_kind(selected_speed,selected_kind,packet_index);
+        packet_index++;
+      end
+    end
+    else begin
+      speed = vif.speed;
+      usb_random_packet_factory::get_supported_packet_kinds(speed,supported);
+      if (packet_count < supported.size())
+        `uvm_fatal("USB_RAND_SEQ_COVERAGE",
+          $sformatf("PACKETS=%0d is too small; need at least %0d to cover all packet kinds at speed=%0d",packet_count,supported.size(),speed))
+
+      for (int unsigned i=0;i<packet_count;i++) begin
+        if (i < supported.size())
+          selected_kind = supported[i];
+        else
+          selected_kind = supported[$urandom_range(supported.size()-1,0)];
+        send_packet_kind(speed,selected_kind,i);
+      end
     end
   endtask
 endclass
@@ -431,6 +543,7 @@ class usb_random_transaction_vseq extends uvm_sequence #(uvm_sequence_item);
 
   speed_t speed = FS;
   int unsigned transaction_count = 50;
+  bit random_speed_each_transaction = 1'b0;
   bit [10:0] next_frame_number = 11'd1;
 
   // Endpoint data-toggle state for generated OUT and IN transactions.
@@ -618,9 +731,69 @@ class usb_random_transaction_vseq extends uvm_sequence #(uvm_sequence_item);
     send_device_packet(p);
   endtask
 
+  // Change speed only between complete USB transactions after peer RX and
+  // device TX have both returned to idle. The peer input idle levels match the
+  // project's digital CDR convention (HS SE0, FS J=10, LS J=01).
+  task set_speed_when_bus_idle(input speed_t next_speed);
+    int unsigned watchdog;
+    int unsigned settle_clks;
+
+    watchdog=0;
+    while (!((vif.tx_valid  === 1'b0) &&
+             (vif.sie_valid === 1'b0) &&
+             (vif.rx_active === 1'b0) &&
+             (vif.rx_valid  === 1'b0))) begin
+      @(negedge vif.clk);
+      watchdog++;
+      if(watchdog>1000000)
+        `uvm_fatal("USB_VSEQ_SPEED_IDLE",
+          $sformatf("Bus did not become idle before transaction speed change to %0d",next_speed))
+    end
+
+    repeat(8) @(negedge vif.clk);
+    if(!((vif.tx_valid  === 1'b0) &&
+         (vif.sie_valid === 1'b0) &&
+         (vif.rx_active === 1'b0) &&
+         (vif.rx_valid  === 1'b0)))
+      `uvm_fatal("USB_VSEQ_SPEED_RACE","TX/RX became active at transaction speed-change boundary")
+
+    vif.speed=next_speed;
+    case(next_speed)
+      HS: {vif.analog_dp,vif.analog_dm}=2'b00;
+      FS: {vif.analog_dp,vif.analog_dm}=2'b10;
+      LS: {vif.analog_dp,vif.analog_dm}=2'b01;
+      default: `uvm_fatal("USB_VSEQ_SPEED","Invalid speed enum")
+    endcase
+    // Allow the PHY CDR and RX line-state logic to settle for eight
+    // complete bit-times at the newly selected speed while the bus is idle.
+    settle_clks=usb_model::clocks_per_bit(next_speed)*8;
+    repeat(settle_clks) @(negedge vif.clk);
+    if(!((vif.tx_valid===1'b0) && (vif.sie_valid===1'b0)))
+      `uvm_fatal("USB_VSEQ_SPEED_SETTLE","TX became active during speed settle interval")
+    speed=next_speed;
+  endtask
+
+  task execute_transaction(input usb_txn_kind_e selected_kind);
+    case(selected_kind)
+      USB_TXN_OUT:   do_out_transaction();
+      USB_TXN_IN:    do_in_transaction();
+      USB_TXN_SETUP: do_setup_transaction();
+      USB_TXN_SOF:   do_sof_packet();
+      USB_TXN_PING:  do_ping_transaction();
+      default:       `uvm_fatal("USB_VSEQ","Unsupported transaction kind")
+    endcase
+  endtask
+
   task body();
     usb_txn_kind_e supported[$];
     usb_txn_kind_e selected_kind;
+    usb_txn_kind_e plan_kind[$], swap_kind;
+    speed_t selected_speed;
+    speed_t plan_speed[$], swap_speed;
+    int unsigned required_count;
+    int unsigned txn_index;
+    int unsigned s;
+    int i, j;
 
     if (sie_sqr == null || usb_sqr == null || scb == null || vif == null)
       `uvm_fatal("USB_VSEQ", "Assign sie_sqr, usb_sqr, scb and vif before start(null)")
@@ -629,38 +802,90 @@ class usb_random_transaction_vseq extends uvm_sequence #(uvm_sequence_item);
       `uvm_fatal("USB_VSEQ", "transaction_count must be greater than zero")
 
     speed = vif.speed;
-    usb_random_packet_factory::get_supported_transaction_kinds(speed, supported);
-    if (transaction_count < supported.size())
-      `uvm_fatal("USB_VSEQ",
-        $sformatf("transaction_count=%0d; need at least %0d to cover all transaction kinds at speed=%0d",
-                  transaction_count, supported.size(), speed))
 
-    next_frame_number = $urandom_range(2047, 0);
-    for (int a = 0; a < 128; a++) begin
-      for (int ep = 0; ep < 16; ep++) begin
-        out_toggle[a][ep] = 1'b0;
-        in_toggle[a][ep]  = 1'b0;
+    next_frame_number = $urandom_range(2047,0);
+    for(int a=0;a<128;a++) begin
+      for(int ep=0;ep<16;ep++) begin
+        out_toggle[a][ep]=1'b0;
+        in_toggle[a][ep]=1'b0;
       end
     end
 
-    for (int unsigned i = 0; i < transaction_count; i++) begin
-      if (i < supported.size())
-        selected_kind = supported[i];
-      else
-        selected_kind = supported[$urandom_range(supported.size()-1, 0)];
+    txn_index=0;
+    if(random_speed_each_transaction) begin
+      // Guaranteed packet-exchange coverage at every speed:
+      // LS: OUT/IN/SETUP (3), FS adds SOF (4), HS adds PING (5) = 12.
+      required_count=0;
+      for(s=0;s<3;s++) begin
+        selected_speed=speed_t'(s);
+        usb_random_packet_factory::get_supported_transaction_kinds(selected_speed,supported);
+        required_count+=supported.size();
+      end
+      if(transaction_count<required_count)
+        `uvm_fatal("USB_VSEQ_COVERAGE",
+          $sformatf("PACKETS=%0d; random-speed transaction test needs at least %0d for LS/FS/HS transaction-kind coverage",transaction_count,required_count))
 
-      `uvm_info("USB_RANDOM_TXN",
-        $sformatf("transaction=%0d kind=%0d speed=%0d", i, selected_kind, speed),
-        UVM_LOW)
+      // Build and shuffle all required legal transaction-kind/speed pairs.
+      plan_speed.delete();
+      plan_kind.delete();
+      for(s=0;s<3;s++) begin
+        selected_speed=speed_t'(s);
+        usb_random_packet_factory::get_supported_transaction_kinds(selected_speed,supported);
+        foreach(supported[k]) begin
+          plan_speed.push_back(selected_speed);
+          plan_kind.push_back(supported[k]);
+        end
+      end
+      for(i=int'(plan_speed.size())-1;i>0;i--) begin
+        j=$urandom_range(i,0);
+        swap_speed=plan_speed[i];
+        plan_speed[i]=plan_speed[j];
+        plan_speed[j]=swap_speed;
+        swap_kind=plan_kind[i];
+        plan_kind[i]=plan_kind[j];
+        plan_kind[j]=swap_kind;
+      end
+      foreach(plan_speed[k]) begin
+        selected_speed=plan_speed[k];
+        selected_kind=plan_kind[k];
+        set_speed_when_bus_idle(selected_speed);
+        `uvm_info("USB_RANDOM_TXN",
+          $sformatf("transaction=%0d kind=%0d speed=%0d",txn_index,selected_kind,speed),
+          UVM_LOW)
+        execute_transaction(selected_kind);
+        txn_index++;
+      end
 
-      case (selected_kind)
-        USB_TXN_OUT:   do_out_transaction();
-        USB_TXN_IN:    do_in_transaction();
-        USB_TXN_SETUP: do_setup_transaction();
-        USB_TXN_SOF:   do_sof_packet();
-        USB_TXN_PING:  do_ping_transaction();
-        default:       `uvm_fatal("USB_VSEQ", "Unsupported transaction kind")
-      endcase
+      // Additional transaction types and speeds are independently randomized.
+      while(txn_index<transaction_count) begin
+        selected_speed=speed_t'($urandom_range(2,0));
+        set_speed_when_bus_idle(selected_speed);
+        usb_random_packet_factory::get_supported_transaction_kinds(speed,supported);
+        selected_kind=supported[$urandom_range(supported.size()-1,0)];
+        `uvm_info("USB_RANDOM_TXN",
+          $sformatf("transaction=%0d kind=%0d speed=%0d",txn_index,selected_kind,speed),
+          UVM_LOW)
+        execute_transaction(selected_kind);
+        txn_index++;
+      end
+    end
+    else begin
+      usb_random_packet_factory::get_supported_transaction_kinds(speed,supported);
+      if(transaction_count<supported.size())
+        `uvm_fatal("USB_VSEQ_COVERAGE",
+          $sformatf("transaction_count=%0d; need at least %0d to cover transaction kinds at speed=%0d",transaction_count,supported.size(),speed))
+
+      for(int unsigned i=0;i<transaction_count;i++) begin
+        if(i<supported.size())
+          selected_kind=supported[i];
+        else
+          selected_kind=supported[$urandom_range(supported.size()-1,0)];
+
+        `uvm_info("USB_RANDOM_TXN",
+          $sformatf("transaction=%0d kind=%0d speed=%0d",i,selected_kind,speed),
+          UVM_LOW)
+        execute_transaction(selected_kind);
+      end
     end
   endtask
 endclass
@@ -688,6 +913,7 @@ class usb_phy_random_packet_format_tx_test extends usb_base_test;
     seq.speed = vif.speed;
     seq.packet_count = packet_count;
     seq.drive_external_peer = 1'b0;
+    seq.random_speed_each_packet = 1'b1;
     seq.vif = vif;
     seq.start(env.sie.sqr);
 
@@ -715,6 +941,7 @@ class usb_phy_random_packet_format_rx_test extends usb_base_test;
     seq.speed = vif.speed;
     seq.packet_count = packet_count;
     seq.drive_external_peer = 1'b1;
+    seq.random_speed_each_packet = 1'b1;
     seq.vif = vif;
     seq.start(env.usb.sqr);
 
@@ -744,9 +971,11 @@ class usb_phy_random_transaction_test extends usb_base_test;
     vseq.vif = vif;
     vseq.speed = vif.speed;
     vseq.transaction_count = transaction_count;
+    vseq.random_speed_each_transaction = 1'b1;
     vseq.start(null);
 
     phase.drop_objection(this);
   endtask
 endclass
+
 

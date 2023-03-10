@@ -1,0 +1,723 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Mar 10, 2023 at 15:50:12 IST
+xrun
+	-64bit
+	-uvm
+	-sv
+	-timescale 1ps/1fs
+	-f files.f
+		+incdir+../env
+		+incdir+../sie_agent
+		+incdir+../usb_agent
+		+incdir+../tests
+		../rtl/pkg.sv
+		../rtl/usb_clk_div.sv
+		../rtl/bit_enable.sv
+		../rtl/test_pkt_gen.sv
+		../rtl/piso.sv
+		../rtl/bit_stuffer.sv
+		../rtl/nrzi_encoder.sv
+		../rtl/tx_data_line_state_converter.sv
+		../rtl/eop.sv
+		../rtl/tx_phy_mux.sv
+		../rtl/phy_tx_top.sv
+		../rtl/line_state_detector.sv
+		../rtl/bus_reset.sv
+		../rtl/rx_ctrl.sv
+		../rtl/sync_eop_detector.sv
+		../rtl/nrzi_decoder.sv
+		../rtl/bit_unstuffer.sv
+		../rtl/sipo.sv
+		../rtl/usb_elbuffer.sv
+		../rtl/err.sv
+		../rtl/hs.sv
+		../rtl/ls_fs_top.sv
+		../rtl/over.sv
+		../rtl/phase_acc.sv
+		../rtl/sync_deglitch.sv
+		../rtl/top_ls_fs_hs.sv
+		../rtl/phy_rx_top.sv
+		../rtl/phy_top.sv
+		../env/usb_if.sv
+		../env/usb_tb_pkg.sv
+		../env/usb_assertions.sv
+		../env/eb_reference_checker.sv
+		../env/top_tb.sv
+	-top top_tb
+	+UVM_TESTNAME=usb_phy_random_packet_format_tx_test
+	+USB_SPEED=1
+	+PACKETS=50
+	-svseed 1
+	-access +rwc
+	-l usb_phy_random_packet_format_tx_test_speed1_seed1.log
+
+   User defined plus("+") options:
+	+USB_SPEED=1
+	+PACKETS=50
+
+Loading snapshot worklib.top_tb:sv .................... Done
+SVSEED set from command line: 1
+xmsim: *W,RNDXCELON: A newer version of the SystemVerilog constraint solver is being used which has better support for array-solving, new solve-order mechanism, and seed stability enhancements..
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (20.09-s009)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test usb_phy_random_packet_format_tx_test...
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 204927148910: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=0 kind=6 bytes=11 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 205547982442: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=1 kind=10 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 231360490702: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=2 kind=6 bytes=11 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 231981324234: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=3 kind=2 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 232456324386: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=4 kind=11 bytes=1 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 233156324610: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=5 kind=4 bytes=5 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 233639658098: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=6 kind=8 bytes=1 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 243793828014: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=7 kind=9 bytes=1 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 244414661546: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=8 kind=1 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 254560498126: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=9 kind=7 bytes=1 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 271310503486: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=10 kind=5 bytes=5 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 350810528926: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=11 kind=7 bytes=1 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 351618862518: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=12 kind=5 bytes=8 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 460527230702: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=13 kind=1 bytes=3 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 470593900590: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=14 kind=8 bytes=1 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 471073067410: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=15 kind=9 bytes=1 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 550643926206: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=16 kind=8 bytes=1 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 744643988286: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=17 kind=5 bytes=10 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 745264821818: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=18 kind=0 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 854160689998: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=19 kind=2 bytes=3 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 962827391438: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=20 kind=0 bytes=3 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 976560729166: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=21 kind=1 bytes=3 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 997810735966: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=22 kind=4 bytes=8 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1190644131006: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=23 kind=4 bytes=10 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1191564964634: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=24 kind=6 bytes=11 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1192039964786: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=25 kind=7 bytes=1 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1205860802542: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=26 kind=3 bytes=3 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1206481636074: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=27 kind=3 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1220294140494: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=28 kind=0 bytes=3 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1234044144894: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=29 kind=2 bytes=3 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1313544170334: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=30 kind=9 bytes=1 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1327277508062: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=31 kind=3 bytes=3 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1327898341594: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=32 kind=10 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1338044178174: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=33 kind=8 bytes=1 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1338523344994: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=34 kind=7 bytes=1 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1339148345194: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=35 kind=2 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1339765012058: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=36 kind=0 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1340681679018: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=37 kind=6 bytes=11 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1521577570238: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=38 kind=4 bytes=9 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1535310907966: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=39 kind=1 bytes=3 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1535931741498: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=40 kind=3 bytes=3 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1557244248318: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=41 kind=4 bytes=8 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1636744273758: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=42 kind=9 bytes=1 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1745410975198: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=43 kind=0 bytes=3 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1755477645086: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=44 kind=8 bytes=1 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1864311013246: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=45 kind=1 bytes=3 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1882544352414: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=46 kind=5 bytes=6 speed=1 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1883465186042: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=47 kind=6 bytes=11 speed=2 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1992361054222: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=48 kind=1 bytes=3 speed=0 direction=        DUT_TX
+UVM_INFO ../tests/usb_random_packet_sequences.sv(439) @ 1992840221042: uvm_test_top.env.sie.sqr@@random_tx_packet_seq [USB_RAND_PKT] packet=49 kind=7 bytes=1 speed=2 direction=        DUT_TX
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 1992840221042: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../env/usb_scoreboard.sv(146) @ 1992840221042: uvm_test_top.env.scb [SCB_COUNTS] TX packets: planned=50 requested=50 accepted=50 wire=50 test_packet_frames=0; RX packets: planned=0 sent=0 observed=0
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=0 expected bytes=11 SIE accepted bytes=11
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=3 expected=02 actual=02    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=9 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=10 expected=16 actual=16    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=1 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=1 byte=0 expected=b4 actual=b4    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=1 byte=1 expected=50 actual=50    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=1 byte=2 expected=fa actual=fa    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=2 expected bytes=11 SIE accepted bytes=11
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=3 expected=03 actual=03    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=9 expected=e0 actual=e0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=10 expected=c7 actual=c7    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=3 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=3 byte=0 expected=2d actual=2d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=3 byte=1 expected=6e actual=6e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=3 byte=2 expected=30 actual=30    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=4 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=4 byte=0 expected=96 actual=96    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=5 expected bytes=5 SIE accepted bytes=5
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=5 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=5 byte=1 expected=f5 actual=f5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=5 byte=2 expected=6c actual=6c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=5 byte=3 expected=b9 actual=b9    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=5 byte=4 expected=32 actual=32    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=6 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=6 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=7 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=7 byte=0 expected=1e actual=1e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=8 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=8 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=8 byte=1 expected=22 actual=22    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=8 byte=2 expected=ff actual=ff    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=9 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=9 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=10 expected bytes=5 SIE accepted bytes=5
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=10 byte=0 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=10 byte=1 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=10 byte=2 expected=43 actual=43    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=10 byte=3 expected=89 actual=89    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=10 byte=4 expected=4e actual=4e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=11 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=11 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=12 expected bytes=8 SIE accepted bytes=8
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=12 byte=0 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=12 byte=1 expected=dd actual=dd    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=12 byte=2 expected=11 actual=11    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=12 byte=3 expected=24 actual=24    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=12 byte=4 expected=03 actual=03    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=12 byte=5 expected=48 actual=48    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=12 byte=6 expected=72 actual=72    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=12 byte=7 expected=1d actual=1d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=13 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=13 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=13 byte=1 expected=66 actual=66    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=13 byte=2 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=14 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=14 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=15 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=15 byte=0 expected=1e actual=1e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=16 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=16 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=17 expected bytes=10 SIE accepted bytes=10
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=0 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=1 expected=45 actual=45    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=2 expected=a8 actual=a8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=3 expected=d8 actual=d8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=4 expected=e0 actual=e0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=5 expected=61 actual=61    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=6 expected=ff actual=ff    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=7 expected=c4 actual=c4    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=8 expected=ef actual=ef    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=17 byte=9 expected=bd actual=bd    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=18 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=18 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=18 byte=1 expected=76 actual=76    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=18 byte=2 expected=04 actual=04    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=19 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=19 byte=0 expected=2d actual=2d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=19 byte=1 expected=37 actual=37    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=19 byte=2 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=20 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=20 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=20 byte=1 expected=29 actual=29    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=20 byte=2 expected=39 actual=39    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=21 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=21 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=21 byte=1 expected=82 actual=82    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=21 byte=2 expected=95 actual=95    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=22 expected bytes=8 SIE accepted bytes=8
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=22 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=22 byte=1 expected=4e actual=4e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=22 byte=2 expected=7b actual=7b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=22 byte=3 expected=1b actual=1b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=22 byte=4 expected=bc actual=bc    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=22 byte=5 expected=4c actual=4c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=22 byte=6 expected=aa actual=aa    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=22 byte=7 expected=27 actual=27    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=23 expected bytes=10 SIE accepted bytes=10
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=1 expected=d7 actual=d7    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=2 expected=0d actual=0d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=3 expected=dc actual=dc    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=4 expected=b2 actual=b2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=5 expected=44 actual=44    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=6 expected=ca actual=ca    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=7 expected=46 actual=46    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=8 expected=23 actual=23    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=23 byte=9 expected=03 actual=03    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=24 expected bytes=11 SIE accepted bytes=11
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=3 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=9 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=24 byte=10 expected=25 actual=25    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=25 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=25 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=26 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=26 byte=0 expected=a5 actual=a5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=26 byte=1 expected=08 actual=08    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=26 byte=2 expected=96 actual=96    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=27 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=27 byte=0 expected=a5 actual=a5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=27 byte=1 expected=73 actual=73    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=27 byte=2 expected=1b actual=1b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=28 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=28 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=28 byte=1 expected=d6 actual=d6    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=28 byte=2 expected=b1 actual=b1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=29 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=29 byte=0 expected=2d actual=2d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=29 byte=1 expected=02 actual=02    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=29 byte=2 expected=a8 actual=a8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=30 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=30 byte=0 expected=1e actual=1e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=31 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=31 byte=0 expected=a5 actual=a5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=31 byte=1 expected=a2 actual=a2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=31 byte=2 expected=66 actual=66    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=32 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=32 byte=0 expected=b4 actual=b4    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=32 byte=1 expected=fe actual=fe    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=32 byte=2 expected=49 actual=49    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=33 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=33 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=34 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=34 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=35 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=35 byte=0 expected=2d actual=2d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=35 byte=1 expected=2c actual=2c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=35 byte=2 expected=d0 actual=d0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=36 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=36 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=36 byte=1 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=36 byte=2 expected=03 actual=03    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=37 expected bytes=11 SIE accepted bytes=11
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=3 expected=02 actual=02    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=9 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=37 byte=10 expected=16 actual=16    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=38 expected bytes=9 SIE accepted bytes=9
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=1 expected=ca actual=ca    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=2 expected=dc actual=dc    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=3 expected=6c actual=6c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=4 expected=9a actual=9a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=5 expected=9e actual=9e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=6 expected=90 actual=90    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=7 expected=6a actual=6a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=38 byte=8 expected=ee actual=ee    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=39 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=39 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=39 byte=1 expected=f8 actual=f8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=39 byte=2 expected=3f actual=3f    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=40 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=40 byte=0 expected=a5 actual=a5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=40 byte=1 expected=d7 actual=d7    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=40 byte=2 expected=96 actual=96    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=41 expected bytes=8 SIE accepted bytes=8
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=41 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=41 byte=1 expected=f9 actual=f9    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=41 byte=2 expected=1a actual=1a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=41 byte=3 expected=8d actual=8d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=41 byte=4 expected=3b actual=3b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=41 byte=5 expected=5f actual=5f    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=41 byte=6 expected=83 actual=83    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=41 byte=7 expected=d0 actual=d0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=42 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=42 byte=0 expected=1e actual=1e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=43 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=43 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=43 byte=1 expected=09 actual=09    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=43 byte=2 expected=b1 actual=b1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=44 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=44 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=45 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=45 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=45 byte=1 expected=04 actual=04    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=45 byte=2 expected=28 actual=28    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=46 expected bytes=6 SIE accepted bytes=6
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=46 byte=0 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=46 byte=1 expected=96 actual=96    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=46 byte=2 expected=ac actual=ac    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=46 byte=3 expected=28 actual=28    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=46 byte=4 expected=13 actual=13    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=46 byte=5 expected=0d actual=0d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=47 expected bytes=11 SIE accepted bytes=11
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=3 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=9 expected=e0 actual=e0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=47 byte=10 expected=f4 actual=f4    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=48 expected bytes=3 SIE accepted bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=48 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=48 byte=1 expected=4d actual=4d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=48 byte=2 expected=f8 actual=f8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(153) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=49 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(157) @ 1992840221042: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=49 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=0 speed=0 expected bytes=11 decoded bytes=11 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=3 expected=02 actual=02    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=9 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=10 expected=16 actual=16    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=0 expected samples=31680 actual samples=31680
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=1 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=1 byte=0 expected=b4 actual=b4    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=1 byte=1 expected=50 actual=50    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=1 byte=2 expected=fa actual=fa    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=1 expected samples=64 actual samples=64
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=2 speed=1 expected bytes=11 decoded bytes=11 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=3 expected=03 actual=03    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=9 expected=e0 actual=e0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=10 expected=c7 actual=c7    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=2 expected samples=4000 actual samples=4000
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=3 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=3 byte=0 expected=2d actual=2d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=3 byte=1 expected=6e actual=6e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=3 byte=2 expected=30 actual=30    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=3 expected samples=64 actual samples=64
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=4 speed=2 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=4 byte=0 expected=96 actual=96    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=4 expected samples=48 actual samples=48
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=5 speed=2 expected bytes=5 decoded bytes=5 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=5 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=5 byte=1 expected=f5 actual=f5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=5 byte=2 expected=6c actual=6c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=5 byte=3 expected=b9 actual=b9    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=5 byte=4 expected=32 actual=32    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=5 expected samples=80 actual samples=80
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=6 speed=2 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=6 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=6 expected samples=48 actual samples=48
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=7 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=7 byte=0 expected=1e actual=1e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=7 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=8 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=8 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=8 byte=1 expected=22 actual=22    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=8 byte=2 expected=ff actual=ff    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=8 expected samples=65 actual samples=65
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=9 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=9 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=9 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=10 speed=1 expected bytes=5 decoded bytes=5 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=10 byte=0 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=10 byte=1 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=10 byte=2 expected=43 actual=43    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=10 byte=3 expected=89 actual=89    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=10 byte=4 expected=4e actual=4e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=10 expected samples=2040 actual samples=2040
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=11 speed=0 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=11 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=11 expected samples=6080 actual samples=6080
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=12 speed=2 expected bytes=8 decoded bytes=8 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=12 byte=0 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=12 byte=1 expected=dd actual=dd    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=12 byte=2 expected=11 actual=11    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=12 byte=3 expected=24 actual=24    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=12 byte=4 expected=03 actual=03    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=12 byte=5 expected=48 actual=48    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=12 byte=6 expected=72 actual=72    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=12 byte=7 expected=1d actual=1d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=12 expected samples=104 actual samples=104
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=13 speed=0 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=13 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=13 byte=1 expected=66 actual=66    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=13 byte=2 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=13 expected samples=11200 actual samples=11200
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=14 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=14 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=14 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=15 speed=2 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=15 byte=0 expected=1e actual=1e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=15 expected samples=48 actual samples=48
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=16 speed=0 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=16 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=16 expected samples=6080 actual samples=6080
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=17 speed=0 expected bytes=10 decoded bytes=10 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=0 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=1 expected=45 actual=45    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=2 expected=a8 actual=a8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=3 expected=d8 actual=d8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=4 expected=e0 actual=e0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=5 expected=61 actual=61    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=6 expected=ff actual=ff    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=7 expected=c4 actual=c4    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=8 expected=ef actual=ef    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=17 byte=9 expected=bd actual=bd    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=17 expected samples=29760 actual samples=29760
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=18 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=18 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=18 byte=1 expected=76 actual=76    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=18 byte=2 expected=04 actual=04    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=18 expected samples=64 actual samples=64
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=19 speed=0 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=19 byte=0 expected=2d actual=2d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=19 byte=1 expected=37 actual=37    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=19 byte=2 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=19 expected samples=11200 actual samples=11200
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=20 speed=0 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=20 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=20 byte=1 expected=29 actual=29    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=20 byte=2 expected=39 actual=39    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=20 expected samples=11200 actual samples=11200
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=21 speed=1 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=21 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=21 byte=1 expected=82 actual=82    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=21 byte=2 expected=95 actual=95    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=21 expected samples=1400 actual samples=1400
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=22 speed=1 expected bytes=8 decoded bytes=8 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=22 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=22 byte=1 expected=4e actual=4e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=22 byte=2 expected=7b actual=7b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=22 byte=3 expected=1b actual=1b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=22 byte=4 expected=bc actual=bc    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=22 byte=5 expected=4c actual=4c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=22 byte=6 expected=aa actual=aa    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=22 byte=7 expected=27 actual=27    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=22 expected samples=3000 actual samples=3000
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=23 speed=0 expected bytes=10 decoded bytes=10 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=1 expected=d7 actual=d7    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=2 expected=0d actual=0d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=3 expected=dc actual=dc    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=4 expected=b2 actual=b2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=5 expected=44 actual=44    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=6 expected=ca actual=ca    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=7 expected=46 actual=46    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=8 expected=23 actual=23    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=23 byte=9 expected=03 actual=03    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=23 expected samples=29120 actual samples=29120
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=24 speed=2 expected bytes=11 decoded bytes=11 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=3 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=9 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=24 byte=10 expected=25 actual=25    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=24 expected samples=128 actual samples=128
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=25 speed=2 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=25 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=25 expected samples=48 actual samples=48
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=26 speed=1 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=26 byte=0 expected=a5 actual=a5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=26 byte=1 expected=08 actual=08    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=26 byte=2 expected=96 actual=96    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=26 expected samples=1400 actual samples=1400
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=27 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=27 byte=0 expected=a5 actual=a5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=27 byte=1 expected=73 actual=73    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=27 byte=2 expected=1b actual=1b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=27 expected samples=96 actual samples=96
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=28 speed=1 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=28 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=28 byte=1 expected=d6 actual=d6    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=28 byte=2 expected=b1 actual=b1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=28 expected samples=1400 actual samples=1400
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=29 speed=1 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=29 byte=0 expected=2d actual=2d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=29 byte=1 expected=02 actual=02    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=29 byte=2 expected=a8 actual=a8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=29 expected samples=1400 actual samples=1400
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=30 speed=0 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=30 byte=0 expected=1e actual=1e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=30 expected samples=6080 actual samples=6080
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=31 speed=1 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=31 byte=0 expected=a5 actual=a5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=31 byte=1 expected=a2 actual=a2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=31 byte=2 expected=66 actual=66    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=31 expected samples=1400 actual samples=1400
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=32 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=32 byte=0 expected=b4 actual=b4    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=32 byte=1 expected=fe actual=fe    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=32 byte=2 expected=49 actual=49    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=32 expected samples=65 actual samples=65
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=33 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=33 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=33 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=34 speed=2 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=34 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=34 expected samples=48 actual samples=48
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=35 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=35 byte=0 expected=2d actual=2d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=35 byte=1 expected=2c actual=2c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=35 byte=2 expected=d0 actual=d0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=35 expected samples=64 actual samples=64
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=36 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=36 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=36 byte=1 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=36 byte=2 expected=03 actual=03    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=36 expected samples=64 actual samples=64
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=37 speed=2 expected bytes=11 decoded bytes=11 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=3 expected=02 actual=02    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=9 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=37 byte=10 expected=16 actual=16    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=37 expected samples=128 actual samples=128
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=38 speed=0 expected bytes=9 decoded bytes=9 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=1 expected=ca actual=ca    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=2 expected=dc actual=dc    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=3 expected=6c actual=6c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=4 expected=9a actual=9a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=5 expected=9e actual=9e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=6 expected=90 actual=90    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=7 expected=6a actual=6a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=38 byte=8 expected=ee actual=ee    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=38 expected samples=26560 actual samples=26560
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=39 speed=1 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=39 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=39 byte=1 expected=f8 actual=f8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=39 byte=2 expected=3f actual=3f    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=39 expected samples=1440 actual samples=1440
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=40 speed=2 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=40 byte=0 expected=a5 actual=a5    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=40 byte=1 expected=d7 actual=d7    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=40 byte=2 expected=96 actual=96    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=40 expected samples=96 actual samples=96
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=41 speed=1 expected bytes=8 decoded bytes=8 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=41 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=41 byte=1 expected=f9 actual=f9    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=41 byte=2 expected=1a actual=1a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=41 byte=3 expected=8d actual=8d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=41 byte=4 expected=3b actual=3b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=41 byte=5 expected=5f actual=5f    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=41 byte=6 expected=83 actual=83    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=41 byte=7 expected=d0 actual=d0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=41 expected samples=3000 actual samples=3000
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=42 speed=0 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=42 byte=0 expected=1e actual=1e    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=42 expected samples=6080 actual samples=6080
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=43 speed=0 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=43 byte=0 expected=e1 actual=e1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=43 byte=1 expected=09 actual=09    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=43 byte=2 expected=b1 actual=b1    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=43 expected samples=11200 actual samples=11200
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=44 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=44 byte=0 expected=5a actual=5a    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=44 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=45 speed=0 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=45 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=45 byte=1 expected=04 actual=04    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=45 byte=2 expected=28 actual=28    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=45 expected samples=11200 actual samples=11200
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=46 speed=1 expected bytes=6 decoded bytes=6 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=46 byte=0 expected=4b actual=4b    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=46 byte=1 expected=96 actual=96    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=46 byte=2 expected=ac actual=ac    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=46 byte=3 expected=28 actual=28    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=46 byte=4 expected=13 actual=13    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=46 byte=5 expected=0d actual=0d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=46 expected samples=2360 actual samples=2360
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=47 speed=2 expected bytes=11 decoded bytes=11 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=0 expected=c3 actual=c3    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=1 expected=80 actual=80    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=2 expected=06 actual=06    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=3 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=4 expected=01 actual=01    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=5 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=6 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=7 expected=12 actual=12    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=8 expected=00 actual=00    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=9 expected=e0 actual=e0    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=47 byte=10 expected=f4 actual=f4    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=47 expected samples=128 actual samples=128
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=48 speed=0 expected bytes=3 decoded bytes=3 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=48 byte=0 expected=69 actual=69    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=48 byte=1 expected=4d actual=4d    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=48 byte=2 expected=f8 actual=f8    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=48 expected samples=11200 actual samples=11200
+UVM_INFO ../env/usb_scoreboard.sv(165) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=49 speed=2 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(170) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=49 byte=0 expected=d2 actual=d2    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(176) @ 1992840221042: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=49 expected samples=48 actual samples=48
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  607
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[SCB_COUNTS]     1
+[SCB_SIE_BYTE]   202
+[SCB_SIE_PACKET]    50
+[SCB_TX_BYTE]   202
+[SCB_TX_PACKET]    50
+[SCB_TX_WIRE]    50
+[TEST_DONE]     1
+[USB_RAND_PKT]    50
+Simulation complete via $finish(1) at time 1992840221042 FS + 50
+/tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+TOOL:	xrun(64)	20.09-s009: Exiting on Mar 10, 2023 at 15:50:16 IST  (total: 00:00:04)

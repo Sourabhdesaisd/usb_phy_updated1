@@ -13,5 +13,7 @@ class usb_wire_frame extends uvm_sequence_item;
   logic [1:0] samples[$];
   longint unsigned start_cycle, end_cycle;
   speed_t speed;
+  logic [2:0] test_sel; // selector captured when this frame starts; 4=Test_Packet
   function new(string name="usb_wire_frame"); super.new(name); endfunction
 endclass
+

@@ -5,6 +5,7 @@
 ../rtl/pkg.sv
 ../rtl/usb_clk_div.sv
 ../rtl/bit_enable.sv
+../rtl/test_pkt_gen.sv
 ../rtl/piso.sv
 ../rtl/bit_stuffer.sv
 ../rtl/nrzi_encoder.sv
@@ -34,3 +35,4 @@
 ../env/usb_assertions.sv
 ../env/eb_reference_checker.sv
 ../env/top_tb.sv
+
