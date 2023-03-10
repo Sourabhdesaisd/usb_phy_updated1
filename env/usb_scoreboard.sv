@@ -13,7 +13,9 @@ class usb_scoreboard extends uvm_scoreboard;
   uvm_analysis_imp_sie_rx #(usb_packet,usb_scoreboard) sie_rx_imp;
   usb_packet tx_requested[$], tx_expected[$], rx_expected[$], rx_observed[$];
   usb_wire_frame tx_observed[$];
+  usb_wire_frame tx_test_packet_observed[$];
   int expected_tx=0, expected_rx=0;
+  int expected_test_packet_frames=0;
   int show_bytes=1;
   function new(string n,uvm_component p);
     super.new(n,p);
@@ -26,13 +28,122 @@ class usb_scoreboard extends uvm_scoreboard;
   endfunction
   function void write_requested_tx(usb_packet p); tx_requested.push_back(p); endfunction
   function void write_sie_tx(usb_packet p); tx_expected.push_back(p); endfunction
-  function void write_wire_tx(usb_wire_frame f); tx_observed.push_back(f); endfunction
+  function void write_wire_tx(usb_wire_frame f);
+    if(f.test_sel==3'd4)
+      tx_test_packet_observed.push_back(f);
+    else
+      tx_observed.push_back(f);
+  endfunction
   function void write_peer_rx(usb_packet p); rx_expected.push_back(p); endfunction
   function void write_sie_rx(usb_packet p); rx_observed.push_back(p); endfunction
+
+  // Independent copy of the USB 2.0 section 7.1.20 Test_Packet byte table.
+  // PID + 53 data bytes + CRC16 = 56 bytes. CRC bytes are the specified B6 CE.
+  function automatic bit [15:0] test_packet_crc16_reference(input byte unsigned payload[$]);
+    bit [15:0] crc;
+    bit mix;
+    crc=16'hFFFF;
+    foreach(payload[i]) begin
+      for(int b=0;b<8;b++) begin
+        mix=crc[0]^payload[i][b];
+        crc=crc>>1;
+        if(mix) crc=crc^16'hA001;
+      end
+    end
+    return ~crc;
+  endfunction
+
+  function automatic usb_packet make_test_packet_reference();
+    usb_packet p;
+    p=usb_packet::type_id::create("test_packet_reference");
+    p.speed=HS;
+    p.sof=1'b0;
+    p.data.push_back(8'hC3);
+    repeat(9) p.data.push_back(8'h00);
+    repeat(8) p.data.push_back(8'hAA);
+    repeat(8) p.data.push_back(8'hEE);
+    p.data.push_back(8'hFE);
+    repeat(11) p.data.push_back(8'hFF);
+    p.data.push_back(8'h7F);
+    p.data.push_back(8'hBF);
+    p.data.push_back(8'hDF);
+    p.data.push_back(8'hEF);
+    p.data.push_back(8'hF7);
+    p.data.push_back(8'hFB);
+    p.data.push_back(8'hFD);
+    p.data.push_back(8'hFC);
+    p.data.push_back(8'h7E);
+    p.data.push_back(8'hBF);
+    p.data.push_back(8'hDF);
+    p.data.push_back(8'hEF);
+    p.data.push_back(8'hF7);
+    p.data.push_back(8'hFB);
+    p.data.push_back(8'hFD);
+    p.data.push_back(8'h7E);
+    p.data.push_back(8'hB6);
+    p.data.push_back(8'hCE);
+    return p;
+  endfunction
+  // Independent physical-symbol reference for the HS Test_Packet.
+  // This deliberately does not call usb_model::encode(), so the Test_Packet
+  // checker does not share the normal TX reference encoder implementation.
+  function automatic void make_test_packet_expected_symbols(
+      input usb_packet p,
+      ref logic [1:0] symbols[$]
+  );
+    bit raw_bits[$];
+    bit j;
+    int ones;
+
+    symbols.delete();
+    raw_bits.delete();
+
+    // HS SYNC: 31 zero bits followed by one.
+    for(int n=0;n<31;n++) raw_bits.push_back(1'b0);
+    raw_bits.push_back(1'b1);
+
+    // USB bytes are serialized least-significant bit first.
+    foreach(p.data[i]) begin
+      for(int b=0;b<8;b++)
+        raw_bits.push_back(p.data[i][b]);
+    end
+
+    // HS starts the NRZI stream in J. A zero toggles J/K; a one holds it.
+    // J={DP,DM}=10 and K={DP,DM}=01.
+    j=1'b1;
+    ones=0;
+    foreach(raw_bits[i]) begin
+      if(raw_bits[i]==1'b0)
+        j=~j;
+
+      symbols.push_back(j ? 2'b10 : 2'b01);
+
+      if(raw_bits[i]) ones++;
+      else             ones=0;
+
+      if(ones==6) begin
+        // The inserted stuffed zero toggles the NRZI line state.
+        j=~j;
+        symbols.push_back(j ? 2'b10 : 2'b01);
+        ones=0;
+      end
+    end
+
+    // Normal 8-bit HS EOP: eight symbols at the polarity opposite to the
+    // final data symbol. Test_Packet is not SOF and must not use 40 symbols.
+    repeat(8)
+      symbols.push_back(j ? 2'b01 : 2'b10);
+  endfunction
+
   function void check_phase(uvm_phase phase);
     logic [1:0] expected_bits[$]; byte unsigned decoded[$]; string decode_error; int cpb, n;
+    usb_packet test_packet_ref; byte unsigned test_packet_decoded[$];
+    logic [1:0] test_packet_symbols[$]; string test_packet_error;
+    byte unsigned test_packet_payload[$];
+    bit [15:0] test_packet_crc;
+    longint unsigned gap_clks;
     super.check_phase(phase);
-    `uvm_info("SCB_COUNTS",$sformatf("TX packets: planned=%0d requested=%0d accepted=%0d wire=%0d; RX packets: planned=%0d sent=%0d observed=%0d",expected_tx,tx_requested.size(),tx_expected.size(),tx_observed.size(),expected_rx,rx_expected.size(),rx_observed.size()),UVM_LOW)
+    `uvm_info("SCB_COUNTS",$sformatf("TX packets: planned=%0d requested=%0d accepted=%0d wire=%0d test_packet_frames=%0d; RX packets: planned=%0d sent=%0d observed=%0d",expected_tx,tx_requested.size(),tx_expected.size(),tx_observed.size(),tx_test_packet_observed.size(),expected_rx,rx_expected.size(),rx_observed.size()),UVM_LOW)
     if(tx_requested.size()!=expected_tx || tx_expected.size()!=expected_tx || tx_observed.size()!=expected_tx)
       `uvm_error("TX_COUNT",$sformatf("planned %0d, requested %0d, accepted %0d, wire frames %0d",expected_tx,tx_requested.size(),tx_expected.size(),tx_observed.size()))
     if(rx_expected.size()!=expected_rx || rx_observed.size()!=expected_rx)
@@ -75,6 +186,72 @@ class usb_scoreboard extends uvm_scoreboard;
         end
       end
     end
+    // Test_Packet frames are generated inside phy_tx_top, not by the SIE driver.
+    // They are therefore checked against the independent specification byte table,
+    // not included in the ordinary requested/accepted TX packet counts.
+    test_packet_ref=make_test_packet_reference();
+    if(test_packet_ref.data.size()!=56)
+      `uvm_error("TM_PKT_REF_COUNT",$sformatf("reference Test_Packet has %0d bytes, expected 56",test_packet_ref.data.size()))
+    if(test_packet_ref.data.size()==56) begin
+      for(int k=1;k<=53;k++)
+        test_packet_payload.push_back(test_packet_ref.data[k]);
+      test_packet_crc=test_packet_crc16_reference(test_packet_payload);
+      if(test_packet_crc!==16'hCEB6)
+        `uvm_error("TM_PKT_REF_CRC_CALC",$sformatf("independent Test_Packet CRC calculation=%04x, expected CEB6",test_packet_crc))
+      if(test_packet_ref.data[54]!==test_packet_crc[7:0] || test_packet_ref.data[55]!==test_packet_crc[15:8])
+        `uvm_error("TM_PKT_REF_CRC","reference Test_Packet CRC bytes do not match independent CRC16")
+    end
+
+    make_test_packet_expected_symbols(test_packet_ref,test_packet_symbols);
+    if(test_packet_symbols.size()!=522)
+      `uvm_error("TM_PKT_REF_SYMBOLS",$sformatf("reference Test_Packet has %0d symbols, expected 522",test_packet_symbols.size()))
+
+    if(tx_test_packet_observed.size()!=expected_test_packet_frames)
+      `uvm_error("TM_PKT_COUNT",$sformatf("expected %0d Test_Packet frames, observed %0d",expected_test_packet_frames,tx_test_packet_observed.size()))
+
+    for(int i=0;i<tx_test_packet_observed.size();i++) begin
+      if(tx_test_packet_observed[i].speed!=HS)
+        `uvm_error("TM_PKT_SPEED",$sformatf("Test_Packet frame %0d was not HS",i))
+      if(tx_test_packet_observed[i].test_sel!=3'd4)
+        `uvm_error("TM_PKT_MODE",$sformatf("Test_Packet frame %0d selector metadata=%0d",i,tx_test_packet_observed[i].test_sel))
+
+      test_packet_error=usb_wire_decoder::decode(tx_test_packet_observed[i],1'b0,test_packet_decoded);
+      if(test_packet_error!="")
+        `uvm_error("TM_PKT_DECODE",$sformatf("Test_Packet frame %0d decode failed: %s",i,test_packet_error))
+      else if(test_packet_decoded.size()!=test_packet_ref.data.size())
+        `uvm_error("TM_PKT_DECODE_COUNT",$sformatf("Test_Packet frame %0d decoded %0d bytes expected %0d",i,test_packet_decoded.size(),test_packet_ref.data.size()))
+      else begin
+        for(int k=0;k<test_packet_ref.data.size();k++) begin
+          if(test_packet_decoded[k]!==test_packet_ref.data[k])
+            `uvm_error("TM_PKT_DECODE_DATA",$sformatf("Test_Packet frame %0d byte %0d got %02x expected %02x",i,k,test_packet_decoded[k],test_packet_ref.data[k]))
+        end
+      end
+
+      if(tx_test_packet_observed[i].samples.size()!=test_packet_symbols.size())
+        `uvm_error("TM_PKT_LENGTH",$sformatf("Test_Packet frame %0d samples=%0d expected=522",i,tx_test_packet_observed[i].samples.size()))
+      else begin
+        for(int k=0;k<test_packet_symbols.size();k++) begin
+          if(tx_test_packet_observed[i].samples[k]!==test_packet_symbols[k]) begin
+            `uvm_error("TM_PKT_WIRE",$sformatf("Test_Packet frame %0d symbol %0d got %b expected %b",i,k,tx_test_packet_observed[i].samples[k],test_packet_symbols[k]))
+            break;
+          end
+        end
+      end
+
+      if(i>0) begin
+        if(tx_test_packet_observed[i].start_cycle <= tx_test_packet_observed[i-1].end_cycle)
+          `uvm_error("TM_PKT_GAP_ORDER",$sformatf("Test_Packet frame %0d starts before previous frame ended",i))
+        else begin
+          gap_clks=tx_test_packet_observed[i].start_cycle-tx_test_packet_observed[i-1].end_cycle-1;
+          if(gap_clks<88)
+            `uvm_error("TM_PKT_GAP_MIN",$sformatf("Test_Packet gap %0d is below 88 HS bit times",gap_clks))
+          if(gap_clks>60000)
+            `uvm_error("TM_PKT_GAP_MAX",$sformatf("Test_Packet gap %0d exceeds 125 us at 480 MHz",gap_clks))
+          `uvm_info("TM_PKT_GAP",$sformatf("Test_Packet frame %0d inter-packet gap=%0d HS bit times",i,gap_clks),UVM_LOW)
+        end
+      end
+    end
+
     n=(rx_expected.size()<rx_observed.size())?rx_expected.size():rx_observed.size();
     for(int i=0;i<n;i++) begin
       `uvm_info("SCB_RX_PACKET",$sformatf("RX packet=%0d speed=%0d expected bytes=%0d actual bytes=%0d",i,rx_expected[i].speed,rx_expected[i].data.size(),rx_observed[i].data.size()),UVM_LOW)
@@ -118,3 +295,4 @@ class usb_scoreboard extends uvm_scoreboard;
 endfunction
 
 endclass
+

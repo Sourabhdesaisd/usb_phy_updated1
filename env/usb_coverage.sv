@@ -15,8 +15,17 @@ class usb_coverage extends uvm_subscriber #(usb_packet);
     speed_direction: cross cp_speed,cp_direction;
     traffic_cross: cross cp_speed,cp_length,cp_pattern,cp_stuff,cp_sof;
   endgroup
+  covergroup testmode_cg with function sample(int speed, int selector);
+    option.per_instance=1;
+    cp_tm_speed: coverpoint speed { bins fs={1}; bins hs={2}; bins ls={0}; }
+    cp_tm_selector: coverpoint selector {
+      bins test_j={1}; bins test_k={2}; bins test_se0_nak={3};
+      bins test_packet={4}; bins force_enable_reserved={[5:7]}; bins off={0};
+    }
+    tm_speed_selector: cross cp_tm_speed, cp_tm_selector;
+  endgroup
   function new(string n,uvm_component p);
-    super.new(n,p); tx_imp=new("tx_imp",this); rx_imp=new("rx_imp",this); packet_cg=new();
+    super.new(n,p); tx_imp=new("tx_imp",this); rx_imp=new("rx_imp",this); packet_cg=new(); testmode_cg=new();
   endfunction
   function int pattern(usb_packet p);
     if(p.data.size()==0) return 3;
@@ -33,7 +42,9 @@ class usb_coverage extends uvm_subscriber #(usb_packet);
     end
     return status;
   endfunction
+  function void sample_testmode(int speed, int selector); testmode_cg.sample(speed,selector); endfunction
   function void write_cov_tx(usb_packet p); packet_cg.sample(int'(p.speed),0,p.data.size(),p.sof,pattern(p),stuff_kind(p)); endfunction
   function void write_cov_rx(usb_packet p); packet_cg.sample(int'(p.speed),1,p.data.size(),p.sof,pattern(p),stuff_kind(p)); endfunction
   function void write(usb_packet t); endfunction
 endclass
+

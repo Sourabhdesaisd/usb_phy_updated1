@@ -11,14 +11,14 @@ module top_tb #(parameter int EB_DEPTH=16, EB_PREFILL=2);
   always @(posedge clk) vif.cycle_count <= vif.cycle_count+1;
   logic unused_sie_clk, raw_sie_clk_en;
   logic cdr_dp_in;
-    logic cdr_dm_in;
+  logic cdr_dm_in;
   usb_sie_clk_gen #(.DIV(8)) sie_clock(.clk(clk),.rst_n(vif.rst_n),
     .sie_clk(unused_sie_clk),.sie_clk_en(raw_sie_clk_en));
   assign vif.sie_clk_en = raw_sie_clk_en & vif.sie_gate;
   usb_assertions assertions(vif);
   phy_top #(.EB_DEPTH(EB_DEPTH),.EB_PREFILL(EB_PREFILL)) dut(.clk(clk),.rst_n(vif.rst_n),.usb_speed(vif.speed),.sie_clk_en(vif.sie_clk_en),
     .dp(vif.dp),.dm(vif.dm),.tx_valid(vif.tx_valid),
-    .analog_d_plus(cdr_dp_in),.analog_d_minus(cdr_dm_in),
+    .analog_d_plus(cdr_dp_in),.analog_d_minus(cdr_dm_in),.test_sel(vif.test_sel),
     .sof_packet(vif.sof),.sie_data(vif.sie_data),.sie_valid(vif.sie_valid),
     .sie_sop(vif.sie_sop),.sie_eop(vif.sie_eop),.sie_ready(vif.sie_ready),
     .DataOut(vif.data_out),.RxValid(vif.rx_valid),.RxActive(vif.rx_active),.RxError(vif.rx_error),
@@ -42,25 +42,36 @@ module top_tb #(parameter int EB_DEPTH=16, EB_PREFILL=2);
   assign vif.cdr_strobe = dut.recovered_bit_clk;
   assign vif.tx_underrun = dut.dut_tx.tx_underrun;
 
-  assign cdr_dp_in = vif.loopback_enable
-                 ? vif.dp
-                 : vif.analog_dp;
+  assign cdr_dp_in = vif.loopback_enable ? vif.dp : vif.analog_dp;
+  assign cdr_dm_in = vif.loopback_enable ? vif.dm : vif.analog_dm;
 
-assign cdr_dm_in = vif.loopback_enable
-                 ? vif.dm
-                 : vif.analog_dm;
+initial begin
 
- initial begin
+  vif.rst_n           = 1'b0;
+  vif.sie_gate        = 1'b1;
+  vif.diag_mode       = 1'b0;
+  vif.sie_valid       = 1'b0;
+  vif.sie_data        = '0;
+  vif.sie_sop         = 1'b0;
+  vif.sie_eop         = 1'b0;
+  vif.sof             = 1'b0;
+  vif.speed           = FS;
+  vif.analog_dp       = 1'b1;
+  vif.analog_dm       = 1'b0;
   vif.loopback_enable = 1'b0;
+  vif.test_sel        = 3'd0;
+
+  // Publish virtual interface to all UVM components.
+  uvm_config_db#(virtual usb_if)::set(
+    null,
+    "*",
+    "vif",
+    vif
+  );
+
+  run_test();
+
 end
-
-  initial begin
-    vif.rst_n=0; vif.sie_gate=1; vif.diag_mode=0; vif.sie_valid=0; vif.sie_data=0; vif.sie_sop=0; vif.sie_eop=0;
-    vif.sof=0; vif.speed=FS; vif.analog_dp=1; vif.analog_dm=0;
-    uvm_config_db#(virtual usb_if)::set(null,"*","vif",vif);
-    run_test();
-  end
-
     // --------------------------------------------------
   // SimVision waveform dump
   // --------------------------------------------------
@@ -73,3 +84,4 @@ end
   end
 
 endmodule
+

@@ -16,4 +16,6 @@ interface usb_if(input logic clk);
   logic [1:0]  phy01_selected_speed;
 
   logic loopback_enable;
+  logic [2:0] test_sel; // USB 2.0 HS device TEST_MODE selector (0=off)
 endinterface
+

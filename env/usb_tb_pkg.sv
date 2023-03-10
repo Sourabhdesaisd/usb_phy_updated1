@@ -14,6 +14,7 @@ package usb_tb_pkg;
  
   `include "usb_tests.sv"
   `include "usb_random_packet_sequences.sv"
+  `include "usb_testmode_test.sv"
   
   `include "usb_fault_tests.sv"
   `include "usb_matrix_tests.sv"
@@ -22,3 +23,4 @@ package usb_tb_pkg;
   `include "usb_extra_matrix_tests.sv"
   `include "usb_extended_recovery_tests.sv"
 endpackage
+
