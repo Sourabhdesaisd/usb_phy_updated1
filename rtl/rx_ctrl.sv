@@ -40,10 +40,31 @@
 //           the only invalid state.
 //
 // Symbol run (J/K samples only): number of consecutive identical symbols.  Valid data never
-// has more than 6 identical symbols (the 7th is a stuff violation), so a longer run is not
-// data.  In FS/LS a run of IDLE_J (= 8) closes the packet (J: bus idle and the EOP was lost,
-// K: line stuck).  In HS the EOP itself is 8 identical symbols and the detector closes the
-// packet with eop_det there; HS_RUN_LIM (> 8) is only a safety net for a missed EOP.
+// has more than 7 identical symbols (one transition symbol followed by at most six held 1s),
+// so the 8th identical symbol is not data: in FS/LS it is exactly a bit-stuff violation (a
+// 7th consecutive 1).  In FS/LS a run of IDLE_J (= 8) therefore closes the packet.  It is
+// one of three things: a stuff violation inside a packet that goes on (the usual case), a
+// bus that went idle (J) because the EOP was lost, or a stuck line (K).  In HS the EOP
+// itself is 8 identical symbols and the detector closes the packet with eop_det there;
+// HS_RUN_LIM (> 8) is only a safety net for a missed EOP.
+//
+// ---------------------------------------------------------------------------------------
+// BIT-STUFF VIOLATION (what the SIE sees; matches the UTMI receive-error rule: RxError is
+// raised, the receive is terminated, and the receiver waits for the bus to be idle before it
+// looks for the next SYNC, so the rest of the bad packet cannot start a new one)
+//   FS/LS : the violation (7th consecutive 1) closes the packet at once, through the normal
+//           eop path.  Every byte that was complete BEFORE the violation is still delivered
+//           (rx_valid / rx_data, rx_sop on the first byte, rx_eop on the last one); the
+//           byte in progress is discarded.  rx_stuff_err is set, so RxError is high while
+//           RxActive is high, and RxActive still rises and falls once.  A packet whose
+//           violation comes before its first byte is complete gives no rx_valid / rx_sop /
+//           rx_eop at all, only RxActive + RxError (the markers belong to bytes).  The PHY
+//           does not decide the fate of the packet: the SIE / protocol layer discards it
+//           when RxError is set.  After the abort SYNC is ignored until the line is idle
+//           (see DRAIN), because the remaining bits of the packet are still on the line.
+//   HS    : a bit-stuff violation is the EOP (spec 7.1.13.2.2): normal end of packet, no
+//           error, nothing is dropped.  The sync/eop detector keeps SYNC search off until
+//           the line is idle.
 //
 // ---------------------------------------------------------------------------------------
 // ABORT (the packet is closed early through the normal eop path, so every pipeline stage
@@ -55,30 +76,44 @@
 //   FS/LS  SE0 run longer than EOP_SE0_MAX      yes      no           no          no
 //   FS/LS  SE0 run shorter than EOP_SE0_MIN,
 //          then J (only if MIN > 1)             yes      no           no          no
-//   FS/LS  IDLE_J identical symbols in packet   yes      no           yes (*)     no
-//          (J: bus idle, EOP lost; K: stuck)
+//   FS/LS  IDLE_J identical symbols in packet   yes      no           yes (*)     yes (long)
+//          (bit-stuff violation; or J: bus idle, EOP lost; K: stuck)
 //   HS     HS_RUN_LIM identical symbols, no EOP yes      no           yes         no
 //   HS     SE0 for BAD_LIMIT samples (idle)     yes      no           no          no
 //   bus_reset (usb2_rx_reset_detect)            yes      no           no          no
 //   Normal EOP, normal idle                     no       no           no          no
-//   (*) already set by the unstuffer at the 7th identical symbol
+//   (*) already set by the unstuffer at the 7th consecutive 1
 //
 // DRAIN: after an abort that leaves the rest of the packet on the line (SE1 glitch, invalid
-// EOP) the receiver ignores SYNC (sync_search_en = 0) until the line is idle again, so the
-// tail of the aborted packet is not taken for a new packet.
-//   starts : abort caused by SE1 (any speed) or by SE0 followed by K (FS/LS)
+// EOP, bit-stuff violation) the receiver ignores SYNC (sync_search_en = 0) until the line is
+// idle again, so the tail of the aborted packet is not taken for a new packet (the data of
+// the tail can contain K J K J K J K K, e.g. a 0x80 byte).
+//   starts : abort caused by SE1 (any speed), by SE0 followed by K (FS/LS), or by a FS/LS
+//            bit-stuff violation (run limit)
 //   ends on the first of:
 //     - eop_det (the real EOP of the aborted packet, if the detector reports it)
 //     - an SE0 sample, any speed: SE0 is never data, it is the EOP (FS/LS) or the idle
 //       (HS) that follows the tail, so this does not depend on eop_det
-//     - FS/LS : IDLE_J (= 8) CONSECUTIVE J samples
+//     - FS/LS : IDLE_J (= 8) CONSECUTIVE J samples                     (SE1 / SE0+K drain)
+//       FS/LS : SV_IDLE_J (= 16) CONSECUTIVE J samples                 (bit-stuff drain)
+//       The bit-stuff drain needs the longer run on purpose.  Its trigger is already 8
+//       identical symbols, so when that run is J the 8-J rule would end the drain on the
+//       very next clock and the tail would be looked at for SYNC.  The tail of a corrupted
+//       packet is not bit-stuffed, so it may hold more than 7 identical symbols; a single
+//       flipped bit gives at most 14.  16 consecutive J therefore means the bus is idle (the
+//       EOP was lost) and the next packet is not blocked for long.
 //     - bus_reset
+//   Limits: a line stuck in K (or J, if the EOP was lost) keeps the receiver blind until
+//   SE0 / EOP / bus reset / the J run above.  A tail that itself holds SV_IDLE_J or more
+//   identical J symbols (two or more damaged bits in a row) ends the drain early.
 //
 // ---------------------------------------------------------------------------------------
 // ERRORS (flags are sticky until the next SYNC; rx_error = OR of them, visible only while
 // rx_active = 1, UTMI RxError)
 //   flag          set when
-//   rx_stuff_err  - FS/LS: 7th consecutive identical symbol (from the unstuffer)
+//   rx_stuff_err  - FS/LS: 7th consecutive 1 = 8th identical symbol (bit-stuff violation;
+//                   the unstuffer reports it too).  The packet is aborted there, see
+//                   BIT-STUFF VIOLATION and DRAIN
 //                 - any speed: the identical-symbol run reached its limit without an EOP
 //                 - NOT the bit-stuff violation that forms the HS EOP: that is
 //                   the EOP, not an error
@@ -102,6 +137,7 @@ module usb2_rx_ctrl
     parameter int EOP_SE0_MIN      = 1,     // FS/LS: SE0 samples that make a valid EOP (with J)
     parameter int EOP_SE0_MAX      = 3,     // FS/LS: SE0 samples above this close the packet
     parameter int HS_RUN_LIM       = 16,    // HS: identical symbols that close a packet whose EOP was missed (must be > 8)
+    parameter int SV_IDLE_J        = 16,    // FS/LS: consecutive J samples that end the drain after a bit-stuff violation (must be > 8)
     parameter bit ALIGN_IN_RXERROR = 1'b0
 )(
     input  logic clk,
@@ -156,7 +192,8 @@ module usb2_rx_ctrl
     localparam int CNT_W        = $clog2(WIDTH);                 // width of sipo_bit_count
     localparam int HS_JUNK_BITS = 7 % WIDTH;                     // 0 + six 1s of the HS EOP reach the SIPO
     localparam int IDLE_J       = 8;                             // FS/LS: identical symbols that cannot be data (J: idle)
-    localparam int RUN_MAX      = (HS_RUN_LIM > IDLE_J) ? HS_RUN_LIM : IDLE_J; // run counter saturation value
+    localparam int RUN_MAX_HS   = (HS_RUN_LIM > IDLE_J)    ? HS_RUN_LIM : IDLE_J;
+    localparam int RUN_MAX      = (SV_IDLE_J  > RUN_MAX_HS) ? SV_IDLE_J  : RUN_MAX_HS; // run counter saturation value
     localparam int RUN_W        = $clog2(RUN_MAX + 1);           // width of the symbol run counter
     localparam int SE0_LIM_MAX  = (BAD_LIMIT > EOP_SE0_MAX + 1) ? BAD_LIMIT : (EOP_SE0_MAX + 1); // largest SE0 limit of both speeds
     localparam int SE0_W        = $clog2(SE0_LIM_MAX + 1);       // width of the SE0 run counter
@@ -164,7 +201,9 @@ module usb2_rx_ctrl
     logic pkt_active;                // a packet is in progress (from sop_eff until eop_eff)
     logic abort_req;                 // registered abort request, closes the packet through eop_eff
     logic abort_dr;                  // registered: the aborted packet leaves a tail on the line (drain needed)
+    logic abort_sv;                  // registered: that abort is a FS/LS bit-stuff violation (long drain)
     logic drain;                     // ignoring SYNC until the line is idle again after an abort
+    logic drain_long;                // the drain was started by a bit-stuff violation (needs SV_IDLE_J J samples)
     logic sop_eff;                   // accepted start of packet
     logic eop_eff;                   // accepted end of packet (real EOP or abort)
     logic jk;                        // the line sample is a J or a K
@@ -181,6 +220,8 @@ module usb2_rx_ctrl
     logic             stuff_set;     // stuff violation detected by the run limit in this clock
     logic abort_nxt;                 // abort cause detected in this clock
     logic abort_dr_nxt;              // that abort leaves a tail on the line
+    logic abort_sv_nxt;              // that abort is a FS/LS bit-stuff violation
+    logic [RUN_W-1:0] idle_j_lim;    // J samples in a row that end the current drain
     logic line_set;                  // line error detected in this clock
     logic valid_eop_run;             // the SE0 run that ends on this J is a valid FS/LS EOP
     logic drain_clr;                 // the line is idle again
@@ -266,10 +307,13 @@ module usb2_rx_ctrl
     //   - eop_det: the real EOP of the aborted packet
     //   - bus_reset
     //   - an SE0 sample (any speed): never data; the EOP (FS/LS) or the idle (HS) after the tail
-    //   - FS/LS: 8 or more consecutive J samples (run of J reached IDLE_J)
-    assign drain_clr = eop_det | bus_reset |
-                       (sample_valid & line_se0) |
-                       ((speed != HS) & run_j_nxt & (run_nxt >= RUN_W'(IDLE_J)));
+    //   - FS/LS: a run of J samples that reached IDLE_J (8) for an SE1 / SE0+K drain, or
+    //            SV_IDLE_J (16) for a bit-stuff drain (the run that caused the abort already
+    //            holds 8 identical symbols, so the short limit would end that drain at once)
+    assign idle_j_lim = drain_long ? RUN_W'(SV_IDLE_J) : RUN_W'(IDLE_J);
+    assign drain_clr  = eop_det | bus_reset |
+                        (sample_valid & line_se0) |
+                        ((speed != HS) & run_j_nxt & (run_nxt >= idle_j_lim));
 
     // ---------------------------------------------------------------
     // line supervision (only while a packet is active and not already closing)
@@ -278,6 +322,7 @@ module usb2_rx_ctrl
         line_set     = 1'b0;                              // default: no line error
         abort_nxt    = 1'b0;                              // default: no abort
         abort_dr_nxt = 1'b0;                              // default: no tail after the abort
+        abort_sv_nxt = 1'b0;                              // default: not a bit-stuff abort
         stuff_set    = 1'b0;                              // default: no run-limit stuff violation
         se0_nxt      = se0_run;                           // default: hold the SE0 run
 
@@ -319,11 +364,18 @@ module usb2_rx_ctrl
                     //          stuck) - can never be data, so the packet is closed
                     //   HS   : the detector missed the EOP (normal EOP = 8 symbols)
                     // Close the packet, otherwise it would never end.  This is a bit-stuff
-                    // violation that was not an EOP: rx_stuff_err; not a line error; no tail
-                    // follows, no drain.
+                    // violation that was not an EOP: rx_stuff_err; not a line error.
+                    //   FS/LS: the packet usually goes on after the violation, so its tail
+                    //          is still on the line: drain (long), SYNC is ignored until the
+                    //          line is idle.  Bytes completed before the violation are kept.
+                    //   HS   : no drain here (the detector holds SYNC off until idle).
                     if (run_hit) begin
                         abort_nxt = 1'b1;
                         stuff_set = 1'b1;
+                        if (speed != HS) begin
+                            abort_dr_nxt = 1'b1;
+                            abort_sv_nxt = 1'b1;
+                        end
                     end
                 end
             end
@@ -340,7 +392,9 @@ module usb2_rx_ctrl
             pkt_active    <= 1'b0;
             abort_req     <= 1'b0;
             abort_dr      <= 1'b0;
+            abort_sv      <= 1'b0;
             drain         <= 1'b0;
+            drain_long    <= 1'b0;
             se0_run       <= '0;
             run_cnt       <= '0;
             run_j         <= 1'b0;
@@ -372,6 +426,7 @@ module usb2_rx_ctrl
             // one clock after the cause
             abort_req <= abort_nxt;
             abort_dr  <= abort_dr_nxt;
+            abort_sv  <= abort_sv_nxt;
 
             // SE0 run: restarts at every new packet
             se0_run <= sop_eff ? '0 : se0_nxt;
@@ -382,8 +437,14 @@ module usb2_rx_ctrl
 
             // drain: start when an abort closes the packet and a tail follows (not when the
             // real EOP arrives together with the abort); end when the line is idle again
-            if (eop_eff && abort_req && abort_dr && !eop_det) drain <= 1'b1;
-            else if (drain_clr)                               drain <= 1'b0;
+            // drain_long remembers that the drain was started by a bit-stuff violation
+            if (eop_eff && abort_req && abort_dr && !eop_det) begin
+                drain      <= 1'b1;
+                drain_long <= abort_sv;
+            end else if (drain_clr) begin
+                drain      <= 1'b0;
+                drain_long <= 1'b0;
+            end
 
             // alignment taps: delay sop / eop / abort to the unstuffer and SIPO stages
             fin_d1 <= fin;
@@ -448,4 +509,5 @@ module usb2_rx_ctrl
     assign rx_error     = (stuff_e | line_e | (ALIGN_IN_RXERROR & align_e)) & rx_active;
 
 endmodule
+
 

@@ -1,6 +1,7 @@
 pkg.sv
 usb_clk_div.sv
 bit_enable.sv
+test_pkt_gen.sv
 piso.sv
 bit_stuffer.sv
 nrzi_encoder.sv

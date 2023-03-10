@@ -43,11 +43,11 @@ module usb_piso
     input  speed_t           usb_speed,
 
     // FIFO head
-    input  logic             fifo_valid,
-    input  logic [WIDTH-1:0] fifo_data,
-    input  logic             fifo_sop,
-    input  logic             fifo_eop,
-    output logic             fifo_pop,        // 1-clk
+    input  logic             piso_valid,
+    input  logic [WIDTH-1:0] piso_data,
+    input  logic             piso_sop,
+    input  logic             piso_eop,
+    output logic             piso_load,        // 1-clk
 
     // bit stuffer / EOP generator handshake
     input  logic             stuff_ready,     // 0 = stuffer inserting a 0
@@ -83,7 +83,7 @@ module usb_piso
     assign byte_end = (bit_cnt == CNT_W'(WIDTH-1));
     assign adv      = bit_tick && stuff_ready;
     // current byte is the last one of the packet, or the SIE ran dry
-    assign no_next  = cur_last || !fifo_valid || fifo_sop;
+    assign no_next  = cur_last || !piso_valid || piso_sop;
     // the SIE ran dry (not a normal end): FS/LS abort with a bit-stuff violation
     assign go_abort = !cur_last && (usb_speed != HS);
     assign ab_end   = (ab_cnt == AB_W'(AB_N-1));
@@ -121,11 +121,11 @@ module usb_piso
 
     //---------------- FIFO pop strobe ----------------
     always_comb begin
-        fifo_pop = 1'b0;
-        if (bit_tick && state == IDLE && fifo_valid)
-            fifo_pop = 1'b1;                                   // start / flush stale byte
+        piso_load = 1'b0;
+        if (bit_tick && state == IDLE && piso_valid)
+            piso_load = 1'b1;                                   // start / flush stale byte
         else if (adv && state == DATA && byte_end && !no_next)
-            fifo_pop = 1'b1;                                   // next byte of same packet
+            piso_load = 1'b1;                                   // next byte of same packet
     end
 
     //---------------- sequencer ----------------
@@ -140,13 +140,12 @@ module usb_piso
             underrun <= 1'b0;
         end else begin
             underrun <= 1'b0;
-
             if (bit_tick) begin
                 unique case (state)
                     IDLE: begin
-                        if (fifo_valid && fifo_sop) begin
-                            sh       <= fifo_data;      // first data byte pre-loaded
-                            cur_last <= fifo_eop;
+                        if (piso_valid && piso_sop) begin
+                            sh       <= piso_data;      // first data byte pre-loaded
+                            cur_last <= piso_eop;
                             bit_cnt  <= '0;
                             sync_cnt <= '0;
                             state    <= SYNC;
@@ -174,8 +173,8 @@ module usb_piso
                                 end else
                                     state  <= HOLD;    // last bit consumed
                             end else begin
-                                sh       <= fifo_data;
-                                cur_last <= fifo_eop;
+                                sh       <= piso_data;
+                                cur_last <= piso_eop;
                                 bit_cnt  <= '0;
                             end
                         end
