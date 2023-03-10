@@ -307,7 +307,6 @@ set groupId0 [waveform add -groups TX_IN]
 
 
 set groupId0 [waveform add -groups TX_OUTPUT]
-waveform hierarchy collapse $groupId0
 
 set id [waveform add -cdivider divider]
 
@@ -320,12 +319,10 @@ set groupId0 [waveform add -groups RX_OUT]
 set id [waveform add -cdivider divider]
 
 set groupId0 [waveform add -groups CDR_IN]
-waveform hierarchy collapse $groupId0
 
 set id [waveform add -cdivider divider]
 
 set groupId0 [waveform add -groups CDR_OUT]
-waveform hierarchy collapse $groupId0
 
 set id [waveform add -cdivider divider]
 
@@ -373,7 +370,7 @@ set id [waveform add -signals  {
 	wave::top_tb.dut.dut_tx.tx_valid
 	} ]
 
-waveform xview limits 0 2000ns
+waveform xview limits 0 2024446.481156ns
 
 #
 # Waveform Window Links

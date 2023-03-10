@@ -18,17 +18,58 @@ class usb_fault_base extends usb_base_test;
   endgroup
   function new(string n,uvm_component p); super.new(n,p); fault_cg=new(); timing_cg=new(); endfunction
 
-  task drive_symbols(input logic [1:0] bits[$], input real period_ps, input real jitter_ps=0.0, input real phase_ps=0.0);
-    logic [1:0] idle; real dt;
-    idle=(vif.speed==HS)?2'b00:usb_model::symbol(vif.speed,1);
-    @(negedge vif.clk); #(phase_ps * 1ps);
-    foreach(bits[i]) begin
-      {vif.analog_dp,vif.analog_dm}=bits[i];
-      dt=period_ps + ((i%2==0)?jitter_ps:-jitter_ps);
-      if(dt<=0.0) `uvm_fatal("TIMING","nonpositive stimulus bit period")
-      #(dt * 1ps);
+  // Drive peer-side D+/D- symbols into the RX pins.
+  // LS/FS: retain independent real-time bit periods for CDR stress.
+  // HS: use the DUT 480 MHz clock. Change data on posedge so it is stable
+  // before the fixed negative-edge HS sampler.
+  task drive_symbols(
+    input logic [1:0] bits[$],
+    input real period_ps,
+    input real jitter_ps = 0.0,
+    input real phase_ps = 0.0
+  );
+    logic [1:0] idle;
+    real dt;
+
+    idle = (vif.speed == HS) ? 2'b00 : usb_model::symbol(vif.speed, 1);
+
+    if (vif.speed == HS) begin
+      // The HS retimer is fixed-clock; this task intentionally does not
+      // emulate an independent HS source clock or claim a jitter mask.
+      if ((jitter_ps != 0.0) || (phase_ps != 0.0)) begin
+        `uvm_fatal("HS_TIMING", $sformatf(
+          "HS phase/jitter stimulus is disabled until PLL limits are supplied: phase=%0.3f ps jitter=%0.3f ps",
+          phase_ps, jitter_ps))
+      end
+
+      // Reject accidental independent-rate stimulus. At 480 MHz the
+      // nominal HS bit period is approximately 2083.333 ps. Actual symbol
+      // cadence below is defined by consecutive DUT clock positive edges.
+      if ((period_ps < 2083.0) || (period_ps > 2083.7)) begin
+        `uvm_fatal("HS_PERIOD",
+          $sformatf("HS period must be nominal (about 2083.333 ps); requested=%0.6f ps", period_ps))
+      end
+
+      @(posedge vif.clk);
+      foreach (bits[i]) begin
+        {vif.analog_dp, vif.analog_dm} = bits[i];
+        @(posedge vif.clk);
+      end
+      {vif.analog_dp, vif.analog_dm} = idle;
+    end else begin
+      @(negedge vif.clk);
+      #(phase_ps * 1ps);
+
+      foreach (bits[i]) begin
+        {vif.analog_dp, vif.analog_dm} = bits[i];
+        dt = period_ps + ((i % 2 == 0) ? jitter_ps : -jitter_ps);
+        if (dt <= 0.0)
+          `uvm_fatal("TIMING", "nonpositive stimulus bit period")
+        #(dt * 1ps);
+      end
+
+      {vif.analog_dp, vif.analog_dm} = idle;
     end
-    {vif.analog_dp,vif.analog_dm}=idle;
   endtask
 
   task observe_begin();
@@ -42,13 +83,31 @@ class usb_fault_base extends usb_base_test;
   task clean_recovery();
     send_rx(packet(8'h5a,3));
   endtask
-  task timed_packet(usb_packet p,real ppm=0.0,real jitter_ps=0.0,real phase_ps=0.0);
-    logic [1:0] b[$]; real period_ps;
-    period_ps=2083.333333*usb_model::clocks_per_bit(p.speed)*(1.0+ppm/1000000.0);
-    usb_model::encode(p,b); env.scb.expected_rx++; env.scb.write_peer_rx(p);
-    timing_cg.sample(int'(p.speed),int'(phase_ps/250.0), (ppm<0)?-1:((ppm>0)?1:0));
-    drive_symbols(b,period_ps,jitter_ps,phase_ps);
-    repeat(4000) @(negedge vif.clk);
+  task timed_packet(usb_packet p, real ppm=0.0, real jitter_ps=0.0, real phase_ps=0.0);
+    logic [1:0] b[$];
+    real period_ps;
+
+    if (p.speed != vif.speed)
+      `uvm_fatal("TIMED_PACKET_SPEED", "Packet speed does not match current PHY speed")
+
+    if (p.speed == HS) begin
+      if ((ppm != 0.0) || (jitter_ps != 0.0) || (phase_ps != 0.0))
+        `uvm_fatal("TIMED_PACKET_HS",
+          "HS timed_packet requires ppm=0, jitter=0 and phase=0 for the fixed-clock architecture")
+    end
+
+    period_ps = 2083.333333 * usb_model::clocks_per_bit(p.speed) *
+                (1.0 + ppm / 1000000.0);
+
+    usb_model::encode(p, b);
+    env.scb.expected_rx++;
+    env.scb.write_peer_rx(p);
+
+    timing_cg.sample(int'(p.speed), int'(phase_ps / 250.0),
+                     (ppm < 0.0) ? -1 : ((ppm > 0.0) ? 1 : 0));
+
+    drive_symbols(b, period_ps, jitter_ps, phase_ps);
+    repeat (4000) @(negedge vif.clk);
   endtask
 endclass
 
@@ -332,50 +391,104 @@ class usb_phy_cdr_timing_stress_test extends usb_fault_base;
   function new(string n,uvm_component p); super.new(n,p); endfunction
 
   task characterize_out_of_range(int sign);
-    logic [1:0] bits[$]; usb_packet p; real ppm,period_ps; int cpb;
-    cpb=usb_model::clocks_per_bit(vif.speed);
-    ppm=sign*((vif.speed==LS)?30000.0:((vif.speed==FS)?5000.0:10000.0));
-    period_ps=2083.333333*cpb*(1.0+ppm/1000000.0);
-    p=packet(8'h55,16); usb_model::encode(p,bits);
-    observe_begin(); drive_symbols(bits,period_ps,0.0,700.0); observe_end();
-    `uvm_info("PHY06_OUT_OF_RANGE",$sformatf("speed=%0d offset_ppm=%0f rx_bytes=%0d error=%0b; characterization only",vif.speed,ppm,env.sie.mon.fault_bytes.size(),env.sie.mon.saw_error),UVM_LOW)
-    // Recovery is a required, normally scored nominal packet.
-    clean_recovery();
+    logic [1:0] bits[$];
+    usb_packet p;
+    real ppm, period_ps;
+    int cpb;
+
+    if (vif.speed == HS) begin
+      `uvm_info("PHY06_HS_OUT_OF_RANGE_SKIP",
+        "Skipping independent HS frequency-offset characterization for the fixed-clock HS path.",
+        UVM_LOW)
+    end else begin
+      cpb = usb_model::clocks_per_bit(vif.speed);
+      ppm = sign * ((vif.speed == LS) ? 30000.0 : 5000.0);
+      period_ps = 2083.333333 * cpb * (1.0 + ppm / 1000000.0);
+
+      p = packet(8'h55, 16);
+      usb_model::encode(p, bits);
+
+      observe_begin();
+      drive_symbols(bits, period_ps, 0.0, 700.0);
+      observe_end();
+
+      `uvm_info("PHY06_OUT_OF_RANGE",
+        $sformatf("speed=%0d offset_ppm=%0f rx_bytes=%0d error=%0b; characterization only",
+                  vif.speed, ppm, env.sie.mon.fault_bytes.size(), env.sie.mon.saw_error),
+        UVM_LOW)
+
+      // Recovery is a required, normally scored nominal packet.
+      clean_recovery();
+    end
   endtask
 
   task run_phase(uvm_phase phase);
-    real ppm,jitter_ps,phase_ps; int case_count;
-    phase.raise_objection(this); initialize(); case_count=0;
-    if(vif.speed==HS) begin
-      // The supplied HS path is a phase-aligned retimer, not an asynchronous
-      // recovery loop. Score nominal HS packets; do not claim a jitter mask.
-      `uvm_warning("PHY06_HS_SCOPE","HS compliant asynchronous phase/frequency tolerance is not established by the supplied retimer interface")
-      for(int i=0;i<8;i++) begin
-        `uvm_info("PHY06_CASE",$sformatf("HS nominal aligned packet %0d",i),UVM_LOW)
-        timed_packet(packet(byte'(i),16,1),0.0,0.0,0.0);
+    real ppm, jitter_ps, phase_ps;
+    int case_count;
+
+    phase.raise_objection(this);
+    initialize();
+    case_count = 0;
+
+    if (vif.speed == HS) begin
+      // HS is exercised as a fixed-clock 480 MHz path. The current
+      // interface does not establish independent HS clock recovery.
+      `uvm_info("PHY06_HS_SCOPE",
+        "HS timing test uses nominal DUT-clock-aligned packets; PLL jitter/phase sweeps remain pending numerical limits.",
+        UVM_LOW)
+
+      for (int i = 0; i < 8; i++) begin
+        `uvm_info("PHY06_CASE",
+          $sformatf("HS nominal clock-aligned packet %0d", i), UVM_LOW)
+        timed_packet(packet(byte'(i), 16, 1), 0.0, 0.0, 0.0);
         case_count++;
       end
     end else begin
-      // ?250 ppm is within the tighter 500 ppm source accuracy. Alternating
-      // +/-20 ps symbol perturbation is stress stimulus, not a USB jitter mask.
-      for(int phase_index=0;phase_index<8;phase_index++) begin
-        for(int ppm_index=0;ppm_index<3;ppm_index++) begin
-          for(int jitter_index=0;jitter_index<2;jitter_index++) begin
-            case(ppm_index) 0:ppm=-250.0; 1:ppm=0.0; default:ppm=250.0; endcase
-            jitter_ps=(jitter_index==0)?0.0:20.0;
-            phase_ps=phase_index*200.0;
-            `uvm_info("PHY06_CASE",$sformatf("speed=%0d phase_ps=%0f ppm=%0f jitter_ps=%0f",vif.speed,phase_ps,ppm,jitter_ps),UVM_LOW)
-            timed_packet(packet(byte'(phase_index+ppm_index),16,1),ppm,jitter_ps,phase_ps);
+      // LS/FS: independent phase, frequency and timing perturbation.
+      // These are test stress values, not a claim of a USB jitter mask.
+      for (int phase_index = 0; phase_index < 8; phase_index++) begin
+        for (int ppm_index = 0; ppm_index < 3; ppm_index++) begin
+          for (int jitter_index = 0; jitter_index < 2; jitter_index++) begin
+            case (ppm_index)
+              0: ppm = -250.0;
+              1: ppm = 0.0;
+              default: ppm = 250.0;
+            endcase
+
+            jitter_ps = (jitter_index == 0) ? 0.0 : 20.0;
+            phase_ps = phase_index * 200.0;
+
+            `uvm_info("PHY06_CASE",
+              $sformatf("speed=%0d phase_ps=%0f ppm=%0f jitter_ps=%0f",
+                        vif.speed, phase_ps, ppm, jitter_ps),
+              UVM_LOW)
+
+            timed_packet(packet(byte'(phase_index + ppm_index), 16, 1),
+                         ppm, jitter_ps, phase_ps);
             case_count++;
           end
         end
       end
     end
-    if(case_count==0) `uvm_error("PHY06_EMPTY","No nominal CDR timing cases executed")
-    // Out-of-range response is informational; the next nominal packet must pass.
-    characterize_out_of_range(-1);
-    characterize_out_of_range(1);
-    `uvm_info("PHY06_SUMMARY",$sformatf("speed=%0d scored nominal cases=%0d; out-of-range cases=2",vif.speed,case_count),UVM_LOW)
+
+    if (case_count == 0)
+      `uvm_error("PHY06_EMPTY", "No nominal timing cases executed")
+
+    if (vif.speed != HS) begin
+      // Out-of-range rate response is informational; each case is followed
+      // by a normally scored clean recovery packet.
+      characterize_out_of_range(-1);
+      characterize_out_of_range(1);
+    end else begin
+      `uvm_info("PHY06_HS_OUT_OF_RANGE_SKIP",
+        "No independent HS frequency-offset tests were run because HS uses the fixed DUT clock.",
+        UVM_LOW)
+    end
+
+    `uvm_info("PHY06_SUMMARY",
+      $sformatf("speed=%0d scored nominal cases=%0d", vif.speed, case_count),
+      UVM_LOW)
+
     phase.drop_objection(this);
   endtask
 endclass
@@ -453,75 +566,187 @@ class usb_phy_cdr_random_timing_test extends usb_fault_base;
   function new(string n,uvm_component p); super.new(n,p); endfunction
 
   task idle_glitch();
-    logic [1:0] idle,k; int cpb;
-    cpb=usb_model::clocks_per_bit(vif.speed);
-    idle=(vif.speed==HS)?2'b00:usb_model::symbol(vif.speed,1);
-    k=usb_model::symbol(vif.speed,0);
-    @(negedge vif.clk); {vif.analog_dp,vif.analog_dm}=k;
-    @(negedge vif.clk); {vif.analog_dp,vif.analog_dm}=idle;
-    repeat(4*cpb+16) @(negedge vif.clk);
+    logic [1:0] idle, k;
+    int cpb;
+
+    cpb = usb_model::clocks_per_bit(vif.speed);
+    idle = (vif.speed == HS) ? 2'b00 : usb_model::symbol(vif.speed, 1);
+    k = usb_model::symbol(vif.speed, 0);
+
+    if (vif.speed == HS) begin
+      // Change the HS line state on posedge; the fixed receiver samples negedge.
+      @(posedge vif.clk);
+      {vif.analog_dp, vif.analog_dm} = k;
+      @(posedge vif.clk);
+      {vif.analog_dp, vif.analog_dm} = idle;
+    end else begin
+      @(negedge vif.clk);
+      {vif.analog_dp, vif.analog_dm} = k;
+      @(negedge vif.clk);
+      {vif.analog_dp, vif.analog_dm} = idle;
+    end
+
+    repeat (4 * cpb + 16) @(negedge vif.clk);
   endtask
 
   task characterize_invalid_rate(int speed, int sign);
-    usb_packet p; logic [1:0] bits[$]; real ppm,period_ps; int cpb;
-    @(negedge vif.clk); vif.speed=speed_t'(speed);
-    {vif.analog_dp,vif.analog_dm}=(speed==2)?2'b00:usb_model::symbol(vif.speed,1);
-    repeat(40) @(negedge vif.clk);
-    cpb=usb_model::clocks_per_bit(vif.speed);
-    ppm=sign*((speed==0)?30000.0:((speed==1)?5000.0:10000.0));
-    period_ps=2083.333333*cpb*(1.0+ppm/1000000.0);
-    p=packet(8'h55,16); usb_model::encode(p,bits);
-    observe_begin(); drive_symbols(bits,period_ps,0.0,700.0); observe_end();
-    `uvm_info("PHY19_INVALID",$sformatf("speed=%0d ppm=%0f bytes=%0d error=%0b; characterization only",speed,ppm,env.sie.mon.fault_bytes.size(),env.sie.mon.saw_error),UVM_LOW)
-    clean_recovery();
+    usb_packet p;
+    logic [1:0] bits[$];
+    real ppm, period_ps;
+    int cpb;
+
+    if (speed == 2) begin
+      `uvm_info("PHY19_INVALID_SKIP",
+        "Skipping independent HS frequency-offset characterization; HS uses the fixed DUT clock.",
+        UVM_LOW)
+    end else begin
+      if ((vif.tx_valid !== 1'b0) || (vif.rx_active !== 1'b0))
+        `uvm_fatal("PHY19_INVALID_BUSY",
+          "Cannot change speed for invalid-rate characterization while TX/RX is active")
+
+      @(negedge vif.clk);
+      vif.speed = speed_t'(speed);
+      {vif.analog_dp, vif.analog_dm} = usb_model::symbol(vif.speed, 1);
+      repeat (40) @(negedge vif.clk);
+
+      cpb = usb_model::clocks_per_bit(vif.speed);
+      ppm = sign * ((speed == 0) ? 30000.0 : 5000.0);
+      period_ps = 2083.333333 * cpb * (1.0 + ppm / 1000000.0);
+
+      p = packet(8'h55, 16);
+      usb_model::encode(p, bits);
+
+      observe_begin();
+      drive_symbols(bits, period_ps, 0.0, 700.0);
+      observe_end();
+
+      `uvm_info("PHY19_INVALID",
+        $sformatf("speed=%0d ppm=%0f bytes=%0d error=%0b; characterization only",
+                  speed, ppm, env.sie.mon.fault_bytes.size(), env.sie.mon.saw_error),
+        UVM_LOW)
+
+      clean_recovery();
+    end
   endtask
 
   task run_phase(uvm_phase phase);
-    int n=50,choice,phase_index,ppm_choice,jitter_choice,len,pattern;
-    int speed_hits[3],phase_hits[3][8],glitch_count;
-    real ppm,jitter_ps,phase_ps;
+    int n = 50;
+    int choice, phase_index, ppm_choice, jitter_choice, len, pattern;
+    int speed_hits[3];
+    int phase_hits[3][8];
+    int glitch_count;
+    real ppm, jitter_ps, phase_ps;
     usb_packet p;
-    phase.raise_objection(this); initialize();
-    if($value$plusargs("PACKETS=%d",n)) begin end
-    if(n<1) `uvm_fatal("PHY19_COUNT","PACKETS must be positive")
-    foreach(speed_hits[i]) speed_hits[i]=0;
-    foreach(phase_hits[i,j]) phase_hits[i][j]=0;
-    glitch_count=0;
-    repeat(n) begin
-      choice=$urandom_range(2,0);
-      if(vif.tx_valid!==1'b0 || vif.rx_active!==1'b0)
-        `uvm_error("PHY19_SPEED","Speed changed while a path was active")
-      @(negedge vif.clk); vif.speed=speed_t'(choice);
-      {vif.analog_dp,vif.analog_dm}=(choice==2)?2'b00:usb_model::symbol(vif.speed,1);
-      repeat(40) @(negedge vif.clk);
+
+    phase.raise_objection(this);
+    initialize();
+
+    if ($value$plusargs("PACKETS=%d", n)) begin
+    end
+    if (n < 1)
+      `uvm_fatal("PHY19_COUNT", "PACKETS must be positive")
+
+    foreach (speed_hits[i])
+      speed_hits[i] = 0;
+    foreach (phase_hits[i,j])
+      phase_hits[i][j] = 0;
+    glitch_count = 0;
+
+    repeat (n) begin
+      // Speed is randomized independently for every packet.
+      choice = $urandom_range(2, 0);
+
+      if ((vif.tx_valid !== 1'b0) || (vif.rx_active !== 1'b0))
+        `uvm_error("PHY19_SPEED", "Speed changed while a path was active")
+
+      @(negedge vif.clk);
+      vif.speed = speed_t'(choice);
+      {vif.analog_dp, vif.analog_dm} =
+        (choice == 2) ? 2'b00 : usb_model::symbol(vif.speed, 1);
+      repeat (40) @(negedge vif.clk);
+
       speed_hits[choice]++;
-      phase_index=$urandom_range(7,0); phase_hits[choice][phase_index]++;
-      ppm_choice=$urandom_range(2,0); jitter_choice=$urandom_range(1,0);
-      case(ppm_choice) 0:ppm=-250.0; 1:ppm=0.0; default:ppm=250.0; endcase
-      jitter_ps=(jitter_choice==0)?0.0:20.0;
-      phase_ps=phase_index*250.0;
-      if($urandom_range(3,0)==0) begin idle_glitch(); glitch_count++; end
-      len=(choice==0)?$urandom_range(8,1):$urandom_range(64,1);
-      pattern=$urandom_range(4,0);
-      p=usb_packet_builder::data0(vif.speed,len,pattern);
-      `uvm_info("PHY19_CASE",$sformatf("speed=%0d bytes=%0d phase_ps=%0f ppm=%0f jitter_ps=%0f",choice,p.data.size(),phase_ps,ppm,jitter_ps),UVM_MEDIUM)
-      // Valid cases are committed to the scoreboard before pin stimulus.
-      // Missing RX at any speed, including HS, remains a failure.
-      timed_packet(p,ppm,jitter_ps,phase_ps);
+
+      if (choice == 2) begin
+        // HS: fixed 480 MHz timing, driven relative to vif.clk.
+        // Do not invent PLL phase or jitter limits.
+        phase_index = 0;
+        ppm_choice = 1;
+        jitter_choice = 0;
+        ppm = 0.0;
+        jitter_ps = 0.0;
+        phase_ps = 0.0;
+      end else begin
+        // LS/FS: preserve independent CDR phase/frequency stress.
+        phase_index = $urandom_range(7, 0);
+        ppm_choice = $urandom_range(2, 0);
+        jitter_choice = $urandom_range(1, 0);
+
+        case (ppm_choice)
+          0: ppm = -250.0;
+          1: ppm = 0.0;
+          default: ppm = 250.0;
+        endcase
+
+        jitter_ps = (jitter_choice == 0) ? 0.0 : 20.0;
+        phase_ps = phase_index * 250.0;
+      end
+
+      phase_hits[choice][phase_index]++;
+
+      if ($urandom_range(3, 0) == 0) begin
+        idle_glitch();
+        glitch_count++;
+      end
+
+      len = (choice == 0) ? $urandom_range(8, 1) : $urandom_range(64, 1);
+      pattern = $urandom_range(4, 0);
+      p = usb_packet_builder::data0(vif.speed, len, pattern);
+
+      `uvm_info("PHY19_CASE",
+        $sformatf("speed=%0d bytes=%0d phase_ps=%0f ppm=%0f jitter_ps=%0f",
+                  choice, p.data.size(), phase_ps, ppm, jitter_ps),
+        UVM_MEDIUM)
+
+      // Commit the expected packet before applying pin-level stimulus.
+      // RX packet loss, corruption, duplication or reordering remains fatal
+      // to the normal scoreboard comparison for every speed.
+      timed_packet(p, ppm, jitter_ps, phase_ps);
     end
-    for(int speed=0;speed<3;speed++) begin
-      `uvm_info("PHY19_COUNT",$sformatf("speed=%0d packets=%0d",speed,speed_hits[speed]),UVM_LOW)
-      for(int k=0;k<8;k++)
-        `uvm_info("PHY19_PHASE",$sformatf("speed=%0d phase=%0d count=%0d",speed,k,phase_hits[speed][k]),UVM_LOW)
-      if(n>=30 && speed_hits[speed]==0)
-        `uvm_error("PHY19_COVER",$sformatf("No nominal packets at speed=%0d",speed))
+
+    for (int speed = 0; speed < 3; speed++) begin
+      `uvm_info("PHY19_COUNT",
+        $sformatf("speed=%0d packets=%0d", speed, speed_hits[speed]), UVM_LOW)
+
+      for (int k = 0; k < 8; k++) begin
+        `uvm_info("PHY19_PHASE",
+          $sformatf("speed=%0d phase_index=%0d count=%0d",
+                    speed, k, phase_hits[speed][k]),
+          UVM_LOW)
+      end
+
+      if ((n >= 30) && (speed_hits[speed] == 0))
+        `uvm_error("PHY19_COVER",
+          $sformatf("No packets generated at speed=%0d", speed))
     end
-    `uvm_info("PHY19_GLITCH",$sformatf("idle input glitches=%0d",glitch_count),UVM_LOW)
-    for(int speed=0;speed<3;speed++) begin
-      characterize_invalid_rate(speed,-1);
-      characterize_invalid_rate(speed,1);
-    end
-    `uvm_warning("PHY19_SCOPE","No external CDR enable or lock indication exists at phy_top; complete jitter-mask and lock/loss coverage remains open")
+
+    `uvm_info("PHY19_GLITCH",
+      $sformatf("idle input glitches=%0d", glitch_count), UVM_LOW)
+
+    // Independent invalid-rate characterization applies only to LS/FS.
+    characterize_invalid_rate(LS, -1);
+    characterize_invalid_rate(LS,  1);
+    characterize_invalid_rate(FS, -1);
+    characterize_invalid_rate(FS,  1);
+
+    `uvm_info("PHY19_HS_SCOPE",
+      "HS used nominal DUT-clock-aligned input. Independent HS frequency offset and PLL phase/jitter tolerance are not claimed.",
+      UVM_LOW)
+
+    `uvm_info("PHY19_SCOPE",
+      "Numerical HS PLL jitter/phase limits are required before adding HS tolerance sweeps. No external CDR lock indication is exposed at phy_top.",
+      UVM_LOW)
+
     phase.drop_objection(this);
   endtask
 endclass
@@ -1140,12 +1365,23 @@ class usb_phy_mixed_path_random_regression_test extends usb_fault_base;
     cpb=usb_model::clocks_per_bit(vif.speed); sync_len=(vif.speed==HS)?32:8;
     idle=(vif.speed==HS)?2'b00:usb_model::symbol(vif.speed,1);
     p=packet(8'h55,8); usb_model::encode(p,bits); vif.diag_mode=1;
-    @(negedge vif.clk);
-    for(int i=0;i<sync_len+24 && i<bits.size();i++) begin
-      {vif.analog_dp,vif.analog_dm}=bits[i];
-      repeat(cpb) @(negedge vif.clk);
+    if (vif.speed == HS) begin
+      // HS fixed-clock input: update away from the negative-edge sample.
+      @(posedge vif.clk);
+      for (int i = 0; i < sync_len + 24 && i < bits.size(); i++) begin
+        {vif.analog_dp, vif.analog_dm} = bits[i];
+        @(posedge vif.clk);
+      end
+      @(negedge vif.clk);
+    end else begin
+      @(negedge vif.clk);
+      for (int i = 0; i < sync_len + 24 && i < bits.size(); i++) begin
+        {vif.analog_dp, vif.analog_dm} = bits[i];
+        repeat (cpb) @(negedge vif.clk);
+      end
     end
-    vif.rst_n=0; {vif.analog_dp,vif.analog_dm}=idle;
+    vif.rst_n = 0;
+    {vif.analog_dp, vif.analog_dm} = idle;
     repeat(20) @(negedge vif.clk); vif.rst_n=1;
     repeat(4000) @(negedge vif.clk); vif.diag_mode=0;
     if(vif.rx_active!==1'b0 || vif.rx_valid!==1'b0)

@@ -29,6 +29,9 @@ module phy_top #(
 	// analog front end inputs to CDR block
    	input logic 			 analog_d_plus,
 	input logic 			 analog_d_minus,
+    
+    // HS device test modes (new): USB 2.0 TEST_MODE selector, 0 = off
+	input  logic [2:0]       test_sel,
 
 	// SIE <-> PHY interface 
     input  logic             sof_packet,     // HS: use 40-bit SOF EOP
@@ -86,7 +89,8 @@ module phy_top #(
     				.sie_ready   (sie_ready),
     				.dp          (dp),
     				.dm          (dm),
-					.tx_valid    (tx_valid)
+					.tx_valid    (tx_valid),
+					.test_sel	 (test_sel)
 	);
 	// phy Rx path
 	phy_rx_top #(
