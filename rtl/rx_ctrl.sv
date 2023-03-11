@@ -80,7 +80,7 @@
 //          (bit-stuff violation; or J: bus idle, EOP lost; K: stuck)
 //   HS     HS_RUN_LIM identical symbols, no EOP yes      no           yes         no
 //   HS     SE0 for BAD_LIMIT samples (idle)     yes      no           no          no
-//   bus_reset (usb2_rx_reset_detect)            yes      no           no          no
+//   bus_reset (usb2_phy_spd_ctrl)               yes      no           no          no
 //   Normal EOP, normal idle                     no       no           no          no
 //   (*) already set by the unstuffer at the 7th consecutive 1
 //
@@ -143,7 +143,7 @@ module usb2_rx_ctrl
     input  logic clk,
     input  logic rst_n,
     input  speed_t speed,
-    input  logic bus_reset,      // from usb2_rx_reset_detect
+    input  logic bus_reset,      // from usb2_phy_spd_ctrl, through phy_rx_top
 
     // line samples (same clock as sample_valid)
     input  logic sample_valid,
@@ -509,5 +509,4 @@ module usb2_rx_ctrl
     assign rx_error     = (stuff_e | line_e | (ALIGN_IN_RXERROR & align_e)) & rx_active;
 
 endmodule
-
 

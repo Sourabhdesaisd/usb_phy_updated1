@@ -140,6 +140,7 @@ module usb_piso
             underrun <= 1'b0;
         end else begin
             underrun <= 1'b0;
+
             if (bit_tick) begin
                 unique case (state)
                     IDLE: begin

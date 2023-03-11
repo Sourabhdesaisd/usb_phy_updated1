@@ -46,3 +46,4 @@ module usb_nrzi_encoder (
     end
 endmodule
 
+

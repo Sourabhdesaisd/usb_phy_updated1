@@ -69,4 +69,4 @@ module usb_sipo #(
     end
 
 endmodule
- 
+

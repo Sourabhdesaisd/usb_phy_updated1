@@ -273,4 +273,3 @@ module usb2_rx_sync_eop_detector
     end
 endmodule
 
-

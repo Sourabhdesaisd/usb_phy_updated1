@@ -1,17 +1,30 @@
+// phy_top: PHY top of the USB 2.0 device PHY: TX path, RX path, CDR and the speed / power control (usb2_phy_spd_ctrl), which is always part of it.
+//   usb_speed is the speed CAPABILITY of the device (LS / FS / HS-capable).  The speed that TX, RX and CDR really run at is the internal net "speed" (the output phy_speed is the same value seen at the SIE clock, up to one SIE clock later): FS after
+//   attach, HS after a successful chirp handshake (reset), FS again when the bus has been idle for 3 ms (suspend or reset, 7.1.7.5 / 7.1.7.6).
+//
+// Clocks and time references (USB 2.0 specification, revision 2.0 text)
+//   clk 480 MHz = HS bit rate 480.00 Mb/s +/- 500 ppm (7.1.11); the FS / LS bit times (83.33 ns / 666.7 ns) are 40 / 320 clk.
+//   sie_clk_en: one pulse per 8 clk = 60 MHz SIE clock (HS: one byte per SIE clock).  It is an input of this module; the
+//     divider outside (usb_sie_clk_gen) makes it.  phy_speed, suspended and rx_bus_reset change only in a clk cycle with
+//     sie_clk_en = 1 (the SIE sees them up to 2 SIE clocks = 33 ns after the speed control changed them: negligible
+//     against TWTHS = 500 us, 7.1.7.5 step 8a).
+//   All times of the reset / chirp / suspend / resume / remote wakeup sequences are in usb2_phy_spd_ctrl (table "TIME
+//   REFERENCES" in its header: TFILT / TFILTSE0 2.5 us, TWTRSTFS, TUCH 1.0 ms, TUCHEND 7.0 ms, TWTFS 1.0 .. 2.5 ms, TWTHS
+//   500 us, TWTREV 3.0 .. 3.125 ms, TWTRSTHS 100 .. 875 us, TWTRSM 5 ms, TDRSMUP 1 .. 15 ms; Table 7-14 and 7.1.7.5 .. 7.1.7.7).
+//   Packet level times: SYNC 8 symbols (LS / FS) or 32 symbols (HS) 7.1.10; EOP 7.1.13.2.1 / 7.1.13.2.2; inter-packet delay 7.1.18.
 module phy_top #(
 	parameter int WIDTH      = 8,
-    parameter int FIFO_DEPTH = 16,
     parameter int CLK_HZ            = 480_000_000,
     parameter int BAD_LIMIT         = 8,
-    parameter int HS_SYNC_MIN_ALT   = 11,    // HS: 12-symbol minimum SYNC (hubs may truncate 4 bits each)
-    parameter int HS_SYNC_MAX_ALT   = 31,    // HS: max alternating symbols (full 32-symbol SYNC)
-    parameter int FSLS_SYNC_MIN_ALT = 7,     // FS/LS: 8-symbol SYNC
+    parameter int HS_SYNC_MIN_ALT   = 11,  // HS SYNC is 32 symbols (7.1.10); hubs may drop up to 4 bits each, so the receiver accepts a SYNC down to 12 symbols
+    parameter int HS_SYNC_MAX_ALT   = 31,  // HS: max alternating symbols (full 32-symbol SYNC, 7.1.10)
+    parameter int FSLS_SYNC_MIN_ALT = 7,  // FS/LS: SYNC is 8 symbols = KJ KJ KJ KK (7.1.10)
     parameter int FSLS_SYNC_MAX_ALT = 15,    // FS/LS: max alternating symbols (up to 4 extra KJ pairs tolerated)
     parameter int SYNC_ERR_MIN      = 5,
-    parameter int EOP_SE0_MIN       = 1,     // FS/LS EOP: SE0 samples before J (spec: accept SE0 down to ~1 bit)
+    parameter int EOP_SE0_MIN       = 1,  // FS/LS EOP (7.1.13.2.1): the transmitter sends SE0 for 2 bit times and then J; the receiver accepts a shorter SE0 down to about 1 bit
     parameter int EOP_SE0_MAX       = 3,
     parameter int HS_HOLDOFF_MAX    = 16384, // HS: SYNC search off after EOP until line idle (safety limit)
-    parameter int RESET_SE0_NS      = 2500,  // LS/FS bus reset: SE0 longer than 2.5 us
+    parameter int RESET_SE0_NS      = 2500,  // TFILT / TFILTSE0 = 2.5 us (Table 7-13 / 7-14): SE0, K and J must last this long for reset, resume and chirp detection (speed / power control)
     parameter bit ALIGN_IN_RXERROR  = 1'b0,
 	parameter int EB_DEPTH			= 16,
 	parameter int EB_PREFILL        = 2
@@ -29,9 +42,13 @@ module phy_top #(
 	// analog front end inputs to CDR block
    	input logic 			 analog_d_plus,
 	input logic 			 analog_d_minus,
-    
-    // HS device test modes (new): USB 2.0 TEST_MODE selector, 0 = off
-	input  logic [2:0]       test_sel,
+	
+	input logic [2:0] test_sel,
+
+	// NEW: speed / power control
+	input  logic             connect_en,     // VBUS valid and soft connect
+	input  logic             hs_squelch,     // HS envelope detector, 1 = no signal (tie to 1'b1 if the analog side has none)
+	input  logic             wakeup_req,     // remote wakeup request from the protocol layer / device framework
 
 	// SIE <-> PHY interface 
     input  logic             sof_packet,     // HS: use 40-bit SOF EOP
@@ -55,21 +72,71 @@ module phy_top #(
     output logic             rx_align_err,
     output logic             rx_line_err,
     output logic             rx_sync_err,
-    output logic             rx_bus_reset     // LS/FS: SE0 held > 2.5 us (always 0 in HS)
+    output logic             rx_bus_reset,    // bus reset of the speed / power control (LS / FS / HS), seen at the SIE clock
+
+    // NEW: speed / power control (analog switches and status)
+    output speed_t           phy_speed,       // same value as the internal "speed" of TX / RX / CDR, seen at the SIE clock (up to one SIE clock later); changes only in a sie_clk_en cycle
+    output logic             pu_en,           // 1.5 k pull-up (D+, or D- when phy_speed = LS)
+    output logic             hs_term_en,      // HS terminations + HS driver / receiver
+    output logic             chirp_k_en,      // drive chirp K (HS current into D-)
+    output logic             resume_k_en,     // drive FS K (remote wakeup resume)
+    output logic             suspended        // link is suspended; changes only at the SIE clock edge (like the RX outputs)
 );
 	// from CDR / sampler block output
     logic             d_plus;
     logic             d_minus;
 	logic recovered_bit_clk;
 	logic rx_eb_overflow;
-	speed_t speed;
+	speed_t speed;              // speed of TX / RX / CDR, from the speed / power control
+	speed_t speed_cap;          // NEW: usb_speed, checked (capability)
+	logic   fsm_bus_reset;      // NEW
+	logic   force_k;            // NEW: chirp K / resume K on dp / dm
+	logic   suspended_fsm;      // NEW: raw output of the control (480 MHz), re-registered at the SIE clock for the output
 	always_comb begin
 		case(usb_speed)
-			LS:speed = LS;
-			FS:speed = FS;
-			HS:speed = HS;
-			default: speed=FS;
+			LS:speed_cap = LS;
+			FS:speed_cap = FS;
+			HS:speed_cap = HS;
+			default: speed_cap=FS;
 		endcase
+	end
+
+	// NEW: speed / power control: reset, chirp, suspend, resume, remote wakeup (reads the raw analog line, not the CDR output)
+	usb2_phy_spd_ctrl #(
+				.CLK_HZ			(CLK_HZ),
+				.TFILT_NS		(RESET_SE0_NS)
+				) u_spd (
+		.clk			(clk),
+		.rst_n			(rst_n),
+		.cap_speed		(speed_cap),
+		.connect_en		(connect_en),
+		.lin_dp			(analog_d_plus),
+		.lin_dm			(analog_d_minus),
+		.hs_squelch		(hs_squelch),
+		.rx_active		(RxActive),
+		.tx_active		(tx_valid),
+		.wakeup_req		(wakeup_req),
+		.susp_inhibit	((test_sel >= 3'd1) && (test_sel <= 3'd4)),   // HS test modes: bus may stay quiet > 3 ms
+		.phy_speed		(speed),
+		.pu_en			(pu_en),
+		.hs_term_en		(hs_term_en),
+		.chirp_k_en		(chirp_k_en),
+		.resume_k_en	(resume_k_en),
+		.suspended		(suspended_fsm),
+		.bus_reset		(fsm_bus_reset)
+	);
+	assign force_k      = chirp_k_en | resume_k_en;
+
+	// NEW: SIE-facing status (protocol layer, 60 MHz): registers that change only in the clk cycle where sie_clk_en = 1, the same rule as
+	// every output of the RX elastic buffer, so the SIE sees stable values for a whole SIE clock.  The analog switches stay unregistered.
+	always_ff @(posedge clk or negedge rst_n) begin
+		if (!rst_n) begin
+			phy_speed <= FS;
+			suspended <= 1'b0;
+		end else if (sie_clk_en) begin
+			phy_speed <= speed;
+			suspended <= suspended_fsm;
+		end
 	end
 
 	// phy Tx path
@@ -89,13 +156,13 @@ module phy_top #(
     				.sie_ready   (sie_ready),
     				.dp          (dp),
     				.dm          (dm),
-					.tx_valid    (tx_valid),
-					.test_sel	 (test_sel)
+				    .tx_valid    (tx_valid),
+				    .test_sel	 (test_sel),
+				    .force_k	 (force_k)          // NEW
 	);
 	// phy Rx path
 	phy_rx_top #(
     			.WIDTH				(WIDTH),             
-    			.CLK_HZ 			(CLK_HZ),           
     			.BAD_LIMIT  		(BAD_LIMIT),       
     			.HS_SYNC_MIN_ALT 	(HS_SYNC_MIN_ALT),     
     			.HS_SYNC_MAX_ALT 	(HS_SYNC_MAX_ALT),     
@@ -105,7 +172,6 @@ module phy_top #(
     			.EOP_SE0_MIN		(EOP_SE0_MIN),         
     			.EOP_SE0_MAX		(EOP_SE0_MAX),       
     			.HS_HOLDOFF_MAX		(HS_HOLDOFF_MAX),    
-    			.RESET_SE0_NS		(RESET_SE0_NS),        
     			.ALIGN_IN_RXERROR	(ALIGN_IN_RXERROR),
 				.EB_DEPTH			(EB_DEPTH),
 				.EB_PREFILL			(EB_PREFILL)
@@ -114,6 +180,7 @@ module phy_top #(
     			.rst_n			(rst_n),
     			.usb_speed		(speed),
 				.sie_clk_en		(sie_clk_en),
+				.bus_reset		(fsm_bus_reset),   // NEW: reset of the speed / power control
     			.d_plus			(d_plus),
     			.d_minus		(d_minus),
     			.sample_valid	(recovered_bit_clk),
@@ -145,3 +212,4 @@ module phy_top #(
     );
 	
 endmodule
+

@@ -17,3 +17,4 @@ module tx_line_state_converter
     assign line_valid = nrzi_valid;
 endmodule
 
+

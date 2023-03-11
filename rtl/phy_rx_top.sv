@@ -42,21 +42,20 @@
 //                SIE clock as RxError until the next packet starts.
 //   rx_sync_err: one SIE clock pulse, not packet related.
 //   rx_eb_overflow (new, optional): a byte of the last packet was dropped (also sets RxError).
+//   bus_reset (new input) / rx_bus_reset: the bus reset of the speed / power control, passed through the elastic buffer to the SIE.
 module phy_rx_top
     import usb_phy_pkg::*;
 #(
     parameter int WIDTH             = 8,
-    parameter int CLK_HZ            = 480_000_000,
     parameter int BAD_LIMIT         = 8,
-    parameter int HS_SYNC_MIN_ALT   = 11,    // HS: 12-symbol minimum SYNC (hubs may truncate 4 bits each)
-    parameter int HS_SYNC_MAX_ALT   = 31,    // HS: max alternating symbols (full 32-symbol SYNC)
-    parameter int FSLS_SYNC_MIN_ALT = 7,     // FS/LS: 8-symbol SYNC
+    parameter int HS_SYNC_MIN_ALT   = 11,  // HS SYNC is 32 symbols (7.1.10); hubs may drop up to 4 bits each, so the receiver accepts a SYNC down to 12 symbols
+    parameter int HS_SYNC_MAX_ALT   = 31,  // HS: max alternating symbols (full 32-symbol SYNC, 7.1.10)
+    parameter int FSLS_SYNC_MIN_ALT = 7,  // FS/LS: SYNC is 8 symbols = KJ KJ KJ KK (7.1.10)
     parameter int FSLS_SYNC_MAX_ALT = 15,    // FS/LS: max alternating symbols (up to 4 extra KJ pairs tolerated)
     parameter int SYNC_ERR_MIN      = 5,
-    parameter int EOP_SE0_MIN       = 1,     // FS/LS EOP: SE0 samples before J (spec: accept SE0 down to ~1 bit)
+    parameter int EOP_SE0_MIN       = 1,  // FS/LS EOP (7.1.13.2.1): the transmitter sends SE0 for 2 bit times and then J; the receiver accepts a shorter SE0 down to about 1 bit
     parameter int EOP_SE0_MAX       = 3,
     parameter int HS_HOLDOFF_MAX    = 16384, // HS: SYNC search off after EOP until line idle (safety limit)
-    parameter int RESET_SE0_NS      = 2500,  // LS/FS bus reset: SE0 longer than 2.5 us
     parameter bit ALIGN_IN_RXERROR  = 1'b0,
     parameter int EB_DEPTH          = 16,    // elastic buffer: tokens (power of 2)
     parameter int EB_PREFILL        = 2      // elastic buffer: bytes queued before RxActive is raised
@@ -65,6 +64,7 @@ module phy_rx_top
     input  logic             rst_n,
     input  speed_t 			 usb_speed,
     input  logic             sie_clk_en,      // NEW: 1 in the clk cycle that ends at the SIE clock rising edge
+    input  logic             bus_reset,       // NEW: bus reset from the speed / power control (level, from usb2_phy_spd_ctrl; works in HS too)
 
     // from CDR / sampler block
     input  logic             d_plus,
@@ -87,7 +87,7 @@ module phy_rx_top
     output logic             rx_align_err,
     output logic             rx_line_err,
     output logic             rx_sync_err,
-    output logic             rx_bus_reset,    // LS/FS: SE0 held > 2.5 us (always 0 in HS)
+    output logic             rx_bus_reset,    // bus reset of the speed / power control, seen by the SIE at the SIE clock
     output logic             rx_eb_overflow   // NEW, optional: elastic buffer dropped a byte in the last packet
 );
     // ---------------- interface decode ----------------
@@ -107,7 +107,10 @@ module phy_rx_top
     logic [WIDTH-1:0] sipo_data;
     logic sipo_valid, sipo_busy;
     logic [$clog2(WIDTH)-1:0] sipo_bit_count;
-    logic bus_reset, sync_search_en;
+    logic sync_search_en;
+    // The bus reset comes from usb2_phy_spd_ctrl (input bus_reset): it follows 7.1.7.5 (SE0 for 2.5 us in FS / suspend, SE0 sampled after the
+    // HS -> FS revert, the whole chirp handshake), also in HS.  It aborts a packet in usb2_rx_ctrl, ends a drain, and goes to the SIE as rx_bus_reset.
+    // (usb2_rx_reset_detect is no longer used here: it never fires in HS and would fire before the sample point of 7.1.7.5.)
 
     usb2_rx_line_state_detector u_line (
         						.d_plus		(d_plus), 
@@ -117,17 +120,6 @@ module phy_rx_top
 								.line_k		(line_k), 
 								.line_se0	(line_se0), 
 								.line_se1	(line_se1)
-    );
-
-    usb2_rx_reset_detect #(.CLK_HZ		(CLK_HZ), 
-						   .RESET_SE0_NS(RESET_SE0_NS)
-						  ) u_reset (
-        				   .clk			(clk), 
-						   .rst_n		(rst_n), 
-						   .speed		(usb_speed),
-        				   .d_plus		(d_plus), 
-						   .d_minus		(d_minus), 
-						   .bus_reset	(bus_reset)
     );
 
     usb2_rx_sync_eop_detector #(.HS_SYNC_MIN_ALT	(HS_SYNC_MIN_ALT), 

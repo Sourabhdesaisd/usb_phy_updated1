@@ -63,4 +63,3 @@ module usb2_nrzi_decoder (
 
 endmodule
 
- 

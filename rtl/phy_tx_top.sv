@@ -23,11 +23,19 @@
 //     without sie_eop.  HS: unchanged (normal EOP); the protocol layer
 //     complements the CRC16.
 //
+//  CHIRP K / RESUME K (new, USB 2.0 7.1.7.5 and 7.1.7.7)
+//   Time references: how long K is driven (chirp K >= 1.0 ms TUCH, ends <= 7.0 ms after T0 TUCHEND; remote wakeup K 1 .. 15 ms
+//   TDRSMUP, all Table 7-14) is decided by usb2_phy_spd_ctrl, this module only forces the level while force_k = 1.
+//   force_k = 1 (from usb2_phy_spd_ctrl: chirp_k_en | resume_k_en) puts the K level on dp / dm with tx_valid = 1, in any
+//   speed (FS / HS: dp = 0, dm = 1; LS: dp = 1, dm = 0), cuts the SIE off like Test_J / Test_K and keeps sie_ready at 0.
+//   force_k = 0: no change at all.  The speed control only sets it while the PHY runs FS (chirp / resume), so the
+//   TX path is idle then; the analog side uses chirp_k_en / resume_k_en to pick the driver (HS current / FS driver).
+//
 //  No holding register: the SIE drives the PISO directly (clk = 480 MHz,
 //  SIE runs on clk/8 = 60 MHz).
-//   * piso_load is a 1-clk strobe on the 480 MHz clock.  The SIE only looks
+//   * piso_pop is a 1-clk strobe on the 480 MHz clock.  The SIE only looks
 //     at sie_ready on its own (60 MHz) edge, so sie_ready is stretched
-//     until that edge: sie_ready = piso_load | sie_ready_hold.
+//     until that edge: sie_ready = piso_pop | sie_ready_hold.
 //   * sie_clk_en = 1 in the 480 MHz cycle that ends with the rising edge of
 //     the divided SIE clock (see usb_sie_clk_gen).
 //   * SIE rule: keep sie_valid/sie_data/sie_sop/sie_eop stable until
@@ -46,6 +54,9 @@
 //                                again through the normal SYNC / stuffing / NRZI / EOP path
 //     5..7     Test_Force_Enable (hubs only) and reserved: treated as off
 //   * Only in HS (usb_speed = HS).  In FS / LS test_sel is ignored.
+//   * Time references, 7.1.20: the transition into the mode must complete within 3 ms after the status stage of
+//     SetFeature(TEST_MODE); the only way out is a power cycle (upstream port).  Test_Packet: gap between packets
+//     >= 88 bit times (7.1.18.2) and <= 125 us.
 //   * A new test_sel value is taken over only while the TX path is idle (no packet, no EOP,
 //     no test packet on the way), so a packet is never cut.  The protocol layer sets test_sel
 //     after the status stage of SetFeature(TEST_MODE) and keeps it until the next reset.
@@ -78,7 +89,10 @@ module phy_tx_top
     output logic             tx_valid,
 
     // HS device test modes (new): USB 2.0 TEST_MODE selector, 0 = off
-    input  logic [2:0]       test_sel
+    input  logic [2:0]       test_sel,
+
+    // chirp K / resume K from the speed control (new): K level on the line, 0 = no change
+    input  logic             force_k
 );
     localparam logic [2:0] TM_OFF = 3'd0;
     localparam logic [2:0] TM_J   = 3'd1;
@@ -88,7 +102,7 @@ module phy_tx_top
     logic bit_tick;
     logic             tx_busy;
     logic             tx_underrun;
-    logic             piso_load;
+    logic             piso_pop;
     logic             sie_ready_hold;
     logic             sie_ready_i;
     logic serial_out, serial_valid, serial_sop, serial_last, serial_nostuff;
@@ -107,6 +121,7 @@ module phy_tx_top
     logic [2:0]       tm_sel_q;        // test_sel as taken over (changes only while idle)
     logic [2:0]       tm_mode;         // effective mode (off unless HS)
     logic             tm_j, tm_k, tm_jk, tm_pkt;
+    logic             tm_cut;          // SIE cut off: Test_J / Test_K or a forced chirp / resume K
     logic             tm_idle;
     logic [1:0]       tm_line_state;   // forced J or K
     logic [WIDTH-1:0] tg_data;
@@ -120,7 +135,7 @@ module phy_tx_top
     //----------------------------------------------------------------
     // idle = nothing is on the line or about to start: no packet, no EOP, no test packet, and the PISO is
     // not taking a byte in this very clock (so a mode change can never land in the middle of a packet)
-    assign tm_idle = !tx_busy && !eop_busy && !tg_busy && !tg_starting && !piso_load;
+    assign tm_idle = !tx_busy && !eop_busy && !tg_busy && !tg_starting && !piso_pop;
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n)        tm_sel_q <= TM_OFF;
@@ -159,7 +174,8 @@ module phy_tx_top
     );
 
     // what the PISO sees: the SIE, the generator, or nothing (Test_J / Test_K)
-    assign piso_valid = tm_pkt ? tg_valid : (tm_jk ? 1'b0 : sie_valid);
+    assign tm_cut     = tm_jk | force_k;
+    assign piso_valid = tm_pkt ? tg_valid : (tm_cut ? 1'b0 : sie_valid);
     assign piso_data  = tm_pkt ? tg_data  : sie_data;
     assign piso_sop   = tm_pkt ? tg_sop   : sie_sop;
     assign piso_eop   = tm_pkt ? tg_eop   : sie_eop;
@@ -177,11 +193,11 @@ module phy_tx_top
 	always_ff @(posedge clk or negedge rst_n) begin
 		if (!rst_n)          sie_ready_hold <= 1'b0;
 		else if (sie_clk_en) sie_ready_hold <= 1'b0;
-		else if (piso_load)   sie_ready_hold <= 1'b1;
+		else if (piso_pop)   sie_ready_hold <= 1'b1;
 	end
-	assign sie_ready_i = piso_load | sie_ready_hold;
+	assign sie_ready_i = piso_pop | sie_ready_hold;
 	// in a test mode the real SIE gets no ready (it is not being served)
-	assign sie_ready   = sie_ready_i & ~(tm_pkt | tm_jk);
+	assign sie_ready   = sie_ready_i & ~(tm_pkt | tm_cut);
 
 	//tx byte serializer
     usb_piso #(.WIDTH(WIDTH)
@@ -194,7 +210,7 @@ module phy_tx_top
 			   .piso_data	(piso_data),
         	   .piso_sop	(piso_sop),
 			   .piso_eop	(piso_eop),
-			   .piso_load	(piso_load),
+			   .piso_load	(piso_pop),
         	   .stuff_ready	(stuff_ready),
 			   .eop_done	(eop_done),
         	   .serial_out	(serial_out),
@@ -271,10 +287,15 @@ module phy_tx_top
     );
 
     // Test_J / Test_K: the forced level replaces the packet path (nothing else is on the line then)
-    assign tx_valid      = mux_valid | tm_jk;
+    // Chirp K / resume K: K level in any speed (nothing else is on the line then)
+    assign tx_valid      = mux_valid | tm_jk | force_k;
     assign tx_line_state = tm_jk ? tm_line_state : mux_line_state;
 
 	always_comb begin
+		if (force_k) begin
+			dp = (usb_speed == LS);        // K: LS D+ high / D- low,  FS and HS D+ low / D- high
+			dm = (usb_speed != LS);
+		end else
 		case(usb_speed)
 			LS: begin
 				dp = (tx_valid)? tx_line_state[1]:1'b0;

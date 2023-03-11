@@ -9,6 +9,9 @@
 // GAP_BYTES SIE clocks (1 SIE clock = 8 HS bit times) and sends the packet again, until 'en' is removed.
 // Idle time on the line between two test packets: about 8 * GAP_BYTES + 6 bit times
 // (88 + 6 = 94 for the default 11), never less than 8 * GAP_BYTES.
+// Time references (USB 2.0 7.1.20 Test_Packet): the gap must be at least the minimum inter-packet delay of 7.1.18 and at
+// most 125 us.  The minimum for two packets in the same direction is THSIPDSD = 88 HS bit times (7.1.18.2) = 183 ns, so
+// GAP_BYTES = 11 gives 94 bit times = 196 ns, i.e. inside the window; the upper limit 125 us = 60000 bit times is far away.
 //
 // Test packet on the wire (USB 2.0 section 7.1.20, test packet table):
 //    SYNC  |  DATA0 PID  |  53 data bytes  |  CRC16  |  EOP
