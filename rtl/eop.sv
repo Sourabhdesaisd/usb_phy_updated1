@@ -1,9 +1,13 @@
 // file: eop.sv   (module usb_eop_gen)
 //
 // EOP generator.  Runs on the same bit_tick as the data path.
+// Spec references: FS / LS EOP = USB 2.0 7.1.13.2.1, HS EOP = 7.1.13.2.2.
 //  FS / LS : SE0, SE0, J            (2 bit times SE0 + 1 bit time J)
+//            SE0 = 2 bit times = 166.7 ns (FS) / 1.333 us (LS); the spec window for the transmitter SE0 is 160 .. 175 ns (FS)
+//            and 1.25 .. 1.50 us (LS), 7.1.13.2.1.
 //            J is the *speed-correct* J  (FS: DP=1,DM=0   LS: DP=0,DM=1)
-//  HS      : NRZ 0111_1111 with no stuffing = 8 symbols (40 for SOF) of the
+//  HS      : (7.1.13.2.2: NRZ byte 01111111 with no stuffing = 8 bits; the SOF EOP is 40 bits, five NRZ bytes without a transition)
+//            NRZ 0111_1111 with no stuffing = 8 symbols (40 for SOF) of the
 //            polarity opposite to the last data symbol
 //            (last data symbol J -> K x8, last K -> J x8)
 //
@@ -95,4 +99,5 @@ module usb_eop_gen
         end
     end
 endmodule
+
 

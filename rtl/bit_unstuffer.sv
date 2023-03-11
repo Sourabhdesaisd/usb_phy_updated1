@@ -75,4 +75,4 @@ module usb2_bit_unstuffer #(parameter int UNSTUFF_POS=6)
         end
     end
 endmodule
- 
+

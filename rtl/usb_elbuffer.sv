@@ -88,6 +88,11 @@ module usb_rx_elastic_buffer
     localparam logic [1:0] T_DATA  = 2'd1;
     localparam logic [1:0] T_END   = 2'd2;
 
+    // Parameter rules (checked in the testbench, not in the RTL):
+    //   DEPTH   a power of 2, at least 8
+    //   WIDTH   at least 5 (the T_END token keeps its flags in data[4:0])
+    //   PREFILL below DEPTH-2
+
     // ------------------------------------------------------------------
     // token FIFO
     // ------------------------------------------------------------------

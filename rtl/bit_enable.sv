@@ -3,6 +3,10 @@
 //   HS : every clk        (480 Mb/s @ 480 MHz)
 //   FS : every 40 clks    (12  Mb/s @ 480 MHz)
 //   LS : every 320 clks   (1.5 Mb/s @ 480 MHz)
+// Data signaling rates, USB 2.0 7.1.11:  HS 480.00 Mb/s +/- 500 ppm (+/- 0.05 %, bit time 2.083 ns),
+//   FS 12.000 Mb/s +/- 0.25 % (FS-only functions; bit time 83.33 ns), LS 1.50 Mb/s +/- 1.5 % (LS functions; bit time 666.7 ns).
+// The three dividers (1, 40, 320) are exact, so the bit rate is exactly as accurate as the 480 MHz PLL clock
+// (it must be within +/- 500 ppm for HS).
 // Every TX block advances ONLY on this pulse, so a symbol on the line
 // lasts exactly one bit time.
 module usb_speed_tick
@@ -43,4 +47,5 @@ module usb_speed_tick
         end
     end
 endmodule
+
 

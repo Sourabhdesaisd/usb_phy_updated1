@@ -62,5 +62,4 @@ module usb2_bit_stuffer (
         end
     end
 endmodule
- 
 

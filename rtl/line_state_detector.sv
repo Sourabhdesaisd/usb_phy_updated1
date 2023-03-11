@@ -39,5 +39,4 @@ module usb2_rx_line_state_detector
     end
 
 endmodule
- 
- 
+
