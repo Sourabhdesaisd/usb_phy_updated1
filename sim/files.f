@@ -3,7 +3,6 @@
 +incdir+../usb_agent
 +incdir+../tests
 ../rtl/pkg.sv
-../rtl/usb_clk_div.sv
 ../rtl/bit_enable.sv
 ../rtl/test_pkt_gen.sv
 ../rtl/piso.sv
@@ -14,7 +13,6 @@
 ../rtl/tx_phy_mux.sv
 ../rtl/phy_tx_top.sv
 ../rtl/line_state_detector.sv
-../rtl/bus_reset.sv
 ../rtl/rx_ctrl.sv
 ../rtl/sync_eop_detector.sv
 ../rtl/nrzi_decoder.sv

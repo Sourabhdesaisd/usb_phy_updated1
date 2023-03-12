@@ -3,6 +3,7 @@
 `uvm_analysis_imp_decl(_wire_tx)
 `uvm_analysis_imp_decl(_peer_rx)
 `uvm_analysis_imp_decl(_sie_rx)
+`uvm_analysis_imp_decl(_power)
 
 class usb_scoreboard extends uvm_scoreboard;
   `uvm_component_utils(usb_scoreboard)
@@ -11,6 +12,11 @@ class usb_scoreboard extends uvm_scoreboard;
   uvm_analysis_imp_wire_tx #(usb_wire_frame,usb_scoreboard) wire_tx_imp;
   uvm_analysis_imp_peer_rx #(usb_packet,usb_scoreboard) peer_rx_imp;
   uvm_analysis_imp_sie_rx #(usb_packet,usb_scoreboard) sie_rx_imp;
+  uvm_analysis_imp_power #(usb_power_status,usb_scoreboard) power_imp;
+  usb_power_status power_observed[$];
+  int unsigned power_checked_samples;
+  int unsigned power_chirp_assertions;
+  int unsigned power_remote_wakeup_assertions;
   usb_packet tx_requested[$], tx_expected[$], rx_expected[$], rx_observed[$];
   usb_wire_frame tx_observed[$];
   usb_wire_frame tx_test_packet_observed[$];
@@ -21,6 +27,7 @@ class usb_scoreboard extends uvm_scoreboard;
     super.new(n,p);
     requested_tx_imp=new("requested_tx_imp",this); sie_tx_imp=new("sie_tx_imp",this); wire_tx_imp=new("wire_tx_imp",this);
     peer_rx_imp=new("peer_rx_imp",this); sie_rx_imp=new("sie_rx_imp",this);
+    power_imp=new("power_imp",this);
   endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
@@ -36,6 +43,137 @@ class usb_scoreboard extends uvm_scoreboard;
   endfunction
   function void write_peer_rx(usb_packet p); rx_expected.push_back(p); endfunction
   function void write_sie_rx(usb_packet p); rx_observed.push_back(p); endfunction
+  // Copy every field explicitly. usb_power_status does not use `uvm_field_*`
+  // automation and does not override do_copy(), so uvm_object::copy() alone
+  // would leave the copied fields at their default values.
+  function automatic usb_power_status clone_power_status(usb_power_status p);
+    usb_power_status q;
+    q = usb_power_status::type_id::create("power_status_copy");
+    q.cycle            = p.cycle;
+    q.capability_speed = p.capability_speed;
+    q.phy_speed        = p.phy_speed;
+    q.connect_en       = p.connect_en;
+    q.hs_squelch       = p.hs_squelch;
+    q.wakeup_req       = p.wakeup_req;
+    q.pu_en            = p.pu_en;
+    q.hs_term_en       = p.hs_term_en;
+    q.chirp_k_en       = p.chirp_k_en;
+    q.resume_k_en      = p.resume_k_en;
+    q.suspended        = p.suspended;
+    q.bus_reset        = p.bus_reset;
+    q.tx_valid         = p.tx_valid;
+    q.cdr_strobe       = p.cdr_strobe;
+    q.rx_active        = p.rx_active;
+    q.analog_line      = p.analog_line;
+    return q;
+  endfunction
+
+  function void write_power(usb_power_status p);
+    power_observed.push_back(clone_power_status(p));
+  endfunction
+
+  // Check the observed top-level power-control history independently of the
+  // directed tests. These are interface invariants, not checks of internal FSM
+  // state or implementation-specific state encodings.
+  function void check_power_history();
+    usb_power_status p;
+    usb_power_status prev;
+    bit have_prev;
+
+    power_checked_samples = 0;
+    power_chirp_assertions = 0;
+    power_remote_wakeup_assertions = 0;
+    have_prev = 0;
+
+    foreach (power_observed[i]) begin
+      p = power_observed[i];
+      power_checked_samples++;
+
+      if (have_prev && p.cycle <= prev.cycle)
+        `uvm_error("PWR_TIME_ORDER",
+          $sformatf("Power monitor sample %0d is not cycle-monotonic: current=%0d previous=%0d",
+                    i, p.cycle, prev.cycle))
+
+      if ($isunknown({p.capability_speed, p.phy_speed, p.connect_en,
+                      p.pu_en, p.hs_term_en, p.chirp_k_en,
+                      p.resume_k_en, p.suspended, p.bus_reset})) begin
+        `uvm_error("PWR_HISTORY_X",
+          $sformatf("Unknown power/status value in saved sample %0d at cycle %0d",
+                    i, p.cycle))
+      end
+      else begin
+        // A device cannot advertise two different line-termination modes.
+        if (p.pu_en && p.hs_term_en)
+          `uvm_error("PWR_TERM_OVERLAP",
+            $sformatf("Pull-up and HS termination are both enabled at cycle %0d", p.cycle))
+
+        // phy_speed is the negotiated speed, whereas capability_speed is the
+        // static device capability supplied at the top-level interface.
+        case (p.capability_speed)
+          LS: if (p.phy_speed !== LS)
+                `uvm_error("PWR_LS_SPEED",
+                  $sformatf("LS-capable device reported phy_speed=%0d at cycle %0d",
+                            p.phy_speed, p.cycle))
+          FS: if (p.phy_speed !== FS)
+                `uvm_error("PWR_FS_SPEED",
+                  $sformatf("FS-only device reported phy_speed=%0d at cycle %0d",
+                            p.phy_speed, p.cycle))
+          HS: if ((p.phy_speed !== FS) && (p.phy_speed !== HS))
+                `uvm_error("PWR_HS_SPEED",
+                  $sformatf("HS-capable device reported illegal runtime speed=%0d at cycle %0d",
+                            p.phy_speed, p.cycle))
+          default:
+            `uvm_error("PWR_CAP_SPEED",
+              $sformatf("Illegal capability speed=%0d at cycle %0d",
+                        p.capability_speed, p.cycle))
+        endcase
+
+        // The HS terminations and the runtime speed must describe the same
+        // electrical mode. For this PHY interface, HS means terminations on;
+        // FS/LS means the HS terminations are off.
+        if ((p.phy_speed == HS) && (p.hs_term_en !== 1'b1))
+          `uvm_error("PWR_HS_TERM_MISSING",
+            $sformatf("phy_speed=HS without HS terminations at cycle %0d", p.cycle))
+        if ((p.phy_speed != HS) && (p.hs_term_en !== 1'b0))
+          `uvm_error("PWR_HS_TERM_UNEXPECTED",
+            $sformatf("HS terminations enabled while phy_speed=%0d at cycle %0d",
+                      p.phy_speed, p.cycle))
+
+        if (p.chirp_k_en) begin
+          power_chirp_assertions++;
+          if ((p.capability_speed != HS) || (p.phy_speed != FS) ||
+              !p.pu_en || p.hs_term_en || p.resume_k_en || p.suspended)
+            `uvm_error("PWR_CHIRP_STATE",
+              $sformatf("Illegal chirp control combination at cycle %0d: cap=%0d phy=%0d pu=%0b hs_term=%0b resume=%0b suspended=%0b",
+                        p.cycle, p.capability_speed, p.phy_speed, p.pu_en,
+                        p.hs_term_en, p.resume_k_en, p.suspended))
+        end
+
+        if (p.resume_k_en) begin
+          power_remote_wakeup_assertions++;
+          if (!p.pu_en || p.hs_term_en || p.chirp_k_en || p.suspended ||
+              (p.phy_speed == HS))
+            `uvm_error("PWR_REMOTE_K_STATE",
+              $sformatf("Illegal remote-wakeup K control combination at cycle %0d: phy=%0d pu=%0b hs_term=%0b chirp=%0b suspended=%0b",
+                        p.cycle, p.phy_speed, p.pu_en, p.hs_term_en,
+                        p.chirp_k_en, p.suspended))
+        end
+
+        if (p.suspended && (!p.pu_en || p.hs_term_en ||
+                            p.chirp_k_en || p.resume_k_en))
+          `uvm_error("PWR_SUSPEND_STATE",
+            $sformatf("Invalid termination/control combination while suspended at cycle %0d",
+                      p.cycle))
+
+        if (p.chirp_k_en && p.resume_k_en)
+          `uvm_error("PWR_K_SOURCE_OVERLAP",
+            $sformatf("Chirp K and remote-wakeup K asserted together at cycle %0d", p.cycle))
+      end
+
+      prev = p;
+      have_prev = 1;
+    end
+  endfunction
 
   // Independent copy of the USB 2.0 section 7.1.20 Test_Packet byte table.
   // PID + 53 data bytes + CRC16 = 56 bytes. CRC bytes are the specified B6 CE.
@@ -263,6 +401,8 @@ class usb_scoreboard extends uvm_scoreboard;
           `uvm_error("RX_DATA",$sformatf("packet %0d byte %0d expected %02x got %02x",i,k,rx_expected[i].data[k],rx_observed[i].data[k]))
       end
     end
+
+    check_power_history();
   endfunction
 
 
@@ -294,5 +434,15 @@ class usb_scoreboard extends uvm_scoreboard;
 
 endfunction
 
+  function void report_phase(uvm_phase phase);
+    super.report_phase(phase);
+    `uvm_info("PWR_SCB_COUNTS",
+      $sformatf("power/status transitions=%0d checked=%0d chirp-active samples=%0d remote-wakeup-K samples=%0d",
+                power_observed.size(), power_checked_samples,
+                power_chirp_assertions, power_remote_wakeup_assertions),
+      UVM_LOW)
+  endfunction
+
 endclass
+
 

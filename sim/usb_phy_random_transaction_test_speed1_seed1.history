@@ -1,0 +1,1 @@
+s1(12Mar2023:16:52:57):  xrun -64bit -uvm -sv -timescale 1ps/1fs -f files.f -top top_tb +UVM_TESTNAME=usb_phy_random_transaction_test +USB_SPEED=1 +PACKETS=50 -svseed 1 -access +rwc -l usb_phy_random_transaction_test_speed1_seed1.log 
