@@ -1,3 +1,0 @@
-s1(12Mar2023:11:02:43):  xrun -64bit -uvm -sv -timescale 1ps/1fs -f files.f -top top_tb +UVM_TESTNAME=usb_phy_attach_chirp_integration_test +USB_SPEED=2 +PACKETS=500 -svseed 1 -access +rwc -l usb_phy_attach_chirp_integration_test_speed2_seed1.log 
-s2(12Mar2023:11:09:38):  xrun -64bit -uvm -sv -timescale 1ps/1fs -f files.f -top top_tb +UVM_TESTNAME=usb_phy_attach_chirp_integration_test +USB_SPEED=2 +PACKETS=500 -svseed 1 -access +rwc -l usb_phy_attach_chirp_integration_test_speed2_seed1.log 
-s3(12Mar2023:11:12:33):  xrun -64bit -uvm -sv -timescale 1ps/1fs -f files.f -top top_tb +UVM_TESTNAME=usb_phy_attach_chirp_integration_test +USB_SPEED=2 +PACKETS=500 -svseed 1 -access +rwc -l usb_phy_attach_chirp_integration_test_speed2_seed1.log 
