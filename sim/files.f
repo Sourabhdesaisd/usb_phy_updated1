@@ -3,8 +3,8 @@
 +incdir+../usb_agent
 +incdir+../tests
 ../rtl/pkg.sv
+../rtl/usb_clk_div.sv
 ../rtl/bit_enable.sv
-../rtl/test_pkt_gen.sv
 ../rtl/piso.sv
 ../rtl/bit_stuffer.sv
 ../rtl/nrzi_encoder.sv
@@ -13,6 +13,10 @@
 ../rtl/tx_phy_mux.sv
 ../rtl/phy_tx_top.sv
 ../rtl/line_state_detector.sv
+../rtl/usb2_phy_us_tick.sv
+../rtl/usb_chirp_det.sv
+../rtl/usb2_phy_spd_ctrl.sv
+../rtl/test_pkt_gen.sv
 ../rtl/rx_ctrl.sv
 ../rtl/sync_eop_detector.sv
 ../rtl/nrzi_decoder.sv
@@ -33,4 +37,3 @@
 ../env/usb_assertions.sv
 ../env/eb_reference_checker.sv
 ../env/top_tb.sv
-

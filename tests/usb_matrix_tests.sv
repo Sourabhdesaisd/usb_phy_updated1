@@ -68,7 +68,7 @@ class usb_phy_sie_stability_matrix_test extends usb_fault_base;
     repeat(100*usb_model::clocks_per_bit(vif.speed)+100) @(negedge vif.clk);
     if(vif.tx_valid!==0) `uvm_error("SIE_HANG","TX remains active after violated handshake")
     vif.rst_n=0; repeat(20) @(negedge vif.clk); vif.rst_n=1;
-    repeat(40) @(negedge vif.clk); vif.diag_mode=0; send_tx(packet(8'h5a));
+    repeat(40) @(negedge vif.clk); configure_speed(int'(vif.speed)); send_tx(packet(8'h5a));
   endtask
   task run_phase(uvm_phase phase);
     phase.raise_objection(this); initialize();
@@ -403,7 +403,7 @@ class usb_phy_sie_ready_dependent_valid_test extends usb_fault_base;
     `uvm_info("READY_DEPENDENT",$sformatf("out-of-contract response: transfers=%0d ready_unknown=%0b",transfers,saw_unknown),UVM_LOW)
     @(negedge vif.clk); vif.sie_valid=0; vif.sie_sop=0; vif.sie_eop=0;
     vif.rst_n=0; repeat(20) @(negedge vif.clk); vif.rst_n=1;
-    repeat(40) @(negedge vif.clk); vif.diag_mode=0;
+    repeat(40) @(negedge vif.clk); configure_speed(int'(vif.speed));
     send_tx(packet(8'h5a)); phase.drop_objection(this);
   endtask
 endclass

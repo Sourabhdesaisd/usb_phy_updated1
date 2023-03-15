@@ -41,9 +41,7 @@ class usb_phy_mixed_fault_recovery_test extends usb_phy_rx_fault_recovery_matrix
     if($value$plusargs("PACKETS=%d",count)) begin end
     if(count<1) `uvm_fatal("COUNT","PACKETS must be positive")
     repeat(count) begin
-      choice=$urandom_range(2,0); @(negedge vif.clk); vif.speed=speed_t'(choice);
-      {vif.analog_dp,vif.analog_dm}=(choice==2)?2'b00:usb_model::symbol(vif.speed,1);
-      repeat(20) @(negedge vif.clk);
+      choice=$urandom_range(2,0); if(vif.speed != speed_t'(choice) || vif.phy_speed != speed_t'(choice)) configure_speed(choice);
       p=packet($urandom_range(255,0),$urandom_range(8,1),1);
       send_tx(p);
       kind=$urandom_range(3,0); position=$urandom_range(2,0);

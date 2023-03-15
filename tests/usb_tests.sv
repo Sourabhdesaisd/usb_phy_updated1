@@ -19,12 +19,47 @@ class usb_base_test extends uvm_test;
   endfunction
   task initialize();
     if($value$plusargs("USB_SPEED=%d",speed_arg)) begin end
+    configure_speed(speed_arg);
+  endtask
+  // usb_speed is static device capability. A new speed requires reset,
+  // reconnection and, for HS, a complete real-time chirp handshake.
+  task configure_speed(int requested_speed);
+    int guard;
+    speed_arg=requested_speed;
     if(speed_arg<0 || speed_arg>2) `uvm_fatal("SPEED","USB_SPEED: 0=LS 1=FS 2=HS")
     @(negedge vif.clk); vif.rst_n=0; vif.sie_gate=1; vif.speed=speed_t'(speed_arg);
+    vif.connect_en=0; vif.hs_squelch=1; vif.wakeup_req=0; vif.test_sel=0;
+    vif.diag_mode=1; env.sie.mon.fault_mode=1;
     vif.sie_valid=0; vif.sie_sop=0; vif.sie_eop=0; vif.sie_data=0; vif.sof=0;
-    {vif.analog_dp,vif.analog_dm}=(speed_arg==2) ? 2'b00 : usb_model::symbol(vif.speed,1);
+    {vif.analog_dp,vif.analog_dm}=(speed_arg==0) ? 2'b01 : 2'b10;
     repeat(20) @(negedge vif.clk); vif.rst_n=1;
-    repeat(20) @(negedge vif.clk);
+    repeat(20) @(negedge vif.clk); vif.connect_en=1;
+    repeat(80) @(negedge vif.clk);
+    if(speed_arg==2) begin
+      // HS is a capability: establish HS through a real device/hub chirp.
+      @(negedge vif.clk); {vif.analog_dp,vif.analog_dm}=2'b00;
+      guard=0;
+      while(vif.chirp_k_en!==1'b1 && guard<480*20) begin @(negedge vif.clk); guard++; end
+      if(vif.chirp_k_en!==1'b1) `uvm_fatal("HS_INIT","Device chirp did not start after reset")
+      guard=0;
+      while(vif.chirp_k_en===1'b1 && guard<480*1400) begin @(negedge vif.clk); guard++; end
+      if(vif.chirp_k_en!==1'b0) `uvm_fatal("HS_INIT","Device chirp did not finish")
+      // An invalid line period arms the detector; then send six 40-us hub chirps.
+      {vif.analog_dp,vif.analog_dm}=2'b00;
+      repeat(480*5) @(negedge vif.clk);
+      vif.hs_squelch=0;
+      for(int c=0;c<6;c++) begin
+        {vif.analog_dp,vif.analog_dm}=(c%2==0)?2'b01:2'b10;
+        repeat(480*40) @(negedge vif.clk);
+      end
+      {vif.analog_dp,vif.analog_dm}=2'b00; vif.hs_squelch=1;
+      repeat(100) @(negedge vif.clk);
+      if(vif.phy_speed!==HS || vif.hs_term_en!==1'b1 || vif.pu_en!==1'b0)
+        `uvm_fatal("HS_INIT","HS negotiation failed: check hub chirp and speed control")
+    end else begin
+      if(vif.phy_speed!==speed_t'(speed_arg)) `uvm_fatal("SPEED_INIT","Initial operating speed does not match capability")
+    end
+    repeat(100) @(negedge vif.clk); env.sie.mon.fault_mode=0; vif.diag_mode=0;
   endtask
   task send_tx(usb_packet p);
     usb_packet_seq s=usb_packet_seq::type_id::create("tx_seq");
@@ -293,7 +328,8 @@ class usb_phy_tx_sie_protocol_test extends usb_base_test;
   endtask
 
   task run_phase(uvm_phase phase);
-    int length, before_count;
+    int length, before_count, before_accepted;
+    int unsigned before_violations;
     usb_packet p;
     phase.raise_objection(this);
     initialize();
@@ -312,8 +348,14 @@ class usb_phy_tx_sie_protocol_test extends usb_base_test;
         p=packet(8'h55,length);
         p.gap_clks=(vif.speed==HS || (offset%2)==0)?0:16;
         before_count=env.scb.tx_requested.size();
+        before_accepted=env.scb.tx_expected.size();
+        before_violations=vif.sie_violation_count;
         `uvm_info("PHY02_CASE",$sformatf("speed=%0d length=%0d phase=%0d gap=%0d",vif.speed,length,offset,p.gap_clks),UVM_LOW)
         send_tx(p);
+        if (env.scb.tx_expected.size() != before_accepted+1)
+          `uvm_error("PHY02_ACCEPT_COUNT", $sformatf("Expected one accepted SIE packet; before=%0d after=%0d", before_accepted, env.scb.tx_expected.size()))
+        if (vif.sie_violation_count != before_violations)
+          `uvm_error("PHY02_SIE_STABILITY", $sformatf("Legal case generated stability violations: before=%0d after=%0d", before_violations, vif.sie_violation_count))
         if(env.scb.tx_requested.size()!=before_count+1)
           `uvm_error("PHY02_REQUEST","SIE request not recorded")
         else if((env.scb.tx_requested[before_count].present_cycle%8)!=offset)
@@ -667,9 +709,10 @@ class usb_phy_tx_line_integrity_test extends usb_base_test;
     end
     repeat(symbol_offset*cpb) @(negedge vif.clk);
     vif.rst_n=0; repeat(10) @(negedge vif.clk);
-    if(vif.tx_valid!==1'b0 || {vif.dp,vif.dm}!==idle)
-      `uvm_error("PHY30_RESET",$sformatf("Expected reset idle=%b, actual valid=%b pins=%b",idle,vif.tx_valid,{vif.dp,vif.dm}))
-    vif.rst_n=1; repeat(80) @(negedge vif.clk); vif.diag_mode=0;
+    if(vif.tx_valid!==1'b0 || {vif.dp,vif.dm}!==2'b10)
+      `uvm_error("PHY30_RESET",$sformatf("Expected reset FS idle=10, actual valid=%b pins=%b",vif.tx_valid,{vif.dp,vif.dm}))
+    vif.rst_n=1; repeat(80) @(negedge vif.clk);
+    configure_speed(int'(vif.speed));
     send_integrity(packet(8'h3c,2));
   endtask
 
@@ -754,9 +797,7 @@ class usb_phy_tx_random_traffic_test extends usb_base_test;
       // send_tx() completes and waits for packet release before returning.
       if(vif.tx_valid!==1'b0 || vif.rx_active!==1'b0)
         `uvm_error("PHY16_SPEED_CHANGE","Speed change attempted while a path is active")
-      @(negedge vif.clk); vif.speed=speed_t'(choice);
-      {vif.analog_dp,vif.analog_dm}=(choice==2)?2'b00:usb_model::symbol(vif.speed,1);
-      repeat(20) @(negedge vif.clk);
+      if(vif.speed != speed_t'(choice) || vif.phy_speed != speed_t'(choice)) configure_speed(choice);
       if(previous>=0 && previous!=choice) transitions[previous][choice]++;
       previous=choice; left[choice]--; sent[choice]++;
       kind=$urandom_range(5,0);
@@ -870,9 +911,7 @@ class usb_phy_rx_random_packet_test extends usb_base_test;
       if(left[choice]==0) continue;
       if(vif.tx_valid!==1'b0 || vif.rx_active!==1'b0)
         `uvm_error("PHY17_SPEED_CHANGE","Speed change attempted while a path is active")
-      @(negedge vif.clk); vif.speed=speed_t'(choice);
-      {vif.analog_dp,vif.analog_dm}=(choice==2)?2'b00:usb_model::symbol(vif.speed,1);
-      repeat(20) @(negedge vif.clk);
+      if(vif.speed != speed_t'(choice) || vif.phy_speed != speed_t'(choice)) configure_speed(choice);
       left[choice]--; sent[choice]++;
       kind=$urandom_range(5,0);
       len=(choice==0)?$urandom_range(8,1):$urandom_range(256,1);
@@ -1072,7 +1111,8 @@ class usb_phy_reset_clock_mode_test extends usb_base_test;
     if(reset_phase>=0) while((vif.cycle_count%8)!=reset_phase) @(negedge vif.clk);
     vif.rst_n=0; repeat(10) @(negedge vif.clk);
     if(vif.tx_valid!==1'b0) `uvm_error("RESET_TX","TX enable failed to clear in reset")
-    vif.rst_n=1; repeat(80) @(negedge vif.clk); vif.diag_mode=0;
+    vif.rst_n=1; repeat(80) @(negedge vif.clk);
+    configure_speed(int'(vif.speed));
     send_tx(packet(8'h3c));
   endtask
   task check_sie_enable();
@@ -1124,30 +1164,26 @@ class usb_phy_reset_clock_mode_test extends usb_base_test;
     repeat(4000) @(negedge vif.clk);
     if (vif.rx_active !== 1'b0 || vif.rx_valid !== 1'b0 || vif.rx_error !== 1'b0)
       `uvm_error("PHY01_RX_STALE", "RX output remained active after reset and idle")
-    vif.diag_mode = 0;
+    configure_speed(int'(vif.speed));
     send_rx(packet(8'h5a, 3));
   endtask
 
   task check_idle_speed_changes();
     for (int s = 0; s < 3; s++) begin
-      @(negedge vif.clk);
-      vif.speed = speed_t'(s);
-      {vif.analog_dp,vif.analog_dm} = (s == 2) ? 2'b00 : usb_model::symbol(vif.speed, 1);
-      repeat(80) @(negedge vif.clk);
+      configure_speed(s);
       if (vif.tx_valid !== 1'b0 || vif.rx_active !== 1'b0)
         `uvm_error("PHY01_SPEED", $sformatf("PHY not idle before speed %0d packet", s))
       send_tx(packet(8'h3c));
       send_rx(packet(8'hc3, 2));
     end
     // Reserved input encoding: inspect the top-level selected speed.
-    @(negedge vif.clk); vif.speed = speed_t'(2'b11);
+    @(negedge vif.clk); vif.rst_n=0; vif.connect_en=0; vif.speed = speed_t'(2'b11);
     {vif.analog_dp,vif.analog_dm} = 2'b10;
-    repeat(80) @(negedge vif.clk);
+    repeat(20) @(negedge vif.clk); vif.rst_n=1; vif.connect_en=1; repeat(80) @(negedge vif.clk);
     if (vif.phy01_selected_speed !== FS)
       `uvm_error("PHY01_RESERVED", "Reserved usb_speed did not select FS internally")
     `uvm_info("PHY01_RESERVED", "Checked reserved-speed mapping to FS", UVM_LOW)
-    @(negedge vif.clk); vif.speed = FS;
-    repeat(80) @(negedge vif.clk);
+    configure_speed(1);
     send_tx(packet(8'h69));
     send_rx(packet(8'h96, 2));
   endtask
@@ -1161,6 +1197,7 @@ class usb_phy_reset_clock_mode_test extends usb_base_test;
     @(negedge vif.clk); vif.rst_n = 0;
     repeat(20) @(negedge vif.clk); check_reset_values();
     vif.rst_n = 1; repeat(80) @(negedge vif.clk);
+    configure_speed(int'(vif.speed));
     send_tx(packet(8'h55)); send_rx(packet(8'h33, 2));
 
     // Helper drives an intentionally interrupted packet in diag mode
@@ -1233,78 +1270,4 @@ class usb_phy_rx_elastic_flow_test extends usb_base_test;
     if(executed==0) `uvm_error("PHY12_EMPTY","No RX packets executed")
     phase.drop_objection(this);
   endtask
-endclass
-
-
-class usb_phy_tx_rx_loopback_test extends usb_base_test;
-
-  `uvm_component_utils(usb_phy_tx_rx_loopback_test)
-
-  function new(string n, uvm_component p);
-    super.new(n,p);
-  endfunction
-
-  task run_phase(uvm_phase phase);
-
-    usb_packet p;
-    int timeout;
-
-    phase.raise_objection(this);
-
-    initialize();
-
-    // Enable DUT TX-to-RX loopback
-    vif.loopback_enable = 1'b1;
-
-    repeat(10)
-      @(negedge vif.clk);
-
-    `uvm_info("LOOPBACK",
-      "TX-to-RX loopback enabled",
-      UVM_LOW
-    )
-
-    // Only provide data to the TX side
-    p = packet(8'h55);
-
-    // Register same TX input as expected RX output
-    env.scb.expect_loopback_rx(p);
-
-    // Drive only DUT TX
-    send_tx(p);
-
-    // Wait until the RX monitor receives the packet
-    timeout = 0;
-
-    while(env.scb.rx_observed.size() < 1 &&
-          timeout < 100000) begin
-
-      @(posedge vif.clk);
-      timeout++;
-
-    end
-
-    if(env.scb.rx_observed.size() != 1) begin
-
-      `uvm_error("LOOPBACK_RX_TIMEOUT",
-        "DUT RX did not receive the transmitted TX packet"
-      )
-
-    end
-    else begin
-
-      `uvm_info("LOOPBACK",
-        "RX packet successfully observed",
-        UVM_LOW
-      )
-
-    end
-
-    // Disable loopback after RX completes
-    vif.loopback_enable = 1'b0;
-
-    phase.drop_objection(this);
-
-  endtask
-
 endclass

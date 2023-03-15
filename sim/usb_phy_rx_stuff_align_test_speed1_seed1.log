@@ -1,0 +1,231 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Mar 15, 2023 at 16:28:43 IST
+xrun
+	-64bit
+	-uvm
+	-sv
+	-timescale 1ps/1fs
+	-f files.f
+		+incdir+../env
+		+incdir+../sie_agent
+		+incdir+../usb_agent
+		+incdir+../tests
+		../rtl/pkg.sv
+		../rtl/usb_clk_div.sv
+		../rtl/bit_enable.sv
+		../rtl/piso.sv
+		../rtl/bit_stuffer.sv
+		../rtl/nrzi_encoder.sv
+		../rtl/tx_data_line_state_converter.sv
+		../rtl/eop.sv
+		../rtl/tx_phy_mux.sv
+		../rtl/phy_tx_top.sv
+		../rtl/line_state_detector.sv
+		../rtl/usb2_phy_us_tick.sv
+		../rtl/usb_chirp_det.sv
+		../rtl/usb2_phy_spd_ctrl.sv
+		../rtl/test_pkt_gen.sv
+		../rtl/rx_ctrl.sv
+		../rtl/sync_eop_detector.sv
+		../rtl/nrzi_decoder.sv
+		../rtl/bit_unstuffer.sv
+		../rtl/sipo.sv
+		../rtl/usb_elbuffer.sv
+		../rtl/err.sv
+		../rtl/hs.sv
+		../rtl/ls_fs_top.sv
+		../rtl/over.sv
+		../rtl/phase_acc.sv
+		../rtl/sync_deglitch.sv
+		../rtl/top_ls_fs_hs.sv
+		../rtl/phy_rx_top.sv
+		../rtl/phy_top.sv
+		../env/usb_if.sv
+		../env/usb_tb_pkg.sv
+		../env/usb_assertions.sv
+		../env/eb_reference_checker.sv
+		../env/top_tb.sv
+	-top top_tb
+	+UVM_TESTNAME=usb_phy_rx_stuff_align_test
+	+USB_SPEED=1
+	+PACKETS=500
+	-svseed 1
+	-access +rwc
+	-l usb_phy_rx_stuff_align_test_speed1_seed1.log
+
+   User defined plus("+") options:
+	+USB_SPEED=1
+	+PACKETS=500
+
+Loading snapshot worklib.top_tb:sv .................... Done
+SVSEED set from command line: 1
+xmsim: *W,RNDXCELON: A newer version of the SystemVerilog constraint solver is being used which has better support for array-solving, new solve-order mechanism, and seed stability enhancements..
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (20.09-s009)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test usb_phy_rx_stuff_align_test...
+UVM_INFO ../tests/usb_fault_tests.sv(529) @ 460416814: uvm_test_top [PHY10_CASE] Legal stuffing boundary packets
+UVM_INFO ../tests/usb_fault_tests.sv(410) @ 460416814: uvm_test_top [PHY10_INJECT] speed=1 position=0 symbol=13 valid_data_bits_before_fault=5 expected_complete_bytes=0
+UVM_INFO ../tests/usb_fault_tests.sv(469) @ 22128132081: uvm_test_top [PHY10_RESULT] speed=1 position=0 expected_bytes=0 actual_bytes=0 active_rises=1 active_falls=1 SOP=0 EOP=0 RxError_cycles=1 last_active_RxError=1 last_active_stuff_err=1 align_seen=0
+UVM_INFO ../tests/usb_fault_tests.sv(497) @ 22128132081: uvm_test_top [PHY10_BAD_PACKET] LS/FS: all bytes from this malformed packet are invalid, including complete prefix bytes
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 22128132081: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 25779174916: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_fault_tests.sv(510) @ 29945842916: uvm_test_top [PHY10_ALIGN] speed=1 position=0
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 49779182596: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 53431267098: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_fault_tests.sv(410) @ 57597935098: uvm_test_top [PHY10_INJECT] speed=1 position=1 symbol=83 valid_data_bits_before_fault=65 expected_complete_bytes=8
+UVM_INFO ../tests/usb_fault_tests.sv(469) @ 79265650365: uvm_test_top [PHY10_RESULT] speed=1 position=1 expected_bytes=8 actual_bytes=8 active_rises=1 active_falls=1 SOP=1 EOP=1 RxError_cycles=1 last_active_RxError=1 last_active_stuff_err=1 align_seen=0
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 79265650365: uvm_test_top [PHY10_BYTE] position=1 byte=0 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 79265650365: uvm_test_top [PHY10_BYTE] position=1 byte=1 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 79265650365: uvm_test_top [PHY10_BYTE] position=1 byte=2 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 79265650365: uvm_test_top [PHY10_BYTE] position=1 byte=3 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 79265650365: uvm_test_top [PHY10_BYTE] position=1 byte=4 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 79265650365: uvm_test_top [PHY10_BYTE] position=1 byte=5 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 79265650365: uvm_test_top [PHY10_BYTE] position=1 byte=6 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 79265650365: uvm_test_top [PHY10_BYTE] position=1 byte=7 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(497) @ 79265650365: uvm_test_top [PHY10_BAD_PACKET] LS/FS: all bytes from this malformed packet are invalid, including complete prefix bytes
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 79265650365: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 82916693200: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_fault_tests.sv(510) @ 87083361200: uvm_test_top [PHY10_ALIGN] speed=1 position=1
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 106916700880: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 110568785382: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_fault_tests.sv(410) @ 114735453382: uvm_test_top [PHY10_INJECT] speed=1 position=2 symbol=153 valid_data_bits_before_fault=125 expected_complete_bytes=15
+UVM_INFO ../tests/usb_fault_tests.sv(469) @ 136403168649: uvm_test_top [PHY10_RESULT] speed=1 position=2 expected_bytes=15 actual_bytes=15 active_rises=1 active_falls=1 SOP=1 EOP=1 RxError_cycles=1 last_active_RxError=1 last_active_stuff_err=1 align_seen=0
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=0 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=1 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=2 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=3 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=4 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=5 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=6 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=7 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=8 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=9 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=10 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=11 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=12 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=13 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(476) @ 136403168649: uvm_test_top [PHY10_BYTE] position=2 byte=14 expected=ff actual=ff    MATCH
+UVM_INFO ../tests/usb_fault_tests.sv(497) @ 136403168649: uvm_test_top [PHY10_BAD_PACKET] LS/FS: all bytes from this malformed packet are invalid, including complete prefix bytes
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 136403168649: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 140054211484: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_fault_tests.sv(510) @ 144220879484: uvm_test_top [PHY10_ALIGN] speed=1 position=2
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 164054219164: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 167706303666: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 181872974866: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 185525059368: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 189691727368: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../env/usb_scoreboard.sv(177) @ 189691727368: uvm_test_top.env.scb [SCB_COUNTS] TX packets: planned=0 requested=0 accepted=0 wire=0; RX packets: planned=8 sent=8 observed=8
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 189691727368: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=0 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=0 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=0 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=0 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 189691727368: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 0: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 189691727368: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=1 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=1 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=1 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=1 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 189691727368: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 1: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 189691727368: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=2 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=2 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=2 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=2 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 189691727368: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 2: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 189691727368: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=3 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=3 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=3 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=3 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 189691727368: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 3: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 189691727368: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=4 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=4 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=4 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=4 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 189691727368: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 4: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 189691727368: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=5 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=5 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=5 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=5 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 189691727368: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 5: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 189691727368: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=6 speed=1 expected bytes=1 actual bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=6 byte=0 expected=00 actual=00 MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 189691727368: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 6: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 189691727368: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=7 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=7 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=7 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 189691727368: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=7 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 189691727368: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 7: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(693) @ 189691727368: uvm_test_top.env.scb [SCB_RX_SUMMARY] 
+========== RX SCOREBOARD SUMMARY ==========
+Packets planned                 : 8
+Peer expected packets recorded  : 8
+Packets observed at SIE         : 8
+Packets compared                : 8
+Packets matched                 : 8
+Packets mismatched              : 0
+Packets missing                 : 0
+Extra packets observed          : 0
+-------------------------------------------
+Bytes compared                  : 22
+Bytes matched                   : 22
+Bytes mismatched                : 0
+Missing bytes in paired packets : 0
+Extra bytes in paired packets   : 0
+===========================================
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   92
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[PHY10_ALIGN]     3
+[PHY10_BAD_PACKET]     3
+[PHY10_BYTE]    23
+[PHY10_CASE]     1
+[PHY10_INJECT]     3
+[PHY10_RESULT]     3
+[RNTST]     1
+[SCB_COUNTS]     1
+[SCB_RX_BYTE]    22
+[SCB_RX_PACKET]     8
+[SCB_RX_RESULT]     8
+[SCB_RX_SUMMARY]     1
+[TEST_DONE]     1
+[USB_PEER]    14
+Simulation complete via $finish(1) at time 189691727368 FS + 45
+/tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+TOOL:	xrun(64)	20.09-s009: Exiting on Mar 15, 2023 at 16:28:44 IST  (total: 00:00:01)

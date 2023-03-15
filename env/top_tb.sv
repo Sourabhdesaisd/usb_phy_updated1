@@ -1,33 +1,47 @@
 `timescale 1ps/1fs
 
-
-
-module top_tb #(parameter int EB_DEPTH = 16, EB_PREFILL = 2);
+module top_tb #(
+  parameter int EB_DEPTH   = 16,
+  parameter int EB_PREFILL = 2
+);
 
   import uvm_pkg::*;
   import usb_phy_pkg::*;
   import usb_tb_pkg::*;
 
-  bit clk = 1'b0;
 
-  // 480 MHz nominal PHY clock; half period is 1041.666667 ps.
+  // ----------------------------------------------------------
+  // PHY clock: nominal 480 MHz
+  // ----------------------------------------------------------
+
+  bit clk = 0;
+
   always #1041.666667 clk = ~clk;
+
+
+  // ----------------------------------------------------------
+  // Testbench interface
+  // ----------------------------------------------------------
 
   usb_if vif(clk);
 
-  logic unused_sie_clk;
-  logic raw_sie_clk_en;
-  logic cdr_dp_in;
-  logic cdr_dm_in;
+  initial
+    vif.cycle_count = 0;
 
-  // Free-running count used by monitors and scoreboards.
-  initial vif.cycle_count = 0;
   always @(posedge clk)
     vif.cycle_count <= vif.cycle_count + 1;
 
-  // The SIE interface is represented in the single PHY clock domain by an
-  // enable pulse every eight PHY clocks (480 MHz / 8 = 60 MHz).
-  usb_sie_clk_gen #(.DIV(8)) sie_clock (
+
+  // ----------------------------------------------------------
+  // SIE clock enable
+  // ----------------------------------------------------------
+
+  logic unused_sie_clk;
+  logic raw_sie_clk_en;
+
+  usb_sie_clk_gen #(
+    .DIV(8)
+  ) sie_clock (
     .clk        (clk),
     .rst_n      (vif.rst_n),
     .sie_clk    (unused_sie_clk),
@@ -36,119 +50,212 @@ module top_tb #(parameter int EB_DEPTH = 16, EB_PREFILL = 2);
 
   assign vif.sie_clk_en = raw_sie_clk_en & vif.sie_gate;
 
-  // Assertions sample only testbench/DUT interface signals.
-  usb_assertions assertions (vif);
 
-  // DUT: all public phy_top ports are connected explicitly.
+  // ----------------------------------------------------------
+  // Assertions
+  // ----------------------------------------------------------
+
+  usb_assertions assertions(vif);
+
+
+  // ----------------------------------------------------------
+  // PHY DUT
+  //
+  // Removed from phy_top port connections:
+  //   tx_valid
+  //   RxError
+  //   LineState
+  //
+  // These are observed as internal DUT signals below.
+  // ----------------------------------------------------------
+
   phy_top #(
     .EB_DEPTH   (EB_DEPTH),
     .EB_PREFILL (EB_PREFILL)
   ) dut (
-    .clk            (clk),
-    .rst_n          (vif.rst_n),
-    .usb_speed      (vif.speed),
-    .sie_clk_en     (vif.sie_clk_en),
 
-    // TX line outputs.
-    .dp             (vif.dp),
-    .dm             (vif.dm),
-    .tx_valid       (vif.tx_valid),
+    // Clock and reset
 
-    // Analog receiver inputs are selected by the testbench mux below.
-    .analog_d_plus  (cdr_dp_in),
-    .analog_d_minus (cdr_dm_in),
+    .clk              (clk),
+    .rst_n            (vif.rst_n),
 
-    // USB HS test-mode selector.
-    .test_sel       (vif.test_sel),
+    // Speed capability and SIE enable
 
-    // Speed and power-control inputs.
-    .connect_en     (vif.connect_en),
-    .hs_squelch     (vif.hs_squelch),
-    .wakeup_req     (vif.wakeup_req),
+    .usb_speed        (vif.speed),
+    .sie_clk_en       (vif.sie_clk_en),
 
-    // SIE transmit interface.
-    .sof_packet     (vif.sof),
-    .sie_data       (vif.sie_data),
-    .sie_valid      (vif.sie_valid),
-    .sie_sop        (vif.sie_sop),
-    .sie_eop        (vif.sie_eop),
-    .sie_ready      (vif.sie_ready),
+    // Device-control inputs
 
-    // SIE receive interface.
-    .DataOut        (vif.data_out),
-    .RxValid        (vif.rx_valid),
-    .RxActive       (vif.rx_active),
-    .RxError        (vif.rx_error),
-    .LineState      (vif.line_state),
-    .rx_sop         (vif.rx_sop),
-    .rx_eop          (vif.rx_eop),
-    .rx_stuff_err   (vif.rx_stuff_err),
-    .rx_align_err   (vif.rx_align_err),
-    .rx_line_err    (vif.rx_line_err),
-    .rx_sync_err    (vif.rx_sync_err),
-    .rx_bus_reset   (vif.rx_bus_reset),
+    .connect_en       (vif.connect_en),
+    .hs_squelch       (vif.hs_squelch),
+    .wakeup_req       (vif.wakeup_req),
+    .test_sel         (vif.test_sel),
 
-    // Speed and power-control outputs.
-    .phy_speed      (vif.phy_speed),
-    .pu_en          (vif.pu_en),
-    .hs_term_en     (vif.hs_term_en),
-    .chirp_k_en     (vif.chirp_k_en),
-    .resume_k_en    (vif.resume_k_en),
-    .suspended      (vif.suspended)
+    // Device-control outputs
+
+    .phy_speed        (vif.phy_speed),
+    .pu_en            (vif.pu_en),
+    .hs_term_en       (vif.hs_term_en),
+    .chirp_k_en       (vif.chirp_k_en),
+    .resume_k_en      (vif.resume_k_en),
+    .suspended        (vif.suspended),
+
+    // PHY transmitter outputs
+
+    .dp               (vif.dp),
+    .dm               (vif.dm),
+
+    // Analog receiver digital outputs / peer inputs
+
+    .analog_d_plus    (vif.analog_dp),
+    .analog_d_minus   (vif.analog_dm),
+
+    // SIE-to-PHY transmit interface
+
+    .sof_packet       (vif.sof),
+    .sie_data         (vif.sie_data),
+    .sie_valid        (vif.sie_valid),
+    .sie_sop          (vif.sie_sop),
+    .sie_eop          (vif.sie_eop),
+    .sie_ready        (vif.sie_ready),
+
+    // PHY-to-SIE receive interface
+
+    .DataOut          (vif.data_out),
+    .RxValid          (vif.rx_valid),
+    .RxActive         (vif.rx_active),
+
+    // Byte-qualified RX packet markers
+
+    .rx_sop           (vif.rx_sop),
+    .rx_eop           (vif.rx_eop),
+
+    // Individual RX status outputs
+
+    .rx_stuff_err     (vif.rx_stuff_err),
+    .rx_align_err     (vif.rx_align_err),
+    .rx_line_err      (vif.rx_line_err),
+    .rx_sync_err      (vif.rx_sync_err),
+    .rx_bus_reset     (vif.rx_bus_reset)
+
   );
 
-  // Diagnostic-only white-box taps retained for existing directed tests.
-  // These signals are observations, not golden/reference-model inputs.
+
+  // ----------------------------------------------------------
+  // Internal observation taps for removed top-level ports
   //
-  // EB level: used only by the reset-with-queued-data diagnostic test.
-  assign vif.phy01_eb_level = dut.dut_rx.u_eb.level;
+  // These assignments assume the updated phy_top retains the
+  // exact internal names:
+  //   tx_valid
+  //   RxError
+  //   LineState
+  //
+  // They are verification observations, not PHY ports.
+  // ----------------------------------------------------------
 
-  // Legacy PHY-01 speed observation is driven from the public negotiated-speed
-  // output, not from the internal speed-control net.
-  assign vif.phy01_selected_speed = vif.phy_speed;
+  assign vif.tx_valid  = dut.tx_valid;
+  assign vif.rx_error  = dut.RxError;
+  assign vif.line_state = dut.LineState;
 
-  // rx_eb_overflow is an output of phy_rx_top but is not promoted to a
-  // top-level phy_top port in this RTL revision.
-  assign vif.rx_eb_overflow = dut.rx_eb_overflow;
 
-  // CDR recovered-bit strobe and TX underrun are internal diagnostics; the
-  // public interface does not currently export either signal.
-  assign vif.cdr_strobe  = dut.recovered_bit_clk;
-  assign vif.tx_underrun = dut.dut_tx.tx_underrun;
+  // ----------------------------------------------------------
+  // Elastic-buffer reference checker
+  // ----------------------------------------------------------
 
-  // Optional digital TX-to-CDR loopback. External analog stimulus is selected
-  // only when loopback_enable is low.
-  assign cdr_dp_in = vif.loopback_enable ? vif.dp : vif.analog_dp;
-  assign cdr_dm_in = vif.loopback_enable ? vif.dm : vif.analog_dm;
+  eb_reference_checker #(
+    .DEPTH   (EB_DEPTH),
+    .PREFILL (EB_PREFILL)
+  ) eb_checker (
 
-  // Initialize the testbench interface before UVM starts.
-  initial begin : TB_INIT
-    vif.rst_n           = 1'b0;
-    vif.sie_gate        = 1'b1;
-    vif.diag_mode       = 1'b0;
+    .clk             (clk),
+    .rst_n           (vif.rst_n),
+    .sie_clk_en      (vif.sie_clk_en),
 
-    vif.sie_valid       = 1'b0;
-    vif.sie_data        = '0;
-    vif.sie_sop         = 1'b0;
-    vif.sie_eop         = 1'b0;
-    vif.sof             = 1'b0;
+    // Inputs from RX control toward the elastic buffer
 
-    // Default static device capability; individual tests select LS/FS/HS.
-    vif.speed           = FS;
+    .in_active       (dut.dut_rx.ctl_active),
+    .in_valid        (dut.dut_rx.ctl_valid),
+    .in_data         (dut.dut_rx.ctl_data),
+    .in_sop          (dut.dut_rx.ctl_sop),
+    .in_eop          (dut.dut_rx.ctl_eop),
+    .in_error        (dut.dut_rx.ctl_error),
+    .in_stuff_err    (dut.dut_rx.ctl_stuff_err),
+    .in_align_err    (dut.dut_rx.ctl_align_err),
+    .in_line_err     (dut.dut_rx.ctl_line_err),
 
-    // Keep the device disconnected until usb_link_session::bring_up() runs.
-    vif.connect_en      = 1'b0;
+    // SIE-facing outputs
 
-    // No HS envelope is present while the bus is idle.
-    vif.hs_squelch      = 1'b1;
-    vif.wakeup_req      = 1'b0;
+    .DataOut         (vif.data_out),
+    .RxValid         (vif.rx_valid),
+    .RxActive        (vif.rx_active),
+    .RxError         (vif.rx_error),
+    .rx_sop          (vif.rx_sop),
+    .rx_eop          (vif.rx_eop),
+    .rx_stuff_err    (vif.rx_stuff_err),
+    .rx_align_err    (vif.rx_align_err),
+    .rx_line_err     (vif.rx_line_err),
+    .rx_eb_overflow  (dut.rx_eb_overflow)
 
-    // Default FS idle/J line state. Peer sequences override this during RX.
-    vif.analog_dp       = 1'b1;
-    vif.analog_dm       = 1'b0;
+  );
 
-    vif.loopback_enable = 1'b0;
-    vif.test_sel        = 3'd0;
+
+  // ----------------------------------------------------------
+  // Existing internal debug / verification taps
+  //
+  // Hierarchical access is placed in this module rather than
+  // inside the UVM package.
+  // ----------------------------------------------------------
+
+  assign vif.phy01_eb_level =
+    dut.dut_rx.u_eb.level;
+
+  assign vif.phy01_selected_speed =
+    dut.speed;
+
+  assign vif.rx_eb_overflow =
+    dut.rx_eb_overflow;
+
+  assign vif.cdr_strobe =
+    dut.recovered_bit_clk;
+
+  assign vif.tx_underrun =
+    dut.dut_tx.tx_underrun;
+
+  assign vif.ctrl_drain =
+    dut.dut_rx.u_ctrl.drain;
+
+  assign vif.ctrl_sync_search_en =
+    dut.dut_rx.u_ctrl.sync_search_en;
+
+  assign vif.ctrl_line_j =
+    dut.dut_rx.line_j;
+
+
+  // ----------------------------------------------------------
+  // Initial interface values and UVM start
+  // ----------------------------------------------------------
+
+  initial begin
+
+    vif.rst_n      = 0;
+    vif.sie_gate   = 1;
+    vif.diag_mode  = 0;
+
+    vif.sie_valid  = 0;
+    vif.sie_data   = 0;
+    vif.sie_sop    = 0;
+    vif.sie_eop    = 0;
+    vif.sof        = 0;
+
+    vif.speed      = FS;
+
+    vif.analog_dp  = 1;
+    vif.analog_dm  = 0;
+
+    vif.connect_en = 0;
+    vif.hs_squelch = 1;
+    vif.wakeup_req = 0;
+    vif.test_sel   = 0;
 
     uvm_config_db#(virtual usb_if)::set(
       null,
@@ -158,13 +265,19 @@ module top_tb #(parameter int EB_DEPTH = 16, EB_PREFILL = 2);
     );
 
     run_test();
+
   end
 
-  // SimVision waveform dump.
+
+  // ----------------------------------------------------------
+  // SimVision waveform dump
+  // ----------------------------------------------------------
+
   initial begin : WAVEFORM_DUMP
+
     $shm_open("wave.shm");
     $shm_probe("ACTMF");
+
   end
 
 endmodule
-

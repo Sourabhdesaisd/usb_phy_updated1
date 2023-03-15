@@ -1,0 +1,471 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Mar 15, 2023 at 11:52:26 IST
+xrun
+	-64bit
+	-uvm
+	-sv
+	-timescale 1ps/1fs
+	-f files.f
+		+incdir+../env
+		+incdir+../sie_agent
+		+incdir+../usb_agent
+		+incdir+../tests
+		../rtl/pkg.sv
+		../rtl/usb_clk_div.sv
+		../rtl/bit_enable.sv
+		../rtl/piso.sv
+		../rtl/bit_stuffer.sv
+		../rtl/nrzi_encoder.sv
+		../rtl/tx_data_line_state_converter.sv
+		../rtl/eop.sv
+		../rtl/tx_phy_mux.sv
+		../rtl/phy_tx_top.sv
+		../rtl/line_state_detector.sv
+		../rtl/usb2_phy_us_tick.sv
+		../rtl/usb_chirp_det.sv
+		../rtl/usb2_phy_spd_ctrl.sv
+		../rtl/test_pkt_gen.sv
+		../rtl/rx_ctrl.sv
+		../rtl/sync_eop_detector.sv
+		../rtl/nrzi_decoder.sv
+		../rtl/bit_unstuffer.sv
+		../rtl/sipo.sv
+		../rtl/usb_elbuffer.sv
+		../rtl/err.sv
+		../rtl/hs.sv
+		../rtl/ls_fs_top.sv
+		../rtl/over.sv
+		../rtl/phase_acc.sv
+		../rtl/sync_deglitch.sv
+		../rtl/top_ls_fs_hs.sv
+		../rtl/phy_rx_top.sv
+		../rtl/phy_top.sv
+		../env/usb_if.sv
+		../env/usb_tb_pkg.sv
+		../env/usb_assertions.sv
+		../env/eb_reference_checker.sv
+		../env/top_tb.sv
+	-top top_tb
+	+UVM_TESTNAME=usb_phy_reset_clock_mode_v2_test
+	+USB_SPEED=1
+	+PACKETS=500
+	-svseed 1
+	-access +rwc
+	-l usb_phy_reset_clock_mode_v2_test_speed1_seed1.log
+
+   User defined plus("+") options:
+	+USB_SPEED=1
+	+PACKETS=500
+
+Recompiling... reason: file '../env/usb_tb_pkg.sv' is older than expected.
+	expected: Thu Dec 10 18:48:21 2026
+	actual:   Wed Mar 15 11:52:23 2023
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d
+file: ../env/usb_tb_pkg.sv
+	package worklib.usb_tb_pkg:sv
+		errors: 0, warnings: 0
+file: ../env/top_tb.sv
+	module worklib.top_tb:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		usb_phy_pkg
+		$unit_0x0b5212f0
+		uvm_pkg
+		cdns_uvmapi
+		cdns_assert2uvm_pkg
+		cdns_uvm_pkg
+		usb_tb_pkg
+		top_tb
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.uvm_pkg:sv <0x6f43d001>
+			streams:  20, words: 18676
+		worklib.uvm_pkg:sv <0x6918cbf4>
+			streams:  20, words: 16085
+		worklib.uvm_pkg:sv <0x312e0b97>
+			streams:  20, words: 16580
+		worklib.uvm_pkg:sv <0x51af325b>
+			streams:  20, words: 16580
+		worklib.uvm_pkg:sv <0x711c8deb>
+			streams:  20, words: 16900
+		worklib.uvm_pkg:sv <0x4330ba7b>
+			streams:  21, words: 44831
+		worklib.uvm_pkg:sv <0x21eb1fb2>
+			streams:  30, words: 129194
+		worklib.uvm_pkg:sv <0x2adeb18b>
+			streams:  22, words: 49261
+		worklib.uvm_pkg:sv <0x5247f13b>
+			streams:  21, words: 29100
+		worklib.uvm_pkg:sv <0x1ce13991>
+			streams:  24, words: 74829
+		worklib.uvm_pkg:sv <0x74b59574>
+			streams:  21, words: 44932
+		worklib.uvm_pkg:sv <0x1f62f820>
+			streams:  24, words: 75117
+		worklib.uvm_pkg:sv <0x7ac09b0e>
+			streams:  22, words: 45353
+		worklib.uvm_pkg:sv <0x4ffa54d0>
+			streams:  23, words: 54422
+		worklib.uvm_pkg:sv <0x2a0a6c2c>
+			streams:  27, words: 56876
+		worklib.uvm_pkg:sv <0x623213ce>
+			streams:  24, words: 56902
+		worklib.uvm_pkg:sv <0x680844dc>
+			streams:  25, words: 101256
+		worklib.uvm_pkg:sv <0x34f60cdf>
+			streams:  23, words: 37198
+		worklib.uvm_pkg:sv <0x440cc8d2>
+			streams:  22, words: 40483
+		worklib.uvm_pkg:sv <0x4ae41d13>
+			streams:  21, words: 31267
+		worklib.uvm_pkg:sv <0x10af5344>
+			streams:  24, words: 57356
+		worklib.uvm_pkg:sv <0x37cecedc>
+			streams:  22, words: 48068
+		worklib.uvm_pkg:sv <0x2769a5ef>
+			streams:  21, words: 29942
+		worklib.usb_tb_pkg:sv <0x7903c3de>
+			streams:  26, words: 183815
+		worklib.uvm_pkg:sv <0x02263b3e>
+			streams:  21, words: 48321
+		worklib.usb_tb_pkg:sv <0x7fc523a0>
+			streams:  24, words: 140278
+		worklib.uvm_pkg:sv <0x14d4f254>
+			streams:  23, words: 58440
+		worklib.usb_tb_pkg:sv <0x434effd0>
+			streams:  21, words: 40485
+		worklib.uvm_pkg:sv <0x3dd43929>
+			streams:  33, words: 201152
+		worklib.uvm_pkg:sv <0x4bc8acae>
+			streams:  21, words: 50894
+		worklib.uvm_pkg:sv <0x20e11951>
+			streams:  25, words: 62855
+		worklib.uvm_pkg:sv <0x7797d0cb>
+			streams:  23, words: 75691
+		worklib.usb_tb_pkg:sv <0x1c3f739e>
+			streams:   9, words:  8755
+		worklib.uvm_pkg:sv <0x60568979>
+			streams:  20, words: 13028
+		worklib.uvm_pkg:sv <0x27675e30>
+			streams:  20, words: 13028
+		worklib.uvm_pkg:sv <0x23ff4da0>
+			streams:  20, words: 13028
+		worklib.uvm_pkg:sv <0x4bae64e7>
+			streams:  20, words: 13028
+		worklib.uvm_pkg:sv <0x6a40b711>
+			streams:  26, words: 84222
+		worklib.uvm_pkg:sv <0x2bb71b22>
+			streams:  24, words: 84724
+		worklib.uvm_pkg:sv <0x557540a2>
+			streams:  23, words: 75585
+		worklib.uvm_pkg:sv <0x2f6df11f>
+			streams:  22, words: 30930
+		worklib.uvm_pkg:sv <0x173716ae>
+			streams:  21, words: 52770
+		worklib.uvm_pkg:sv <0x325e1bd8>
+			streams:  23, words: 81006
+		worklib.uvm_pkg:sv <0x71b83fda>
+			streams:  20, words: 25698
+		worklib.uvm_pkg:sv <0x13c62833>
+			streams:  22, words: 35121
+		worklib.uvm_pkg:sv <0x1792db74>
+			streams:  20, words: 15337
+		worklib.uvm_pkg:sv <0x2263c864>
+			streams:  20, words: 31892
+		worklib.uvm_pkg:sv <0x1eed5a17>
+			streams:  20, words: 19753
+		worklib.uvm_pkg:sv <0x60582a06>
+			streams:  20, words: 24876
+		worklib.uvm_pkg:sv <0x21fae44c>
+			streams:  20, words: 22452
+		worklib.uvm_pkg:sv <0x3b69a1fa>
+			streams:  20, words: 20338
+		worklib.uvm_pkg:sv <0x0e16593a>
+			streams:  20, words: 24871
+		worklib.uvm_pkg:sv <0x7dea6ba5>
+			streams:  22, words: 39323
+		worklib.uvm_pkg:sv <0x11129f48>
+			streams:  20, words: 32368
+		worklib.uvm_pkg:sv <0x433cdd02>
+			streams:  20, words: 32032
+		worklib.uvm_pkg:sv <0x44e76704>
+			streams:  20, words: 19324
+		worklib.uvm_pkg:sv <0x7eb3e968>
+			streams:  20, words: 20941
+		worklib.uvm_pkg:sv <0x3c403b15>
+			streams:  20, words: 18596
+		worklib.uvm_pkg:sv <0x5dd51b70>
+			streams:  20, words: 18603
+		worklib.uvm_pkg:sv <0x21b617cb>
+			streams:  20, words: 23546
+		worklib.uvm_pkg:sv <0x1876d571>
+			streams:  20, words: 18535
+		worklib.uvm_pkg:sv <0x342c95f3>
+			streams:  20, words: 16544
+		worklib.usb_tb_pkg:sv <0x5e8aa36b>
+			streams:  21, words: 41655
+		worklib.uvm_pkg:sv <0x5f56d056>
+			streams:  20, words: 17996
+		worklib.uvm_pkg:sv <0x75967185>
+			streams:  20, words: 14519
+		worklib.uvm_pkg:sv <0x54c7a806>
+			streams:  20, words: 14963
+		worklib.uvm_pkg:sv <0x18325dd6>
+			streams:  20, words: 18676
+		worklib.uvm_pkg:sv <0x1c957369>
+			streams:  20, words: 17450
+		worklib.usb_tb_pkg:sv <0x12c4cda1>
+			streams:  21, words: 36457
+		worklib.uvm_pkg:sv <0x7c2da583>
+			streams:  20, words: 16551
+		worklib.usb_tb_pkg:sv <0x6a0855e8>
+			streams:  23, words: 41671
+		worklib.uvm_pkg:sv <0x5ea09f63>
+			streams:  21, words: 100588
+		worklib.uvm_pkg:sv <0x4e33f18b>
+			streams:  23, words: 121759
+		worklib.uvm_pkg:sv <0x51f689aa>
+			streams:  20, words: 61175
+		worklib.uvm_pkg:sv <0x1f41f687>
+			streams:  20, words: 52200
+		worklib.usb_tb_pkg:sv <0x5f623f7c>
+			streams:  28, words: 30746
+		worklib.usb_tb_pkg:sv <0x50c6b3dc>
+			streams:  25, words: 65880
+		worklib.uvm_pkg:sv <0x5dbbcfed>
+			streams:  22, words: 22009
+		worklib.uvm_pkg:sv <0x17784912>
+			streams:  22, words: 19536
+		worklib.uvm_pkg:sv <0x38dc0ae7>
+			streams:  23, words: 45601
+		worklib.uvm_pkg:sv <0x3dcb7553>
+			streams:  22, words: 19686
+		worklib.uvm_pkg:sv <0x08e83dc5>
+			streams:  20, words: 16868
+		worklib.uvm_pkg:sv <0x4da23c95>
+			streams:  22, words: 38818
+		worklib.uvm_pkg:sv <0x5cce7a4d>
+			streams:  44, words: 51780
+		worklib.usb_tb_pkg:sv <0x723d44b7>
+			streams:  62, words: 106261
+		worklib.uvm_pkg:sv <0x23d5755d>
+			streams:  81, words: 119604
+		worklib.usb_tb_pkg:sv <0x1ae52a43>
+			streams:   8, words: 11912
+		worklib.uvm_pkg:sv <0x1f5b1799>
+			streams:  22, words: 20907
+		worklib.usb_tb_pkg:sv <0x776ac9b7>
+			streams:  54, words: 35790
+		worklib.uvm_pkg:sv <0x62fd40ea>
+			streams:  30, words: 28205
+		worklib.uvm_pkg:sv <0x36fc3d95>
+			streams: 258, words: 311193
+		worklib.usb_tb_pkg:sv <0x5ecd01f1>
+			streams:  10, words: 10196
+		worklib.uvm_pkg:sv <0x3692138a>
+			streams:  22, words: 20907
+		worklib.top_tb:sv <0x38718508>
+			streams: 128, words: 102733
+		worklib.usb_tb_pkg:sv <0x13027ca9>
+			streams:   0, words:     0
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                       Instances  Unique
+		Modules:                      33      32
+		Interfaces:                    1       1
+		Verilog packages:              6       6
+		Registers:                 18678   12708
+		Scalar wires:                487       -
+		Vectored wires:               79       -
+		Named events:                  7      15
+		Always blocks:                76      77
+		Initial blocks:              534     244
+		Parallel blocks:              48      49
+		Cont. assignments:           133     132
+		Pseudo assignments:          268     268
+		Assertions:                    5       5
+		Covergroup Instances:          0       3
+		Compilation units:             1       1
+		SV Class declarations:       290     403
+		SV Class specializations:    558     558
+		Simulation timescale:        1fs
+	Writing initial simulation snapshot: worklib.top_tb:sv
+Loading snapshot worklib.top_tb:sv .................... Done
+SVSEED set from command line: 1
+xmsim: *W,RNDXCELON: A newer version of the SystemVerilog constraint solver is being used which has better support for array-solving, new solve-order mechanism, and seed stability enhancements..
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> source /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+xcelium> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (20.09-s009)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test usb_phy_reset_clock_mode_v2_test...
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(335) @ 460416814: uvm_test_top [PHY01_START] Reset/clock-mode test starting with fixed capability=1
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(93) @ 659375211: uvm_test_top [PHY01_SIE_CLK] Observed 12 SIE enables in 96 PHY clocks
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(163) @ 702083558: uvm_test_top [PHY01_RESET_CHECK] Checked TX enable, RX outputs and RX status during reset
+UVM_INFO ../usb_agent/usb_agent.sv(336) @ 1497917146: uvm_test_top.env.usb.mon [USB_WIRE] TX frame started: cycle=719 operating_speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(362) @ 3081250986: uvm_test_top.env.usb.mon [USB_WIRE] TX frame completed: start=719 end=1478 samples=760 speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 10795836788: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=2 symbols=27 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 13781254410: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=2
+UVM_INFO ../usb_agent/usb_agent.sv(336) @ 18981256074: uvm_test_top.env.usb.mon [USB_WIRE] TX frame started: cycle=9111 operating_speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(362) @ 20564589914: uvm_test_top.env.usb.mon [USB_WIRE] TX frame completed: start=9111 end=9870 samples=760 speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(336) @ 30131259642: uvm_test_top.env.usb.mon [USB_WIRE] TX frame started: cycle=14463 operating_speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(362) @ 31714593482: uvm_test_top.env.usb.mon [USB_WIRE] TX frame completed: start=14463 end=15222 samples=760 speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(336) @ 41697930010: uvm_test_top.env.usb.mon [USB_WIRE] TX frame started: cycle=20015 operating_speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(362) @ 43281263850: uvm_test_top.env.usb.mon [USB_WIRE] TX frame completed: start=20015 end=20774 samples=760 speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(336) @ 53431267098: uvm_test_top.env.usb.mon [USB_WIRE] TX frame started: cycle=25647 operating_speed=1
+UVM_INFO ../usb_agent/usb_agent.sv(362) @ 55014600938: uvm_test_top.env.usb.mon [USB_WIRE] TX frame completed: start=25647 end=26406 samples=760 speed=1
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(213) @ 62729186740: uvm_test_top [PHY01_RX_RESET] Starting RX reset: speed=1 symbol_offset=2 stall_sie=0
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(163) @ 62939603474: uvm_test_top [PHY01_RESET_CHECK] Checked TX enable, RX outputs and RX status during reset
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 71900023008: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 75552107510: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(306) @ 79718775510: uvm_test_top [PHY01_RX_RECOVERY] Clean RX recovery packet sent after reset at symbol 2
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(213) @ 79718775510: uvm_test_top [PHY01_RX_RESET] Starting RX reset: speed=1 symbol_offset=48 stall_sie=0
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(163) @ 83762526804: uvm_test_top [PHY01_RESET_CHECK] Checked TX enable, RX outputs and RX status during reset
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 92722946338: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 96375030840: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(306) @ 100541698840: uvm_test_top [PHY01_RX_RECOVERY] Clean RX recovery packet sent after reset at symbol 48
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(213) @ 100541698840: uvm_test_top [PHY01_RX_RESET] Starting RX reset: speed=1 symbol_offset=264 stall_sie=0
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(163) @ 122585455894: uvm_test_top [PHY01_RESET_CHECK] Checked TX enable, RX outputs and RX status during reset
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 131545875428: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 135197959930: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(306) @ 139364627930: uvm_test_top [PHY01_RX_RECOVERY] Clean RX recovery packet sent after reset at symbol 264
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(213) @ 139364627930: uvm_test_top [PHY01_RX_RESET] Starting RX reset: speed=1 symbol_offset=88 stall_sie=1
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(163) @ 146741713624: uvm_test_top [PHY01_RESET_CHECK] Checked TX enable, RX outputs and RX status during reset
+UVM_INFO ../usb_agent/usb_agent.sv(162) @ 155702133158: uvm_test_top.env.usb.peer [USB_PEER] Driving RX packet: speed=1 bytes=3 symbols=35 clocks_per_bit=40
+UVM_INFO ../usb_agent/usb_agent.sv(219) @ 159354217660: uvm_test_top.env.usb.peer [USB_PEER] Completed RX packet: speed=1 bytes=3
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(306) @ 163520885660: uvm_test_top [PHY01_RX_RECOVERY] Clean RX recovery packet sent after reset at symbol 88
+UVM_INFO ../tests/usb_phy_reset_clock_mode_v2_test.sv(398) @ 163520885660: uvm_test_top [PHY01_DONE] Completed reset/clock-mode scenarios for the selected capability
+UVM_INFO /tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 163520885660: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../env/usb_scoreboard.sv(177) @ 163520885660: uvm_test_top.env.scb [SCB_COUNTS] TX packets: planned=5 requested=5 accepted=5 wire=5; RX packets: planned=5 sent=5 observed=5
+UVM_INFO ../env/usb_scoreboard.sv(236) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=0 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(272) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=0 byte=0 expected=55 actual=55    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(236) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=1 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(272) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=1 byte=0 expected=3c actual=3c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(236) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=2 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(272) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=2 byte=0 expected=3c actual=3c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(236) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=3 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(272) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=3 byte=0 expected=3c actual=3c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(236) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_PACKET] TX packet=4 expected bytes=1 SIE accepted bytes=1
+UVM_INFO ../env/usb_scoreboard.sv(272) @ 163520885660: uvm_test_top.env.scb [SCB_SIE_BYTE] TX packet=4 byte=0 expected=3c actual=3c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(329) @ 163520885660: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=0 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(375) @ 163520885660: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=0 byte=0 expected=55 actual=55    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(414) @ 163520885660: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=0 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(329) @ 163520885660: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=1 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(375) @ 163520885660: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=1 byte=0 expected=3c actual=3c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(414) @ 163520885660: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=1 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(329) @ 163520885660: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=2 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(375) @ 163520885660: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=2 byte=0 expected=3c actual=3c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(414) @ 163520885660: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=2 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(329) @ 163520885660: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=3 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(375) @ 163520885660: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=3 byte=0 expected=3c actual=3c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(414) @ 163520885660: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=3 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(329) @ 163520885660: uvm_test_top.env.scb [SCB_TX_PACKET] TX packet=4 speed=1 expected bytes=1 decoded bytes=1 decode=OK
+UVM_INFO ../env/usb_scoreboard.sv(375) @ 163520885660: uvm_test_top.env.scb [SCB_TX_BYTE] TX packet=4 byte=0 expected=3c actual=3c    MATCH
+UVM_INFO ../env/usb_scoreboard.sv(414) @ 163520885660: uvm_test_top.env.scb [SCB_TX_WIRE] TX packet=4 expected samples=760 actual samples=760
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 163520885660: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=0 speed=1 expected bytes=2 actual bytes=2
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=0 byte=0 expected=33 actual=33 MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=0 byte=1 expected=33 actual=33 MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 163520885660: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 0: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 163520885660: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=1 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=1 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=1 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=1 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 163520885660: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 1: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 163520885660: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=2 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=2 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=2 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=2 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 163520885660: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 2: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 163520885660: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=3 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=3 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=3 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=3 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 163520885660: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 3: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(502) @ 163520885660: uvm_test_top.env.scb [SCB_RX_PACKET] RX packet=4 speed=1 expected bytes=3 actual bytes=3
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=4 byte=0 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=4 byte=1 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(577) @ 163520885660: uvm_test_top.env.scb [SCB_RX_BYTE] RX packet=4 byte=2 expected=5a actual=5a MATCH
+UVM_INFO ../env/usb_scoreboard.sv(617) @ 163520885660: uvm_test_top.env.scb [SCB_RX_RESULT] RX packet 4: MATCH
+UVM_INFO ../env/usb_scoreboard.sv(693) @ 163520885660: uvm_test_top.env.scb [SCB_RX_SUMMARY] 
+========== RX SCOREBOARD SUMMARY ==========
+Packets planned                 : 5
+Peer expected packets recorded  : 5
+Packets observed at SIE         : 5
+Packets compared                : 5
+Packets matched                 : 5
+Packets mismatched              : 0
+Packets missing                 : 0
+Extra packets observed          : 0
+-------------------------------------------
+Bytes compared                  : 14
+Bytes matched                   : 14
+Bytes mismatched                : 0
+Missing bytes in paired packets : 0
+Extra bytes in paired packets   : 0
+===========================================
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   89
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[PHY01_DONE]     1
+[PHY01_RESET_CHECK]     5
+[PHY01_RX_RECOVERY]     4
+[PHY01_RX_RESET]     4
+[PHY01_SIE_CLK]     1
+[PHY01_START]     1
+[RNTST]     1
+[SCB_COUNTS]     1
+[SCB_RX_BYTE]    14
+[SCB_RX_PACKET]     5
+[SCB_RX_RESULT]     5
+[SCB_RX_SUMMARY]     1
+[SCB_SIE_BYTE]     5
+[SCB_SIE_PACKET]     5
+[SCB_TX_BYTE]     5
+[SCB_TX_PACKET]     5
+[SCB_TX_WIRE]     5
+[TEST_DONE]     1
+[USB_PEER]    10
+[USB_WIRE]    10
+Simulation complete via $finish(1) at time 163520885660 FS + 45
+/tools/eda/cadence/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+xcelium> exit
+TOOL:	xrun(64)	20.09-s009: Exiting on Mar 15, 2023 at 11:52:30 IST  (total: 00:00:04)

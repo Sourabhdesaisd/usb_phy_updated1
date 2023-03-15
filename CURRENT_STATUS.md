@@ -1,5 +1,7 @@
-# Status
+# Current status
 
-The user reported the previous no-Python version ran `usb_phy_tx_encoding_test` at FS with no errors. This scoreboard information update has not been compiled or run. Its new UVM messages print expected and actual byte values for comparisons in check_phase; `+SCB_BYTES=0` suppresses byte-level messages only. Existing pass/fail comparisons remain enabled.
+The RTL directory has been replaced with the SystemVerilog sources from the supplied PHY_WITH_ALL archive. The interface, top and file list include the new device-control ports and modules. HS initialization now requests attach, reset and hub-chirp negotiation before packet traffic.
 
-This is still a working draft, not a complete implementation. PHY-22 to PHY-25 are excluded from the requested scope. The 29 remaining entries have classes but missing scenarios, as recorded in docs/testplan_traceability.csv and docs/TEST_COMMANDS.md. No test-plan closure or simulation of the changed source is claimed. No Python scripts are included.
+Four compact control tests were added. Their checks and remaining gaps are in docs/CONTROL_COVERAGE.md and docs/USB_PHY_Compact_Control_Testplan.xlsx. Existing tests are retained, including the supplied RX scoreboard and missing-EOP wait. Main random speed-change paths now reset and renegotiate the new static capability; reset-in-flight and unusual negative tests still need Xcelium audit.
+
+Cadence Xcelium is unavailable in the authoring environment. This update has not been compiled or simulated. Earlier testplan pass labels do not establish results for the replaced RTL.

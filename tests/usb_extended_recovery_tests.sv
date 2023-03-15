@@ -10,9 +10,7 @@ class usb_phy_random_recovery_matrix_test extends usb_phy_rx_fault_recovery_matr
     if (count<1) `uvm_fatal("COUNT","FAULTS must be positive")
     repeat(count) begin
       speed_index=$urandom_range(2,0);
-      @(negedge vif.clk); vif.speed=speed_t'(speed_index);
-      {vif.analog_dp,vif.analog_dm}=(speed_index==2)?2'b00:usb_model::symbol(vif.speed,1);
-      repeat(40) @(negedge vif.clk);
+      if(vif.speed != speed_t'(speed_index) || vif.phy_speed != speed_t'(speed_index)) configure_speed(speed_index);
       kind=$urandom_range((speed_index==2)?3:4,0);
       position=(kind==4)?0:$urandom_range(2,0);
       run_one(kind,position);
