@@ -117,7 +117,7 @@ module usb2_phy_spd_ctrl
     parameter int HS_SAMPLE_US  = 200,  // TWTRSTHS (Table 7-14, 7.1.7.6): sample the bus no earlier than 100 us and no later than 875 us after the revert -> 200 us
     parameter int CHIRP_K_US    = 1200,  // TUCH (Table 7-14, 7.1.7.5 step 4): own chirp K >= 1.0 ms; TUCHEND: it must end <= 7.0 ms after T0 -> 1.2 ms
     parameter int CHIRP_WAIT_US = 2000,  // TWTFS (Table 7-14, 7.1.7.5 step 8b): no hub chirp -> revert to FS 1.0 .. 2.5 ms after the own chirp ended -> 2.0 ms
-    parameter int RWU_IDLE_US   = 5000,  // TWTRSM (Table 7-14, 7.1.7.7): remote wakeup only after 5 ms of constant idle -> 5.0 ms
+    parameter int RWU_IDLE_US   = 5010,  // TWTRSM (Table 7-14, 7.1.7.7): remote wakeup only after 5 ms of constant idle -> 5.0 ms
     parameter int RWU_K_US      = 10000  // TDRSMUP (Table 7-14, 7.1.7.7): the device drives resume K for 1 .. 15 ms -> 10 ms
 )(
     input  logic   clk,

@@ -37,7 +37,6 @@ module phy_top #(
 	// to analog drivers
     output logic             dp,
     output logic             dm,
-	output logic 			 tx_valid,
 
 	// analog front end inputs to CDR block
    	input logic 			 analog_d_plus,
@@ -60,8 +59,6 @@ module phy_top #(
     output logic [WIDTH-1:0] DataOut,
     output logic             RxValid,
     output logic             RxActive,
-    output logic             RxError,
-    output logic [1:0]       LineState,
 
     // packet markers, qualified by RxValid: first and last byte of a packet
     output logic             rx_sop,
@@ -82,6 +79,9 @@ module phy_top #(
     output logic             resume_k_en,     // drive FS K (remote wakeup resume)
     output logic             suspended        // link is suspended; changes only at the SIE clock edge (like the RX outputs)
 );
+    logic             RxError;
+    logic [1:0]       LineState;
+	logic tx_valid;
 	// from CDR / sampler block output
     logic             d_plus;
     logic             d_minus;
