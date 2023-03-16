@@ -4,3 +4,5 @@ sim/wave.shm/
 sim/wave.shm/
 *.trn
 *.dsn
+sim/xcelium.d
+sim/xcelium.d/
