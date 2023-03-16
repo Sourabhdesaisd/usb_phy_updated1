@@ -5,6 +5,10 @@
 // "packets flow" lives here, so that neither the SIE nor the protocol layer needs timers for it.
 //
 // Spec references (USB 2.0 specification, revision 2.0 text of April 2000)
+//   7.1.7.5  Reset signaling and the HS detection handshake (device steps 3a / 3b / 3c, 4, 8a / 8b)
+//   7.1.7.6  Suspending            7.1.7.7  Resume (host resume and remote wakeup)
+//   Table 7-13  Hub event timings              Table 7-14  Device event timings
+//
 // TIME REFERENCES.  T0 = start of the SE0 of a reset (step 2 of 7.1.7.5).  Every time constant of this block is listed here
 // with its spec value and the setting used in this RTL.
 //
@@ -36,11 +40,13 @@
 //   T2SUSP     fully suspended <= 10 ms  Table 7-14, 7.1.7.6       "suspended" is raised at 3.05 ms (FS / LS) or at
 //              after the bus went idle                             3.05 + 0.2 = 3.25 ms (HS) after the last activity
 //                                                                  (the spec allows up to 3.125 + 0.875 = 4.0 ms for HS)
-//   TWTRSM     5 ms of idle before a     Table 7-14, 7.1.7.7       RWU_IDLE_US = 5000.  FS / LS: counted from the last
-//              remote wakeup                                       activity, the wakeup K starts about 5.0 ms after it.
+//   TWTRSM     5 ms of idle before a     Table 7-14, 7.1.7.7       RWU_IDLE_US = 5010.  FS / LS: counted from the last
+//              remote wakeup                                       activity, the wakeup K starts about 5.01 ms after it.
 //                                                                  HS: the idle timer restarts when the line is J after
-//                                                                  the HS -> FS revert, the K starts about 8.05 ms
-//                                                                  (3.05 + 5.0) after the last activity
+//                                                                  the HS -> FS revert, the K starts about 8.06 ms
+//                                                                  (3.05 + 5.01) after the last activity
+//   bus_idle   idle for 5 ms, output  upper layers (not a      BUS_IDLE_US = 5010.  Same idle timer as TWTRSM, so FS / LS
+//              for the upper layers   spec value)             5.01 ms and HS about 8.06 ms after the last activity
 //   TDRSMUP    1 .. 15 ms (device K of   Table 7-14, 7.1.7.7       RWU_K_US = 10000
 //              a remote wakeup)
 //   HS return  <= 2 low-speed bit times  7.1.7.7                   K -> SE0 needs DEB_NS (100 ns) + 2-FF sync + one
@@ -87,6 +93,10 @@
 //   resume_k_en   drive full-speed K (remote wakeup resume signaling)
 //   suspended     1 while suspended.  The analog side may power down (it must keep a low power K / SE0 detector)
 //   bus_reset     1 while a reset is in progress (from detection until the HS handshake is done, or until the SE0 is over)
+//   bus_idle      1 once the bus has been idle for BUS_IDLE_US (5 ms), 0 from the first bus activity on.  It uses the idle timer of the
+//                 suspend and remote wakeup logic (idle_us), so it is 1 exactly when a remote wakeup K would be allowed to start.  Only in
+//                 the states in which the bus is observed (FS, HS, HS revert, suspended).  In an HS test mode (susp_inhibit) it stays 0.
+//                 FS / LS: 5.01 ms after the last activity.  HS: the idle timer restarts at the HS -> FS revert (3.05 ms), so about 8.06 ms.
 //
 // INPUTS
 //   cap_speed     LS: low-speed device.  FS: full-speed only.  HS: high-speed capable (does the chirp handshake).  Static.
@@ -117,8 +127,9 @@ module usb2_phy_spd_ctrl
     parameter int HS_SAMPLE_US  = 200,  // TWTRSTHS (Table 7-14, 7.1.7.6): sample the bus no earlier than 100 us and no later than 875 us after the revert -> 200 us
     parameter int CHIRP_K_US    = 1200,  // TUCH (Table 7-14, 7.1.7.5 step 4): own chirp K >= 1.0 ms; TUCHEND: it must end <= 7.0 ms after T0 -> 1.2 ms
     parameter int CHIRP_WAIT_US = 2000,  // TWTFS (Table 7-14, 7.1.7.5 step 8b): no hub chirp -> revert to FS 1.0 .. 2.5 ms after the own chirp ended -> 2.0 ms
-    parameter int RWU_IDLE_US   = 5010,  // TWTRSM (Table 7-14, 7.1.7.7): remote wakeup only after 5 ms of constant idle -> 5.0 ms
-    parameter int RWU_K_US      = 10000  // TDRSMUP (Table 7-14, 7.1.7.7): the device drives resume K for 1 .. 15 ms -> 10 ms
+    parameter int RWU_IDLE_US   = 5010,  // TWTRSM (Table 7-14, 7.1.7.7): remote wakeup only after 5 ms of constant idle.  TWTRSM is a hard minimum: the free-running 1 us tick makes a count of N last N-1 .. N us and clk may be 500 ppm slow (2.5 us in 5 ms), so 10 us of margin -> 5.01 ms
+    parameter int RWU_K_US      = 10000,  // TDRSMUP (Table 7-14, 7.1.7.7): the device drives resume K for 1 .. 15 ms -> 10 ms
+    parameter int BUS_IDLE_US   = 5010    // bus_idle output: constant bus idle for 5 ms (asked for by the upper layers, not a spec value).  Same margin as RWU_IDLE_US: 5 ms minimum despite the 1 us tick and 500 ppm -> 5.01 ms
 )(
     input  logic   clk,
     input  logic   rst_n,
@@ -140,7 +151,8 @@ module usb2_phy_spd_ctrl
     output logic   chirp_k_en,
     output logic   resume_k_en,
     output logic   suspended,
-    output logic   bus_reset
+    output logic   bus_reset,
+    output logic   bus_idle
 );
     localparam int CPU        = CLK_HZ / 1_000_000;            // clk per us
     localparam int TFILT_CLKS = (CPU * TFILT_NS) / 1000;       // 1200 at 480 MHz
@@ -362,6 +374,15 @@ module usb2_phy_spd_ctrl
     end
 
     //----------------------------------------------------------------------------------------------
+    // bus_idle: the bus has been idle for BUS_IDLE_US (5 ms).  idle_us is the timer of the suspend and remote wakeup logic: it
+    // restarts at every bus activity (see bus_act) and runs only in the states in which the bus is observed.  Gated with the
+    // next state, so it never shows for one clk while the PHY already leaves (e.g. into S_RWU_K).
+    //----------------------------------------------------------------------------------------------
+    logic bus_idle_i;
+
+    assign bus_idle_i = ((st_n == S_FS) || (st_n == S_HS) || (st_n == S_HS_REV) || (st_n == S_SUSP)) && (idle_us >= TW'(BUS_IDLE_US));
+
+    //----------------------------------------------------------------------------------------------
     // outputs: decoded from the next state, registered (they change together with st_q)
     //----------------------------------------------------------------------------------------------
     logic o_pu, o_hs, o_ck, o_rk, o_susp, o_rst;
@@ -395,6 +416,7 @@ module usb2_phy_spd_ctrl
             resume_k_en <= 1'b0;
             suspended   <= 1'b0;
             bus_reset   <= 1'b0;
+            bus_idle    <= 1'b0;
             phy_speed   <= FS;
         end else begin
             pu_en       <= o_pu;
@@ -403,6 +425,7 @@ module usb2_phy_spd_ctrl
             resume_k_en <= o_rk;
             suspended   <= o_susp;
             bus_reset   <= o_rst;
+            bus_idle    <= bus_idle_i;
             phy_speed   <= o_hs ? HS : (ls ? LS : FS);
         end
     end
