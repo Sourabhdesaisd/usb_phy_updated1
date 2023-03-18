@@ -1,0 +1,114 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Mar 16, 2023 at 12:17:37 IST
+xrun
+	-sv
+	-access +rwc
+	-f ./compile.f
+		+incdir+../env
+		+incdir+../sie_agent
+		+incdir+../usb_agent
+		+incdir+../tests
+		../rtl/pkg.sv
+		../rtl/usb_clk_div.sv
+		../rtl/bit_enable.sv
+		../rtl/piso.sv
+		../rtl/bit_stuffer.sv
+		../rtl/nrzi_encoder.sv
+		../rtl/tx_data_line_state_converter.sv
+		../rtl/eop.sv
+		../rtl/tx_phy_mux.sv
+		../rtl/phy_tx_top.sv
+		../rtl/line_state_detector.sv
+		../rtl/usb2_phy_us_tick.sv
+		../rtl/usb_chirp_det.sv
+		../rtl/usb2_phy_spd_ctrl.sv
+		../rtl/test_pkt_gen.sv
+		../rtl/rx_ctrl.sv
+		../rtl/sync_eop_detector.sv
+		../rtl/nrzi_decoder.sv
+		../rtl/bit_unstuffer.sv
+		../rtl/sipo.sv
+		../rtl/usb_elbuffer.sv
+		../rtl/err.sv
+		../rtl/hs.sv
+		../rtl/ls_fs_top.sv
+		../rtl/over.sv
+		../rtl/phase_acc.sv
+		../rtl/sync_deglitch.sv
+		../rtl/top_ls_fs_hs.sv
+		../rtl/phy_rx_top.sv
+		../rtl/phy_top.sv
+		../env/usb_if.sv
+		../env/usb_tb_pkg.sv
+		../env/usb_assertions.sv
+		../env/eb_reference_checker.sv
+		../env/top_tb.sv
+	-svseed 61700
+	+UVM_TESTNAME=../rtl/usb_clk_div.sv
+	+define+UVM_REPORT_DISABLE_FILE_LINE
+	-uvmhome CDNS-1.1d
+	-coverage all
+	-covdut tb_top
+	-covworkdir /cov_work
+	-covoverwrite
+	-covfile ./cov_files/cov_cmd.cf
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+xmelab: *W,COVEOP: ./cov_files/cov_cmd.cf:5 "-all" with set_expr_scoring is an expensive option as it selects all the expressions in the design. It has been deprecated and will not be supported in subsequent releases.
+  ) dut (
+      |
+xmelab: *W,CUVWSP (../env/top_tb.sv,75|6): 1 output port was not connected:
+xmelab: (../rtl/phy_top.sv,90): bus_idle
+
+  ) dut (
+      |
+xmelab: *W,CUVWSI (../env/top_tb.sv,75|6): 1 input port was not connected:
+xmelab: (../rtl/phy_top.sv,52): test_mode_active
+
+	Top level design units:
+		usb_phy_pkg
+		$unit_0x0b5212f0
+		uvm_pkg
+		cdns_uvmapi
+		cdns_assert2uvm_pkg
+		cdns_uvm_pkg
+		usb_tb_pkg
+		top_tb
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Modules w/wo timescales:
+		timescale of worklib.usb_fs_ls_sync_deglitch:sv = NOTSET
+		timescale of worklib.usb_fs_ls_edge_detect:sv = NOTSET
+		timescale of worklib.usb2_test_pkt_gen:sv = NOTSET
+		timescale of worklib.top_tb:sv = 1ps/1fs
+		timescale of worklib.usb_cdr_top:sv = NOTSET
+		timescale of worklib.usb_assertions:sv = 1ps/1fs
+		timescale of worklib.usb_sie_clk_gen:sv = NOTSET
+		timescale of worklib.usb_sipo:sv = NOTSET
+		timescale of worklib.usb2_phy_spd_ctrl:sv = NOTSET
+		timescale of worklib.usb2_bit_unstuffer:sv = NOTSET
+		timescale of worklib.usb2_nrzi_decoder:sv = NOTSET
+		timescale of worklib.usb2_chirp_detect:sv = NOTSET
+		timescale of worklib.usb2_bit_stuffer:sv = NOTSET
+		timescale of worklib.usb_fs_ls_cdr_core:sv = NOTSET
+		timescale of worklib.usb_fs_ls_phase_counter:sv = NOTSET
+		timescale of worklib.usb_tx_line_mux:sv = NOTSET
+		timescale of worklib.usb_speed_tick:sv = NOTSET
+		timescale of worklib.usb_piso:sv = NOTSET
+		timescale of worklib.usb_rx_elastic_buffer:sv = NOTSET
+		timescale of worklib.usb2_phy_us_tick:sv = NOTSET
+		timescale of worklib.phy_tx_top:sv = NOTSET
+		timescale of worklib.phy_top:sv = NOTSET
+		timescale of worklib.usb_eop_gen:sv = NOTSET
+		timescale of worklib.usb2_rx_line_state_detector:sv = NOTSET
+		timescale of worklib.usb2_rx_ctrl:sv = NOTSET
+		timescale of worklib.usb_nrzi_encoder:sv = NOTSET
+		timescale of worklib.usb_hs_cdr:sv = NOTSET
+		timescale of worklib.tx_line_state_converter:sv = NOTSET
+		timescale of worklib.usb_if:sv = NOTSET
+		timescale of worklib.usb2_rx_sync_eop_detector:sv = NOTSET
+		timescale of worklib.usb_fs_ls_oversampling:sv = NOTSET
+		timescale of worklib.eb_reference_checker:sv = 1ns/1ps
+		timescale of worklib.phy_rx_top:sv = NOTSET
+xmelab: *F,CUMSTS: Timescale directive missing on one or more modules.
+xrun: *E,ELBERR: Error during elaboration (status 2), exiting.
+TOOL:	xrun(64)	20.09-s009: Exiting on Mar 16, 2023 at 12:17:38 IST  (total: 00:00:01)

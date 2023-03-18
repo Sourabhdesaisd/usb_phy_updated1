@@ -1,0 +1,56 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Mar 16, 2023 at 12:15:58 IST
+xrun
+	-sv
+	-access +rwc
+	-f ./compile.f
+		+incdir+../env
+		+incdir+../sie_agent
+		+incdir+../usb_agent
+		+incdir+../tests
+		../rtl/pkg.sv
+		../rtl/usb_clk_div.sv
+		../rtl/bit_enable.sv
+		../rtl/piso.sv
+		../rtl/bit_stuffer.sv
+		../rtl/nrzi_encoder.sv
+		../rtl/tx_data_line_state_converter.sv
+		../rtl/eop.sv
+		../rtl/tx_phy_mux.sv
+		../rtl/phy_tx_top.sv
+		../rtl/line_state_detector.sv
+		../rtl/usb2_phy_us_tick.sv
+		../rtl/usb_chirp_det.sv
+		../rtl/usb2_phy_spd_ctrl.sv
+		../rtl/test_pkt_gen.sv
+		../rtl/rx_ctrl.sv
+		../rtl/sync_eop_detector.sv
+		../rtl/nrzi_decoder.sv
+		../rtl/bit_unstuffer.sv
+		../rtl/sipo.sv
+		../rtl/usb_elbuffer.sv
+		../rtl/err.sv
+		../rtl/hs.sv
+		../rtl/ls_fs_top.sv
+		../rtl/over.sv
+		../rtl/phase_acc.sv
+		../rtl/sync_deglitch.sv
+		../rtl/top_ls_fs_hs.sv
+		../rtl/phy_rx_top.sv
+		../rtl/phy_top.sv
+		../env/usb_if.sv
+		../env/usb_tb_pkg.sv
+		../env/usb_assertions.sv
+		../env/eb_reference_checker.sv
+		../env/top_tb.sv
+	-svseed 19568
+	+UVM_TESTNAME=../env/top_tb.sv
+	+define+UVM_REPORT_DISABLE_FILE_LINE
+	-uvmhome CDNS-1.1d
+	-coverage all
+	-covdut tb_top
+	-covworkdir /cov_work
+	-covoverwrite
+	-covfile ./cov_files/cov_cmd.cf
+xrun: *E,FILEMIS: Cannot find the provided file ../rtl/usb_clk_div.sv.
+TOOL:	xrun(64)	20.09-s009: Exiting on Mar 16, 2023 at 12:15:58 IST  (total: 00:00:00)

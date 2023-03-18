@@ -86,21 +86,23 @@ module top_tb #(
 
     // Device-control inputs
 
-    .connect_en       (vif.connect_en),
-    .hs_squelch       (vif.hs_squelch),
-    .wakeup_req       (vif.wakeup_req),
-    .test_sel         (vif.test_sel),
+.connect_en       (vif.connect_en),
+.hs_squelch       (vif.hs_squelch),
+.wakeup_req       (vif.wakeup_req),
+.test_sel         (vif.test_sel),
+.test_mode_active (vif.test_mode_active),
 
-    // Device-control outputs
+// Device-control outputs
 
-    .phy_speed        (vif.phy_speed),
-    .pu_en            (vif.pu_en),
-    .hs_term_en       (vif.hs_term_en),
-    .chirp_k_en       (vif.chirp_k_en),
-    .resume_k_en      (vif.resume_k_en),
-    .suspended        (vif.suspended),
+.phy_speed        (vif.phy_speed),
+.pu_en            (vif.pu_en),
+.hs_term_en       (vif.hs_term_en),
+.chirp_k_en       (vif.chirp_k_en),
+.resume_k_en      (vif.resume_k_en),
+.suspended        (vif.suspended),
+.bus_idle         (vif.bus_idle),  
 
-    // PHY transmitter outputs
+// PHY transmitter outputs
 
     .dp               (vif.dp),
     .dm               (vif.dm),
@@ -255,7 +257,9 @@ module top_tb #(
     vif.connect_en = 0;
     vif.hs_squelch = 1;
     vif.wakeup_req = 0;
-    vif.test_sel   = 0;
+ //   vif.test_sel   = 0;
+    vif.test_mode_active = 1'b0;
+vif.test_sel         = 8'h00;
 
     uvm_config_db#(virtual usb_if)::set(
       null,

@@ -227,19 +227,18 @@ module phy_top #(
     			.rx_line_err	(rx_line_err),
     			.rx_sync_err	(rx_sync_err),
     			.rx_bus_reset	(rx_bus_reset),
-				.rx_eb_overflow(rx_eb_overflow)
+				.rx_eb_overflow (rx_eb_overflow)
 	);
 	//clock and data recovery block
-	usb_cdr_top #(.CLK_FREQ_HZ(CLK_HZ)) 
-			dut_cdr(
-    			.clk			(clk),
-    			.rst_n			(rst_n),
-    			.speed			(speed),
-    			.dp				(analog_d_plus),
-    			.dm				(analog_d_minus),
-    			.dp_out			(d_plus),
-    			.dm_out			(d_minus),
-    			.cdr_strobe	    (recovered_bit_clk)
+	usb_cdr_sel dut_cdr(
+    			.clk			   (clk),
+    			.rstn			   (rst_n),
+    			.speed			   (speed),
+    			.dp				   (analog_d_plus),
+    			.dm				   (analog_d_minus),
+    			.dp_out			   (d_plus),
+    			.dm_out			   (d_minus),
+    			.recovered_bit_clk (recovered_bit_clk)
     );
 	
 endmodule

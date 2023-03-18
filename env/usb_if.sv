@@ -32,7 +32,9 @@ interface usb_if(input logic clk);
   logic hs_squelch;
   logic wakeup_req;
 
-  logic [2:0] test_sel;
+  logic       test_mode_active;
+logic [7:0] test_sel;
+logic       bus_idle;
 
 
   // ----------------------------------------------------------
