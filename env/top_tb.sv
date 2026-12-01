@@ -197,11 +197,25 @@ assign bus_if.bit_tick = dut.dut_tx.bit_tick;
         1: selected_usb_speed = FS;
         2: selected_usb_speed = HS;
 
+        3: begin
+          // Select one speed per simulation. -seed on xrun makes this
+          // selection reproducible together with UVM constrained random.
+          case ($urandom_range(0, 2))
+            0: selected_usb_speed = LS;
+            1: selected_usb_speed = FS;
+            2: selected_usb_speed = HS;
+          endcase
+          $display(
+            "[TB_TOP] USB_SPEED=3 requested; randomly selected %s (%0d)",
+            selected_usb_speed.name(), selected_usb_speed
+          );
+        end
+
         default: begin
 
           $fatal(
             1,
-            "[TB_TOP] Invalid USB_SPEED=%0d. Use 0=LS, 1=FS, 2=HS",
+            "[TB_TOP] Invalid USB_SPEED=%0d. Use 0=LS, 1=FS, 2=HS, 3=RANDOM",
             usb_speed_arg
           );
 
@@ -394,4 +408,5 @@ assign bus_if.bit_tick = dut.dut_tx.bit_tick;
 
 
 endmodule
+
 

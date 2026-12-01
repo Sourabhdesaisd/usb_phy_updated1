@@ -1,5 +1,6 @@
 // RESET_CASE=0: initialization; 1: reset during TX; 2: reset during RX.
-// RX case uses the real LS/FS CDR; HS RX has no implementation in this RTL.
+// All cases are run at LS, FS and HS. HS RX activity is expected and checked;
+// a missing HS receive path is reported as a functional failure.
 class usb_phy_reset_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_reset_test)
   virtual usb_phy_if #(8) vif;
@@ -34,8 +35,6 @@ class usb_phy_reset_test extends usb_phy_base_test;
     int period;
     int waited;
     byte unsigned recovery[$];
-    if (env_cfg.speed==HS)
-      `uvm_fatal("RESET_RX","The supplied CDR does not implement HS receive")
     period=env_cfg.usb_bfm_cfg.default_bit_time_cycles;
     repeat (period*10) @(negedge vif.clk);
     // The elastic buffer withholds RxActive until PREFILL bytes arrive.

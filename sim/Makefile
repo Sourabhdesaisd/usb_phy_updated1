@@ -23,6 +23,13 @@ FAULT       ?= 1
 RESET_CASE  ?= 0
 UVM_VERBOSITY ?= UVM_MEDIUM
 
+# New standalone constrained-random TX / loopback controls.
+RANDOM_USB_SPEED ?= 3
+TX_RANDOM_PACKETS ?= 100
+LOOPBACK_RANDOM_PACKETS ?= 25
+RANDOM_RUNS ?= 10
+EXTRA_ARGS ?=
+
 # Output directories
 LOG_DIR     ?= logs
 WORK_DIR    ?= xcelium_work
@@ -39,9 +46,10 @@ RUN_ARGS    = +UVM_TESTNAME=$(TEST) \
               +USB_FAULT=$(FAULT) \
               +RESET_CASE=$(RESET_CASE) \
               +UVM_VERBOSITY=$(UVM_VERBOSITY) \
-              -seed $(SEED)
+              -seed $(SEED) \
+              $(EXTRA_ARGS)
 
-.PHONY: all run compile ls fs hs regression clean help
+.PHONY: all run compile ls fs hs regression random_tx random_loopback random_regression clean help
 
 # Default target
 all: run
@@ -131,6 +139,51 @@ regression:
 	$(MAKE) run TEST=usb_phy_elastic_overflow_test USB_SPEED=1 SEED=$(SEED)
 
 #-----------------------------------------------------------
+# New standalone constrained-random TX test.
+# The UVM test randomizes speed independently for every packet and
+# changes speed only after the previous packet/bus activity is idle.
+# USB_SPEED=3 sets a randomized initial speed in top_tb.
+#-----------------------------------------------------------
+random_tx:
+	$(MAKE) run TEST=usb_phy_tx_random_test \
+		USB_SPEED=$(RANDOM_USB_SPEED) SEED=$(SEED) \
+		EXTRA_ARGS="+TX_RANDOM_PACKETS=$(TX_RANDOM_PACKETS)"
+
+#-----------------------------------------------------------
+# New standalone constrained-random external-peer loopback.
+# DUT TX is decoded at the pins; the peer replays those actual bytes to RX.
+#-----------------------------------------------------------
+random_loopback:
+	$(MAKE) run TEST=usb_phy_loopback_random_test \
+		USB_SPEED=$(RANDOM_USB_SPEED) SEED=$(SEED) \
+		EXTRA_ARGS="+LOOPBACK_RANDOM_PACKETS=$(LOOPBACK_RANDOM_PACKETS)"
+
+#-----------------------------------------------------------
+# Run only the two new random tests. Generate and save independent seeds.
+# Within each simulation, every packet independently randomizes its speed
+# (LS/FS/HS), payload and packet timing. Adjacent packets use different speeds.
+#-----------------------------------------------------------
+random_regression:
+	@mkdir -p $(LOG_DIR)
+	@set +e; \
+	seed_file="$(LOG_DIR)/tx_loopback_random_seeds_$$(date +%Y%m%d_%H%M%S).txt"; \
+	: > "$$seed_file"; \
+	status=0; \
+	run_idx=1; \
+	while [ $$run_idx -le $(RANDOM_RUNS) ]; do \
+	  tx_seed=$$(od -An -N4 -tu4 /dev/urandom | tr -d ' '); \
+	  tx_seed=$$((tx_seed & 2147483647)); \
+	  lb_seed=$$(od -An -N4 -tu4 /dev/urandom | tr -d ' '); \
+	  lb_seed=$$((lb_seed & 2147483647)); \
+	  echo "RUN=$$run_idx TX_SEED=$$tx_seed LOOPBACK_SEED=$$lb_seed USB_SPEED=RANDOM" | tee -a "$$seed_file"; \
+	  $(MAKE) --no-print-directory random_tx SEED=$$tx_seed || status=1; \
+	  $(MAKE) --no-print-directory random_loopback SEED=$$lb_seed || status=1; \
+	  run_idx=$$((run_idx + 1)); \
+	done; \
+	echo "Random seed schedule: $$seed_file"; \
+	exit $$status
+
+#-----------------------------------------------------------
 # Optional compile-only target
 # - Use this only with the Xcelium elaboration flow.
 #-----------------------------------------------------------
@@ -156,12 +209,20 @@ help:
 	@echo "  make ls                  Run at Low Speed"
 	@echo "  make fs                  Run at Full Speed"
 	@echo "  make hs                  Run at High Speed"
-	@echo "  make regression          Run LS, FS and HS"
+	@echo "  make regression          Run existing directed regression"
+	@echo "  make random_tx           Run new constrained-random TX test (random speed by default)"
+	@echo "  make random_loopback     Run new constrained-random TX-to-peer-to-RX loopback test"
+	@echo "  make random_regression   Run only the two new random tests for RANDOM_RUNS iterations"
 	@echo "  make compile             Elaborate the design"
 	@echo "  make clean               Remove generated files"
 	@echo ""
 	@echo "Variables:"
 	@echo "  TEST=usb_phy_base_test"
-	@echo "  USB_SPEED=0|1|2"
+	@echo "  USB_SPEED=0|1|2|3 (3 selects random LS/FS/HS once in top_tb)"
 	@echo "  SEED=1"
 	@echo "  UVM_VERBOSITY=UVM_MEDIUM"
+	@echo "  RANDOM_USB_SPEED=3 (3=random LS/FS/HS, selected once by top_tb)"
+	@echo "  TX_RANDOM_PACKETS=100"
+	@echo "  LOOPBACK_RANDOM_PACKETS=25"
+	@echo "  RANDOM_RUNS=10"
+

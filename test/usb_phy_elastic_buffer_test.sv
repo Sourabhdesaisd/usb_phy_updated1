@@ -1,5 +1,6 @@
 // Exercise short-packet release, prefill, ordered bytes, and status propagation
-// through the RX elastic buffer at both implemented CDR receive speeds.
+// at LS, FS and HS. HS RX is deliberately attempted and must fail visibly if
+// the current RTL does not supply recovered HS samples.
 class usb_phy_elastic_buffer_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_elastic_buffer_test)
 
@@ -13,8 +14,8 @@ class usb_phy_elastic_buffer_test extends usb_phy_base_test;
     int expected_packets;
     phase.raise_objection(this);
     wait (env_cfg.phy_cfg.vif.rst_n === 1'b1);
-    if (env_cfg.speed == HS)
-      `uvm_fatal("EB_TEST","Supplied CDR has no high-speed receive path")
+    // Run at HS as well. Valid peer bytes are scored by the base test's
+    // HS expected-byte mode; missing HS decode must be reported as a failure.
     env.scoreboard.require_expected_rx = 1;
     period=env_cfg.usb_bfm_cfg.default_bit_time_cycles;
     expected_packets=0;

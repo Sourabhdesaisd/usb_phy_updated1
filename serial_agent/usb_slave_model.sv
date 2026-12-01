@@ -314,6 +314,7 @@ class usb_slave_packet_seq extends uvm_sequence #(usb_bfm_transaction);
   int unsigned jitter_cycles = 0; // alternating +/- system clocks per bit
   int unsigned dribble_bits = 0; // extra identical J/K bits before FS/LS EOP
   bit hs_sof_eop = 0; // HS SOF uses forty EOP symbols rather than eight.
+  int unsigned hs_eop_symbols = 0; // 0=USB default; nonzero enables malformed HS EOP testing.
 
   function new(string name = "usb_slave_packet_seq");
     super.new(name);
@@ -346,6 +347,7 @@ class usb_slave_packet_seq extends uvm_sequence #(usb_bfm_transaction);
     sym_t symbols[$];
     sym_t level;
     int ones;
+    int unsigned hs_eop_len;
     bit p, m;
     usb_bfm_transaction req;
 
@@ -408,8 +410,11 @@ class usb_slave_packet_seq extends uvm_sequence #(usb_bfm_transaction);
       symbols.push_back(SYM_SE1);
     if (packet_speed == HS) begin
       // HS EOP is an unstuffed NRZ 01111111 (40 bits for SOF):
-      // a transition, followed by an identical J/K symbol run.
-      repeat (hs_sof_eop ? 40 : 8) symbols.push_back(opposite(level));
+      // a transition, followed by an identical J/K symbol run. A nonzero
+      // hs_eop_symbols value is reserved for malformed-EOP fault injection.
+      hs_eop_len = (hs_eop_symbols != 0) ? hs_eop_symbols :
+                   (hs_sof_eop ? 40 : 8);
+      repeat (hs_eop_len) symbols.push_back(opposite(level));
     end else begin
       repeat (eop_se0_bits) symbols.push_back(SYM_SE0);
       symbols.push_back(SYM_J);
@@ -638,3 +643,4 @@ class usb_slave_model extends usb_bfm_agent;
     response.start(sequencer);
   endtask
 endclass
+

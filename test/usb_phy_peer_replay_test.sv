@@ -28,6 +28,7 @@ class usb_phy_peer_replay_test extends usb_phy_base_test;
     phy_transaction got;
     int unsigned before_tx, before_rx;
     int unsigned timeout;
+    int unsigned rx_timeout;
 
     before_tx=env.tx_wire_checker.packets_checked;
     before_rx=env.scoreboard.rx_eop_count;
@@ -58,7 +59,8 @@ class usb_phy_peer_replay_test extends usb_phy_base_test;
     repeat(env_cfg.usb_bfm_cfg.default_bit_time_cycles*12)
       @(posedge env_cfg.phy_cfg.vif.clk);
     env.usb_ag.send_packet(observed);
-    for (timeout=0;timeout<200_000 &&
+    rx_timeout = (env_cfg.speed==HS) ? 2000 : 200_000;
+    for (timeout=0;timeout<rx_timeout &&
          env.scoreboard.rx_eop_count==before_rx;timeout++)
       @(posedge env_cfg.phy_cfg.vif.clk);
     if (env.scoreboard.rx_eop_count != before_rx+1)
@@ -74,8 +76,8 @@ class usb_phy_peer_replay_test extends usb_phy_base_test;
     byte unsigned data[$];
     phase.raise_objection(this);
     wait(env_cfg.phy_cfg.vif.rst_n===1'b1);
-    if (env_cfg.speed==HS)
-      `uvm_fatal("PEER_REPLAY","Supplied DUT has no HS receive path")
+    // HS is intentionally included. The peer replay is scored at the DUT
+    // RX boundary and must fail if HS receive samples/bytes are absent.
     if (env.scoreboard==null || env.phy_ag.sequencer==null ||
         env.usb_ag.sequencer==null)
       `uvm_fatal("PEER_REPLAY","Active agents and scoreboard required")

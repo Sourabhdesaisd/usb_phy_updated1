@@ -64,6 +64,10 @@
 /home/sgeuser8/Desktop/usb_phy_updated/test/usb_phy_base_test.sv
 ../test/usb_phy_tx_test.sv
 /home/sgeuser8/Desktop/usb_phy_updated/test/usb_phy_tx_test.sv
+../test/usb_phy_tx_random_test.sv
+/home/sgeuser8/Desktop/usb_phy_updated/test/usb_phy_tx_random_test.sv
+../test/usb_phy_loopback_random_test.sv
+/home/sgeuser8/Desktop/usb_phy_updated/test/usb_phy_loopback_random_test.sv
 ../test/usb_phy_slave_rx_test.sv
 /home/sgeuser8/Desktop/usb_phy_updated/test/usb_phy_slave_rx_test.sv
 ../test/usb_phy_slave_turnaround_test.sv

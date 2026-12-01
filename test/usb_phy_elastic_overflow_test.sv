@@ -1,5 +1,6 @@
-// Stall the SIE clock-enable view while the FS/LS PHY writes a long packet.
-// This fills the token FIFO, drops data, and must report overflow at T_END.
+// Stall the SIE clock-enable view while the peer sends a long packet at LS,
+// FS or HS. At HS, missing receiver samples must remain a visible failure; do
+// not silently skip the overflow/recovery checks.
 class usb_phy_elastic_overflow_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_elastic_overflow_test)
 
@@ -15,8 +16,8 @@ class usb_phy_elastic_overflow_test extends usb_phy_base_test;
     phase.raise_objection(this);
     vif=env_cfg.phy_cfg.vif;
     wait(vif.rst_n===1'b1);
-    if (env_cfg.speed==HS)
-      `uvm_fatal("EB_OVF","The supplied CDR does not implement HS RX")
+    // Do not skip HS. The peer still drives an HS packet and the overflow / 
+    // recovery checks must report if the HS RX pipeline produces no data.
     period=env_cfg.usb_bfm_cfg.default_bit_time_cycles;
     env.scoreboard.expect_rx_error=1;
     repeat(period*10) @(posedge vif.clk);

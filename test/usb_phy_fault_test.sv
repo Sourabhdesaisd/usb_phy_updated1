@@ -8,14 +8,17 @@ class usb_phy_fault_test extends usb_phy_base_test;
     usb_slave_packet_seq packet;
     int mode;
     int period;
+    int before_eop;
+    int before_rx_error;
     phase.raise_objection(this);
     wait (env_cfg.phy_cfg.vif.rst_n === 1'b1);
-    if (env_cfg.speed == HS)
-      `uvm_fatal("FAULT","HS receive is absent from supplied CDR")
+    // All fault modes are executed at LS, FS and HS. HS RX status is expected
+    // from the DUT; the disabled HS CDR must not be hidden by a speed skip.
     if (!$value$plusargs("USB_FAULT=%d",mode)) mode=1;
     if (!(mode inside {1,2,3,4}))
       `uvm_fatal("FAULT","USB_FAULT must be 1, 2, 3 or 4")
-    env.scoreboard.expect_rx_error=(mode==1 || mode==2);
+    env.scoreboard.expect_rx_error=(mode==1 || mode==2 ||
+                                    (mode==3 && env_cfg.speed==HS));
     env.scoreboard.expect_line_err=(mode==1);
     env.scoreboard.expect_stuff_err=(mode==2);
     env.scoreboard.expect_sync_err=(mode==4);
@@ -36,7 +39,12 @@ class usb_phy_fault_test extends usb_phy_base_test;
     packet.inject_se1=(mode==1);
     packet.omit_stuffed_zero=(mode==2);
     packet.eop_se0_bits=(mode==3) ? 4 : 2;
+    // LS/FS mode 3 is an extended SE0 EOP. HS has no SE0 EOP; exercise a
+    // malformed shortened HS EOP run instead (4 symbols rather than 8).
+    packet.hs_eop_symbols=(mode==3 && env_cfg.speed==HS) ? 4 : 0;
     packet.break_sync=(mode==4);
+    before_eop=env.scoreboard.rx_eop_count;
+    before_rx_error=env.scoreboard.rx_error_count;
     packet.start(env.usb_ag.sequencer);
     for (int t=0;t<env_cfg.usb_bfm_cfg.default_bit_time_cycles*40;t++) begin
       if ((mode==1 && env.scoreboard.rx_line_error_count!=0) ||
@@ -49,9 +57,14 @@ class usb_phy_fault_test extends usb_phy_base_test;
       `uvm_error("FAULT","SE1 did not raise rx_line_err")
     if (mode==2 && env.scoreboard.rx_stuff_error_count==0)
       `uvm_error("FAULT","Missing stuffed zero did not raise rx_stuff_err")
-    if (mode==3 && (env.scoreboard.rx_eop_count==0 ||
-                    env.scoreboard.rx_line_error_count!=0))
+    if (mode==3 && env_cfg.speed!=HS &&
+        (env.scoreboard.rx_eop_count==before_eop ||
+         env.scoreboard.rx_line_error_count!=0))
       `uvm_error("FAULT","Long SE0 must abort/close without a line error")
+    if (mode==3 && env_cfg.speed==HS &&
+        env.scoreboard.rx_eop_count==before_eop &&
+        env.scoreboard.rx_error_count==before_rx_error)
+      `uvm_error("FAULT","Short HS EOP was neither closed nor reported as an RX error")
     if (mode==4 && env.scoreboard.rx_sync_error_count==0)
       `uvm_error("FAULT","Broken SYNC did not raise rx_sync_err")
     repeat (env_cfg.usb_bfm_cfg.default_bit_time_cycles*8)
@@ -67,6 +80,7 @@ class usb_phy_fault_test extends usb_phy_base_test;
     byte unsigned first_bytes[$], prefix_bytes[$], last_bytes[$];
     byte unsigned expected_byte;
     int pkt_idx, byte_idx, stuff_edges, mismatches;
+    int monitor_cycles;
     bit previous_stuff;
 
     first_bytes.push_back(8'h2d);
@@ -118,6 +132,7 @@ class usb_phy_fault_test extends usb_phy_base_test;
 
     pkt_idx=0;
     byte_idx=0;
+    monitor_cycles=(env_cfg.speed==HS) ? 2000 : period*400;
     stuff_edges=0;
     mismatches=0;
     previous_stuff=0;
@@ -134,7 +149,7 @@ class usb_phy_fault_test extends usb_phy_base_test;
         last_again.start(env.usb_ag.sequencer);
       end
       begin
-        for (int t=0; t<period*400; t++) begin
+        for (int t=0; t<monitor_cycles; t++) begin
           @(env_cfg.phy_cfg.vif.cb_mon);
           if (env_cfg.phy_cfg.vif.cb_mon.sie_clk_en !== 1'b1)
             continue;

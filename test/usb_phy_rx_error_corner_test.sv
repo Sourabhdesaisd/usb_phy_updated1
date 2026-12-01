@@ -1,5 +1,5 @@
-// FS/LS malformed SYNC at both limits, SE1 in the middle of a packet,
-// followed by scored clean traffic to prove receiver recovery.
+// LS/FS/HS malformed SYNC, SE1 in the middle of a packet, and clean
+// recovery traffic. HS RX remains scored and cannot be silently skipped.
 class usb_phy_rx_error_corner_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_rx_error_corner_test)
   int period, clean_packets, clean_bytes;
@@ -65,8 +65,6 @@ class usb_phy_rx_error_corner_test extends usb_phy_base_test;
     virtual usb_phy_if #(8) vif=env_cfg.phy_cfg.vif;
     phase.raise_objection(this);
     wait(vif.rst_n===1'b1);
-    if(env_cfg.speed==HS)
-      `uvm_fatal("RX_CORNER","Supplied CDR does not implement HS receive")
     period=env_cfg.usb_bfm_cfg.default_bit_time_cycles;
     env.scoreboard.expect_sync_err=1;
     env.scoreboard.expect_line_err=1;

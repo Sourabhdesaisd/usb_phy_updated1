@@ -1,5 +1,5 @@
 // A transmitted DUT packet followed by an external USB device response.
-// Run at USB_SPEED=0 (LS) or USB_SPEED=1 (FS); HS RX is not implemented.
+// Run at LS, FS and HS; expected RX response bytes are scored at every speed.
 class usb_phy_slave_turnaround_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_slave_turnaround_test)
 
@@ -13,8 +13,6 @@ class usb_phy_slave_turnaround_test extends usb_phy_base_test;
     byte unsigned response_bytes[$];
     phase.raise_objection(this);
     wait (env_cfg.phy_cfg.vif.rst_n === 1'b1);
-    if (env_cfg.speed == HS)
-      `uvm_fatal("TURNAROUND", "HS RX is out of scope")
     if (env.phy_ag.sequencer == null || env.usb_ag.sequencer == null)
       `uvm_fatal("TURNAROUND", "Both active agents are required")
     env.scoreboard.require_expected_rx = 1;

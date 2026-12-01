@@ -1,5 +1,5 @@
 // Clean directed RX packet suite through the line peer, CDR, RX controller
-// and SIE elastic buffer. Run separately at USB_SPEED=0 (LS) and 1 (FS).
+// and SIE elastic buffer. Run at LS, FS and HS; HS receive is scored too.
 class usb_phy_rx_directed_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_rx_directed_test)
 
@@ -52,8 +52,8 @@ class usb_phy_rx_directed_test extends usb_phy_base_test;
     byte unsigned bytes[$];
     phase.raise_objection(this);
     wait(env_cfg.phy_cfg.vif.rst_n===1'b1);
-    if(env_cfg.speed==HS)
-      `uvm_fatal("RX_DIRECTED","Supplied CDR does not support HS RX")
+    // HS packets are driven and checked just like LS/FS packets. The base
+    // test enables expected-byte scoring for HS so missing decode is a FAIL.
     if(env.usb_ag==null || env.usb_ag.sequencer==null || env.scoreboard==null)
       `uvm_fatal("RX_DIRECTED","RX peer and scoreboard are required")
     bit_period=env_cfg.usb_bfm_cfg.default_bit_time_cycles;

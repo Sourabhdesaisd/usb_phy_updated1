@@ -76,6 +76,9 @@ package usb_phy_tb_pkg;
 
   `include "../test/usb_phy_base_test.sv"
   `include "../test/usb_phy_tx_test.sv"
+  // Standalone constrained-random TX and external-peer loopback tests.
+  `include "../test/usb_phy_tx_random_test.sv"
+  `include "../test/usb_phy_loopback_random_test.sv"
   `include "../test/usb_phy_slave_rx_test.sv"
   `include "../test/usb_phy_slave_turnaround_test.sv"
   `include "../test/usb_phy_full_path_test.sv"
@@ -95,4 +98,5 @@ package usb_phy_tb_pkg;
   `include "../test/usb_phy_tx_corner_test.sv"
 
 endpackage : usb_phy_tb_pkg
+
 

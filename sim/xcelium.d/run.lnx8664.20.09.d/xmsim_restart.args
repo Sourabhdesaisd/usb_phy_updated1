@@ -4,10 +4,11 @@
 //
 -INPUT
 "@source /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl"
-+USB_SPEED=0
++USB_SPEED=3
 +USB_FAULT=1
 +RESET_CASE=0
 +UVM_VERBOSITY=UVM_MEDIUM
++TX_RANDOM_PACKETS=100
 +incdir+../rtl
 +incdir+../apb_agent
 +incdir+../serial_agent
@@ -18,7 +19,7 @@
 /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d
 -sv_lib
 /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/lib/64bit/libuvmpli.so
-+UVM_TESTNAME=usb_phy_tx_test
++UVM_TESTNAME=usb_phy_tx_random_test
 -MESSAGES
 -svseed
 1
@@ -28,9 +29,9 @@
 -SV_LIB
 /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/lib/64bit/libuvmdpi.so
 +EMGRLOG
-logs/usb_phy_tx_test_speed0_fault1_reset0_seed1.log
+logs/usb_phy_tx_random_test_speed3_fault1_reset0_seed1.log
 -XLSTIME
-1796116202
+1796129044
 -XLKEEP
 -XLMODE
 ./xcelium.d/run.lnx8664.20.09.d
@@ -44,4 +45,4 @@ xrun
 -XLVERSION
 "TOOL:	xrun(64)	20.09-s009"
 -XLNAME
-./xcelium.d/run.lnx8664.20.09.d/compute-srv3.eda.atme.in_16395
+./xcelium.d/run.lnx8664.20.09.d/compute-srv3.eda.atme.in_33514

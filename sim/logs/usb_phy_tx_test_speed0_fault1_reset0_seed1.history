@@ -1,3 +1,0 @@
-s1(01Dec2026:14:36:22):  xrun -64bit -uvm -sv -access +rwc -f filelist.f -top top_tb +UVM_TESTNAME=usb_phy_tx_corner_test +USB_SPEED=0 +USB_FAULT=1 +RESET_CASE=0 +UVM_VERBOSITY=UVM_MEDIUM -seed 1 -l logs/usb_phy_tx_corner_test_speed0_fault1_reset0_seed1.log 
-s2(01Dec2026:14:36:35):  xrun -64bit -uvm -sv -access +rwc -f filelist.f -top top_tb +UVM_TESTNAME=usb_phy_slave_rx_test +USB_SPEED=0 +USB_FAULT=1 +RESET_CASE=0 +UVM_VERBOSITY=UVM_MEDIUM -seed 1 -l logs/usb_phy_slave_rx_test_speed0_fault1_reset0_seed1.log 
-s3(01Dec2026:14:40:02):  xrun -64bit -uvm -sv -access +rwc -f filelist.f -top top_tb +UVM_TESTNAME=usb_phy_tx_test +USB_SPEED=0 +USB_FAULT=1 +RESET_CASE=0 +UVM_VERBOSITY=UVM_MEDIUM -seed 1 -l logs/usb_phy_tx_test_speed0_fault1_reset0_seed1.log 

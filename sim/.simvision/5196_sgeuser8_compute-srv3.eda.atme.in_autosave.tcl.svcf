@@ -170,6 +170,7 @@ set groupId0 [waveform add -groups TX_IN]
 
 
 set groupId0 [waveform add -groups TX_OUTPUT]
+waveform hierarchy collapse $groupId0
 
 set id [waveform add -cdivider divider]
 
@@ -211,7 +212,7 @@ set id [waveform add -signals  {
 	wave::top_tb.dut.RxActive
 	} ]
 
-waveform xview limits 0 194251ns
+waveform xview limits 0 2001307ns
 
 #
 # Waveform Window Links

@@ -105,6 +105,29 @@ class usb_phy_base_test extends uvm_test;
   endfunction
 
   // --------------------------------------------------
+  // Start of simulation
+  // --------------------------------------------------
+  // The current PHY has no HS recovered sample-valid path. Keep HS peer
+  // packets scoreable so any test that drives valid HS RX traffic will fail
+  // when the DUT does not return the expected SIE bytes. This is intentionally
+  // not a waiver or a skip.
+  function void start_of_simulation_phase(uvm_phase phase);
+    super.start_of_simulation_phase(phase);
+
+    if (env_cfg != null && env_cfg.speed == HS) begin
+      if (env == null || env.usb_ag == null || env.scoreboard == null)
+        `uvm_fatal("BASE_TEST", "HS RX scoring requires USB peer and scoreboard")
+
+      env.usb_ag.score_hs_rx = 1'b1;
+      `uvm_info(
+        "BASE_TEST",
+        "HS peer RX expected-byte scoring enabled; missing DUT HS RX data is a verification failure.",
+        UVM_LOW
+      )
+    end
+  endfunction
+
+  // --------------------------------------------------
   // End of elaboration phase
   // --------------------------------------------------
 

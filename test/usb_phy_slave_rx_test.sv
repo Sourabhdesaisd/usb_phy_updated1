@@ -1,5 +1,4 @@
-// Run: make run TEST=usb_phy_slave_rx_test USB_SPEED=1 (FS)
-//      make run TEST=usb_phy_slave_rx_test USB_SPEED=0 (LS)
+// Run at USB_SPEED=0 (LS), 1 (FS), or 2 (HS).
 class usb_phy_slave_rx_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_slave_rx_test)
 
@@ -12,8 +11,7 @@ class usb_phy_slave_rx_test extends usb_phy_base_test;
     phase.raise_objection(this);
     wait (env_cfg.phy_cfg.vif.rst_n === 1'b1);
 
-    if (env_cfg.speed == HS)
-      `uvm_fatal("SLAVE_TEST", "Supplied CDR has no HS RX path; use LS or FS")
+    // Do not skip HS. The peer packet is sent and expected bytes are scored.
     if (env.usb_ag == null || env.usb_ag.sequencer == null)
       `uvm_fatal("SLAVE_TEST", "Active external USB bus agent is required")
     if (env.scoreboard == null)

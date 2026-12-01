@@ -24,9 +24,9 @@ class usb_directed_tx_seq extends uvm_sequence #(phy_transaction);
 endclass
 
 
-// HS peer exercise at the implemented PHY boundary. The supplied CDR parks
-// at HS, so this test checks DUT TX bytes/wire and peer generated line slots,
-// direction and EOP, without expecting RxValid for peer-generated packets.
+// External peer boundary test. The same host-TX / peer-response / peer-RX
+// scenario is executed at LS, FS and HS. At HS, expected peer bytes are scored
+// at the DUT SIE boundary; missing HS RX decode is therefore a real failure.
 class usb_phy_hs_peer_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_hs_peer_test)
   function new(string name="usb_phy_hs_peer_test", uvm_component parent=null);
@@ -38,43 +38,69 @@ class usb_phy_hs_peer_test extends usb_phy_base_test;
     byte unsigned payload[$];
     int unsigned prior_tx;
     int unsigned prior_peer;
+    int unsigned prior_rx;
+    int unsigned period;
+    int unsigned timeout;
+
     phase.raise_objection(this);
     wait (env_cfg.phy_cfg.vif.rst_n === 1'b1);
-    if (env_cfg.speed != HS)
-      `uvm_fatal("HS_PEER","Run with USB_SPEED=2")
-    if (env.usb_ag.sequencer == null || env.phy_ag.sequencer == null)
-      `uvm_fatal("HS_PEER","Both active agents are required")
+    if (env.usb_ag.sequencer == null || env.phy_ag.sequencer == null ||
+        env.tx_wire_checker == null || env.scoreboard == null)
+      `uvm_fatal("HS_PEER", "Both active agents, TX checker and scoreboard are required")
 
+    period=env_cfg.usb_bfm_cfg.default_bit_time_cycles;
+    env.scoreboard.require_expected_rx=1'b1;
     prior_tx=env.tx_wire_checker.packets_checked;
     prior_peer=env.usb_ag.driver.peer_packets_sent;
+    prior_rx=env.scoreboard.rx_eop_count;
+
     host_tx=usb_directed_tx_seq::type_id::create("host_tx");
-    host_tx.packet_speed=HS;
+    host_tx.packet_speed=env_cfg.speed;
     host_tx.bytes.push_back(8'h2d);
     host_tx.bytes.push_back(8'hff);
     payload.push_back(8'hd2);
     fork
-      env.usb_ag.respond_after_tx(payload); // 16-bit opposite-direction gap.
+      env.usb_ag.respond_after_tx(payload);
       host_tx.start(env.phy_ag.sequencer);
     join
-    repeat (3) @(posedge env_cfg.phy_cfg.vif.clk);
+    repeat(period*4) @(posedge env_cfg.phy_cfg.vif.clk);
     if (env.tx_wire_checker.packets_checked != prior_tx+1)
-      `uvm_error("HS_PEER","DUT HS TX was not decoded/checked")
+      `uvm_error("HS_PEER", "DUT TX was not decoded/checked")
 
-    // Normal HS packet, stuffed payload and forty-bit SOF EOP. The peer
-    // models SIE-provided bytes; PID and CRC are outside this PHY test.
+    // Two valid peer-owned packets. The BFM emits the speed-specific SYNC and
+    // EOP format; HS uses send_hs_line_packet, LS/FS use send_packet.
     payload.delete(); payload.push_back(8'hff);
     payload.push_back(8'hff); payload.push_back(8'h7e);
-    env.usb_ag.send_hs_line_packet(payload);
-    payload.delete(); payload.push_back(8'ha5);
-    env.usb_ag.send_hs_line_packet(payload,1);
+    if (env_cfg.speed==HS)
+      env.usb_ag.send_hs_line_packet(payload);
+    else
+      env.usb_ag.send_packet(payload);
 
-    // Deliberately malformed HS physical traffic: line error, bit-stuff
-    // violation and invalid SYNC. The HS-disabled DUT RX cannot report them.
-    payload.delete(); payload.push_back(8'hff);
-    payload.push_back(8'hff);
+    repeat(period*4) @(posedge env_cfg.phy_cfg.vif.clk);
+    payload.delete(); payload.push_back(8'ha5);
+    if (env_cfg.speed==HS)
+      env.usb_ag.send_hs_line_packet(payload,1);
+    else
+      env.usb_ag.send_packet(payload);
+
+    // Response after host TX plus the two peer packets must be decoded by RX.
+    timeout=0;
+    while (env.scoreboard.rx_eop_count < prior_rx+3 && timeout < period*100) begin
+      @(posedge env_cfg.phy_cfg.vif.clk);
+      timeout++;
+    end
+    if (env.scoreboard.rx_eop_count != prior_rx+3)
+      `uvm_error("HS_PEER", $sformatf(
+        "Expected 3 peer RX packets at %s; before=%0d after=%0d",
+        env_cfg.speed.name(),prior_rx,env.scoreboard.rx_eop_count))
+
+    // Deliberately malformed physical traffic: SE1, missing stuffed zero and
+    // broken SYNC. This same BFM fault stimulus is legal at all three speeds.
+    payload.delete(); payload.push_back(8'hff); payload.push_back(8'hff);
     env.usb_ag.send_fault_packet(payload,1);
     env.usb_ag.send_fault_packet(payload,2);
     env.usb_ag.send_fault_packet(payload,3);
+
     if (env.usb_ag.driver.peer_packets_sent != prior_peer+6)
       `uvm_error("HS_PEER",$sformatf(
         "Expected six peer packets, got %0d",
@@ -137,23 +163,31 @@ class usb_phy_full_path_test extends usb_phy_base_test;
     if (env.tx_wire_checker.packets_checked != (env_cfg.speed == HS ? 4 : 3))
       `uvm_error("FULL_PATH","Missing checked TX pad packet")
 
-    if (env_cfg.speed != HS) begin
-      env.scoreboard.require_expected_rx = 1;
-      // Let the analog CDR reacquire idle J after DUT transmission.
-      repeat (env_cfg.usb_bfm_cfg.default_bit_time_cycles*10)
+    // Exercise the peer-to-DUT RX path at every speed, including HS. HS
+    // expected bytes are enabled by usb_phy_base_test; with the present
+    // LS/FS-only CDR, the HS packets must be reported missing rather than
+    // silently omitted from this full-path/loopback-style test.
+    env.scoreboard.require_expected_rx = 1;
+    repeat (env_cfg.usb_bfm_cfg.default_bit_time_cycles*10)
+      @(posedge env_cfg.phy_cfg.vif.clk);
+    pkt.delete(); pkt.push_back(8'h2d); pkt.push_back(8'hff);
+    pkt.push_back(8'ha5);
+    for (int se0=1; se0<=3; se0++) begin
+      before_count = env.scoreboard.rx_eop_count;
+      send_rx(pkt,se0);
+      for (int t=0; t<6000 && env.scoreboard.rx_eop_count==before_count; t++)
         @(posedge env_cfg.phy_cfg.vif.clk);
-      pkt.delete(); pkt.push_back(8'h2d); pkt.push_back(8'hff);
-      pkt.push_back(8'ha5);
-      for (int se0=1; se0<=3; se0++) begin
-        before_count = env.scoreboard.rx_eop_count;
-        send_rx(pkt,se0);
-        for (int t=0; t<6000 && env.scoreboard.rx_eop_count==before_count; t++)
-          @(posedge env_cfg.phy_cfg.vif.clk);
-        if (env.scoreboard.rx_eop_count==before_count)
-          `uvm_error("FULL_PATH",$sformatf("Missing RX packet with %0d SE0 EOP bits",se0))
-        repeat (env_cfg.usb_bfm_cfg.default_bit_time_cycles*12)
-          @(posedge env_cfg.phy_cfg.vif.clk);
-      end
+      if (env.scoreboard.rx_eop_count==before_count)
+        `uvm_error("FULL_PATH",$sformatf(
+          "Missing %s RX packet (requested EOP setting=%0d)",
+          env_cfg.speed.name(),se0))
+      repeat (env_cfg.usb_bfm_cfg.default_bit_time_cycles*12)
+        @(posedge env_cfg.phy_cfg.vif.clk);
+    end
+
+    // USB 2.0 bus reset detection in this RTL is LS/FS only. Do not fabricate
+    // an HS bus-reset sequence; HS receive packet checks above still execute.
+    if (env_cfg.speed != HS) begin
       reset_seq = usb_slave_reset_seq::type_id::create("reset_seq");
       reset_seq.reset_speed = env_cfg.speed;
       reset_seq.start(env.usb_ag.sequencer);

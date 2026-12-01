@@ -14,12 +14,14 @@ class usb_phy_random_path_test extends usb_phy_base_test;
     int unsigned length,pattern;
     int unsigned before_tx,before_rx;
     int unsigned timeout;
+    int unsigned rx_timeout;
     phase.raise_objection(this);
     wait(env_cfg.phy_cfg.vif.rst_n===1'b1);
     if (env.scoreboard==null || env.tx_wire_checker==null ||
         env.phy_ag.sequencer==null || env.usb_ag.sequencer==null)
       `uvm_fatal("RANDOM_PATH","Scoreboard and both active agents are required")
-    if (env_cfg.speed!=HS) env.scoreboard.require_expected_rx=1;
+    env.scoreboard.require_expected_rx=1'b1;
+    rx_timeout=(env_cfg.speed==HS) ? 2000 : 1_000_000;
 
     for(int n=0;n<packet_count;n++) begin
       if (!std::randomize(length,pattern) with {
@@ -46,18 +48,18 @@ class usb_phy_random_path_test extends usb_phy_base_test;
       if(env.tx_wire_checker.packets_checked!=before_tx+1)
         `uvm_fatal("RANDOM_PATH",$sformatf("TX packet %0d did not reach pins",n))
 
-      if(env_cfg.speed!=HS) begin
-        // Separate peer TX after the local TX receiver is re-enabled.
-        repeat(env_cfg.usb_bfm_cfg.default_bit_time_cycles*12)
-          @(posedge env_cfg.phy_cfg.vif.clk);
-        before_rx=env.scoreboard.rx_eop_count;
-        env.usb_ag.send_packet(bytes);
-        for(timeout=0;timeout<1_000_000 &&
-            env.scoreboard.rx_eop_count==before_rx;timeout++)
-          @(posedge env_cfg.phy_cfg.vif.clk);
-        if(env.scoreboard.rx_eop_count!=before_rx+1)
-          `uvm_error("RANDOM_PATH",$sformatf("RX packet %0d did not complete",n))
-      end
+      // Separate peer TX after the local TX receiver is re-enabled. This
+      // includes HS; missing HS RX decode is a functional failure, not a skip.
+      repeat(env_cfg.usb_bfm_cfg.default_bit_time_cycles*12)
+        @(posedge env_cfg.phy_cfg.vif.clk);
+      before_rx=env.scoreboard.rx_eop_count;
+      env.usb_ag.send_packet(bytes);
+      for(timeout=0;timeout<rx_timeout &&
+          env.scoreboard.rx_eop_count==before_rx;timeout++)
+        @(posedge env_cfg.phy_cfg.vif.clk);
+      if(env.scoreboard.rx_eop_count!=before_rx+1)
+        `uvm_error("RANDOM_PATH",$sformatf(
+          "RX packet %0d did not complete at %s",n,env_cfg.speed.name()))
       `uvm_info("RANDOM_PATH",$sformatf(
         "packet=%0d speed=%s length=%0d pattern=%0d TX checked=%0d RX EOP=%0d",
         n,env_cfg.speed.name(),length,pattern,
