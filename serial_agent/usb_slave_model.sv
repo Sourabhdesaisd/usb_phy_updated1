@@ -107,6 +107,16 @@ class usb_tx_wire_checker extends uvm_component;
         pending.push_back(building);
         building = null;
         underrun_packets_checked++;
+      end else if (building != null) begin
+        // A physical TX burst ended before the SIE supplied EOP. This is
+        // typically a PISO/SIE byte-cadence underrun, not an unsolicited
+        // packet with no SOP at all. Keep it as a real verification error.
+        `uvm_error("TX_WIRE", $sformatf(
+          "DUT TX terminated before accepted SIE EOP; partial SIE bytes=%0d. Check SIE byte cadence and TX underrun",
+          building.bytes.size()))
+        building = null;
+        observed.delete();
+        return;
       end else begin
         `uvm_error("TX_WIRE","DUT drove a packet without accepted SIE SOP/EOP")
         observed.delete();
@@ -249,8 +259,14 @@ class usb_tx_wire_checker extends uvm_component;
           if (building != null)
             `uvm_error("TX_WIRE","New SIE SOP before previous EOP")
           building = usb_tx_expected_packet::type_id::create("building");
-          building.speed = (vif.cb_mon.usb_speed == speed_t'(2'b11)) ?
-                           FS : vif.cb_mon.usb_speed;
+          if (vif.cb_mon.usb_speed inside {LS, FS, HS}) begin
+            building.speed = vif.cb_mon.usb_speed;
+          end else begin
+            `uvm_error("TX_WIRE", $sformatf(
+              "Invalid USB speed encoding observed at SIE SOP: %b",
+              vif.cb_mon.usb_speed))
+            building.speed = FS; // Recovery value only; the error remains fatal to the test result.
+          end
           building.sof = vif.cb_mon.sof_packet;
         end
         if (building == null)
@@ -268,8 +284,11 @@ class usb_tx_wire_checker extends uvm_component;
           observed.delete();
           cycles_in_packet = 0;
         end
-        period = clocks_per_bit((vif.cb_mon.usb_speed == speed_t'(2'b11)) ?
-                                FS : vif.cb_mon.usb_speed);
+        if (vif.cb_mon.usb_speed inside {LS, FS, HS})
+          period = clocks_per_bit(vif.cb_mon.usb_speed);
+        else
+          period = 0;
+
         if (period == 0)
           `uvm_error("TX_WIRE","Invalid speed during TX")
         else if ((cycles_in_packet % period) == 0)

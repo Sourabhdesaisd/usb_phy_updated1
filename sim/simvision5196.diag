@@ -1,0 +1,111 @@
+*** Message Type: info ***
+When: Tue Dec 01 06:04:10 PM IST 2026
+SimVision started.
+Version: TOOL:  simvision(64)   20.09-s009
+User: sgeuser8
+Host: compute-srv3.eda.atme.in
+Platform: Linux/x86_64/3.10.0-1160.118.1.el7.x86_64
+Started: Tue Dec 01 06:04:10 PM IST 2026
+Command: /tools/cadence_march2021/XCELIUM2009/tools.lnx86/simvision/bin/64bit/simvision.exe wave.shm/
+Work Directory: /home/sgeuser8/Desktop/usb_phy_updated/sim
+ 
+*** Message Type: info ***
+When: Tue Dec 01 06:04:11 PM IST 2026
+Create waveform window: "Waveform 1"
+ 
+*** Message Type: info ***
+When: Tue Dec 01 06:04:15 PM IST 2026
+Create console window: "Console"
+ 
+*** Message Type: info ***
+When: Tue Dec 01 06:04:16 PM IST 2026
+Create utility window: "Properties"
+ 
+*** Message Type: error ***
+When: Tue Dec 01 06:33:06 PM IST 2026
+error getting working directory name: no such file or directory
+    while executing
+"source lib/tk8.4/msgbox.tcl"
+    (in namespace eval "::" script line 1)
+    invoked from within
+"namespace eval :: $auto_index($name)"
+    (procedure "auto_load" line 13)
+    invoked from within
+"auto_load $name [uplevel 1 {::namespace current}]"
+    (autoloading "tk::MessageBox")
+    invoked from within
+"tk::MessageBox -icon question -title {SimVision Exit} -message {Are you sure you want to exit?} -type yesno -default yes"
+    ("eval" body line 1)
+    invoked from within
+"eval tk::MessageBox $args"
+    (procedure "tk_messageBox" line 2)
+    invoked from within
+"tk_messageBox -icon question  -title "SimVision Exit"  -message "Are you sure you want to exit?"  -type yesno -default yes"
+    (object "::application" method "::Application::shutdown" body line 37)
+    invoked from within
+"application shutdown"
+    (while executing background task for duty "shutdown" in owner exit)
+ 
+*** Message Type: error ***
+When: Tue Dec 01 06:33:06 PM IST 2026
+error getting working directory name: no such file or directory
+    while executing
+"# Compiled -- no source code available
+error "called a copy of a compiled script""
+    (procedure "stripPwd" line 1)
+    invoked from within
+"# Compiled -- no source code available
+error "called a copy of a compiled script""
+    (procedure "util::getrelpath" line 1)
+    invoked from within
+"util::getrelpath $dacH"
+    (object "::.waveWindow0" method "::WaveWindow::_onOverSignal" body line 29)
+    invoked from within
+"::.waveWindow0 _onOverSignal 169 33"
+    (in namespace inscope "::WaveWindow" script line 1)
+    invoked from within
+"namespace inscope ::WaveWindow {::.waveWindow0 _onOverSignal 169 33}"
+    (command bound to event)
+ 
+*** Message Type: error ***
+When: Tue Dec 01 06:33:07 PM IST 2026
+error getting working directory name: no such file or directory
+    while executing
+"# Compiled -- no source code available
+error "called a copy of a compiled script""
+    (procedure "stripPwd" line 1)
+    invoked from within
+"# Compiled -- no source code available
+error "called a copy of a compiled script""
+    (procedure "util::getrelpath" line 1)
+    invoked from within
+"util::getrelpath $item"
+    (object "::.waveWindow0.work.sidebars.csite.tabs.tab1.browse.tree" method "::dad::ScopeTree::_enterleavecb" body line 28)
+    invoked from within
+"::.waveWindow0.work.sidebars.csite.tabs.tab1.browse.tree _enterleavecb enter 113 2"
+    (in namespace inscope "::dad::ScopeTree" script line 1)
+    invoked from within
+"namespace inscope ::dad::ScopeTree {::.waveWindow0.work.sidebars.csite.tabs.tab1.browse.tree _enterleavecb enter 113 2}"
+    (command bound to event)
+ 
+*** Message Type: error ***
+When: Tue Dec 01 06:33:07 PM IST 2026
+error getting working directory name: no such file or directory
+    while executing
+"# Compiled -- no source code available
+error "called a copy of a compiled script""
+    (procedure "stripPwd" line 1)
+    invoked from within
+"# Compiled -- no source code available
+error "called a copy of a compiled script""
+    (procedure "util::getrelpath" line 1)
+    invoked from within
+"util::getrelpath $item"
+    (object "::.waveWindow0.work.sidebars.csite.tabs.tab1.browse.tree" method "::dad::ScopeTree::_enterleavecb" body line 28)
+    invoked from within
+"::.waveWindow0.work.sidebars.csite.tabs.tab1.browse.tree _enterleavecb enter 119 31"
+    (in namespace inscope "::dad::ScopeTree" script line 1)
+    invoked from within
+"namespace inscope ::dad::ScopeTree {::.waveWindow0.work.sidebars.csite.tabs.tab1.browse.tree _enterleavecb enter 119 31}"
+    (command bound to event)
+ 

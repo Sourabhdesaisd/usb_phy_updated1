@@ -1,5 +1,5 @@
 xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	20.09-s009: Started on Dec 01, 2026 at 18:14:04 IST
+TOOL:	xrun(64)	20.09-s009: Started on Dec 01, 2026 at 18:33:37 IST
 xrun
 	-64bit
 	-uvm
@@ -157,11 +157,8 @@ file: ../env/usb_phy_top_assertions.sv
 	module worklib.usb_phy_top_assertions:sv
 		errors: 0, warnings: 0
 file: ../test_pkg/usb_phy_tb_pkg.sv
-        period = clocks_per_bit((vif.cb_mon.usb_speed == speed_t'(2'b11)) ?
-                                                                          |
-xmvlog: *W,ENUMERR (../serial_agent/usb_slave_model.sv,271|74): This assignment is a violation of SystemVerilog strong typing rules for enumeration datatypes.
 	package worklib.usb_phy_tb_pkg:sv
-		errors: 0, warnings: 1
+		errors: 0, warnings: 0
 file: ../env/top_tb.sv
 	module worklib.top_tb:sv
 		errors: 0, warnings: 0
@@ -301,99 +298,99 @@ xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-
 			streams:   8, words:  4031
 		worklib.cdns_uvm_pkg:sv <0x46e2c360>
 			streams:  10, words:  8705
-		worklib.uvm_pkg:sv <0x34c23f7b>
+		worklib.uvm_pkg:sv <0x5ee0579d>
 			streams:  21, words: 35978
-		worklib.uvm_pkg:sv <0x1643a0ce>
+		worklib.uvm_pkg:sv <0x4e61fb0c>
 			streams:  21, words: 53379
-		worklib.uvm_pkg:sv <0x7867ac54>
+		worklib.uvm_pkg:sv <0x167004c7>
 			streams:  23, words: 81875
-		worklib.uvm_pkg:sv <0x2b14a2a2>
+		worklib.uvm_pkg:sv <0x3b4a3c30>
 			streams:  22, words: 20836
-		worklib.uvm_pkg:sv <0x47194e37>
+		worklib.uvm_pkg:sv <0x50ee0337>
 			streams:  23, words: 34138
-		worklib.uvm_pkg:sv <0x14d2268c>
+		worklib.uvm_pkg:sv <0x062f68f0>
 			streams:  20, words: 32435
-		worklib.uvm_pkg:sv <0x265e5b73>
+		worklib.uvm_pkg:sv <0x2622d184>
 			streams:  22, words: 33777
-		worklib.uvm_pkg:sv <0x440e5924>
+		worklib.uvm_pkg:sv <0x7c743d60>
 			streams:  22, words: 68032
-		worklib.uvm_pkg:sv <0x77ed4bf8>
+		worklib.uvm_pkg:sv <0x1c6b99d8>
 			streams:  22, words: 52387
-		worklib.uvm_pkg:sv <0x00d03cb5>
+		worklib.uvm_pkg:sv <0x4384748b>
 			streams:  23, words: 26370
-		worklib.uvm_pkg:sv <0x25a448f8>
+		worklib.uvm_pkg:sv <0x0f69aaf1>
 			streams:  23, words: 50832
-		worklib.uvm_pkg:sv <0x07c03a6d>
+		worklib.uvm_pkg:sv <0x340a1572>
 			streams:  20, words: 57555
-		worklib.uvm_pkg:sv <0x3f307f8e>
+		worklib.uvm_pkg:sv <0x2037489b>
 			streams:  23, words: 150417
-		worklib.uvm_pkg:sv <0x1709d282>
+		worklib.uvm_pkg:sv <0x4b7abcb9>
 			streams:  21, words: 40067
-		worklib.uvm_pkg:sv <0x086cde9b>
+		worklib.uvm_pkg:sv <0x1e2d2a89>
 			streams:  27, words: 71452
-		worklib.uvm_pkg:sv <0x186d0968>
+		worklib.uvm_pkg:sv <0x609394d4>
 			streams:  20, words: 32699
-		worklib.uvm_pkg:sv <0x49b69a36>
+		worklib.uvm_pkg:sv <0x778f06cd>
 			streams:  20, words: 23796
-		worklib.uvm_pkg:sv <0x554ffbef>
+		worklib.uvm_pkg:sv <0x7c9d3dc3>
 			streams:  23, words: 25306
-		worklib.uvm_pkg:sv <0x54af7526>
+		worklib.uvm_pkg:sv <0x06da7900>
 			streams:  20, words: 28180
-		worklib.uvm_pkg:sv <0x62c2fa03>
+		worklib.uvm_pkg:sv <0x28777ca4>
 			streams:  20, words: 36070
-		worklib.uvm_pkg:sv <0x4d943a75>
+		worklib.uvm_pkg:sv <0x205ceacd>
 			streams:  20, words: 36462
-		worklib.uvm_pkg:sv <0x647d30a5>
+		worklib.uvm_pkg:sv <0x459b048d>
 			streams:  20, words: 34013
-		worklib.uvm_pkg:sv <0x6ce922f7>
+		worklib.uvm_pkg:sv <0x77c90ea8>
 			streams:  21, words: 43522
-		worklib.uvm_pkg:sv <0x6d5927bd>
+		worklib.uvm_pkg:sv <0x76e2be6d>
 			streams:  22, words: 45916
-		worklib.uvm_pkg:sv <0x33ada6a4>
+		worklib.uvm_pkg:sv <0x30cfbd17>
 			streams:  21, words: 37416
-		worklib.usb_phy_tb_pkg:sv <0x7a9d3dcc>
+		worklib.usb_phy_tb_pkg:sv <0x732047a9>
 			streams:  25, words: 38335
 		worklib.uvm_pkg:sv <0x34a74a46>
 			streams:   7, words:  3099
-		worklib.uvm_pkg:sv <0x60613ef1>
+		worklib.uvm_pkg:sv <0x5814243a>
 			streams:  24, words: 38812
-		worklib.uvm_pkg:sv <0x467054c9>
+		worklib.uvm_pkg:sv <0x2b0cdb83>
 			streams:  24, words: 35600
-		worklib.uvm_pkg:sv <0x3f33ae46>
+		worklib.uvm_pkg:sv <0x0cf0d731>
 			streams:  29, words: 71336
-		worklib.uvm_pkg:sv <0x5921d119>
-			streams: 102, words: 156901
-		worklib.uvm_pkg:sv <0x3e6eb85c>
+		worklib.uvm_pkg:sv <0x3923e37a>
+			streams: 102, words: 156923
+		worklib.uvm_pkg:sv <0x195e8ab1>
 			streams:  42, words: 243481
 		worklib.uvm_pkg:sv <0x3502985a>
 			streams:   7, words:  3099
-		worklib.uvm_pkg:sv <0x4a9f87c1>
+		worklib.uvm_pkg:sv <0x06b955a7>
 			streams:  59, words: 71228
-		worklib.usb_phy_tb_pkg:sv <0x1974840a>
+		worklib.usb_phy_tb_pkg:sv <0x5306fcee>
 			streams:  23, words: 31286
 		worklib.uvm_pkg:sv <0x472c68dc>
 			streams:   8, words:  4212
-		worklib.uvm_pkg:sv <0x5cd6042b>
+		worklib.uvm_pkg:sv <0x7c134111>
 			streams:  24, words: 46888
 		worklib.uvm_pkg:sv <0x5bc3764c>
 			streams:   7, words:  3099
-		worklib.uvm_pkg:sv <0x158e4a36>
+		worklib.uvm_pkg:sv <0x42f6799d>
 			streams: 104, words: 168614
-		worklib.uvm_pkg:sv <0x580d6426>
+		worklib.uvm_pkg:sv <0x61023508>
 			streams:  23, words: 36954
-		worklib.uvm_pkg:sv <0x20b3c2d6>
+		worklib.uvm_pkg:sv <0x6ec178e8>
 			streams:  33, words: 52360
-		worklib.uvm_pkg:sv <0x53680bf4>
+		worklib.uvm_pkg:sv <0x3b54faf1>
 			streams: 258, words: 311484
-		worklib.uvm_pkg:sv <0x18e015a7>
+		worklib.uvm_pkg:sv <0x51237a45>
 			streams:  23, words: 116205
-		worklib.uvm_pkg:sv <0x4f787b83>
+		worklib.uvm_pkg:sv <0x39075dab>
 			streams:  29, words: 27611
-		worklib.uvm_pkg:sv <0x4ca56d20>
-			streams:  83, words: 150890
-		worklib.uvm_pkg:sv <0x4e801171>
+		worklib.uvm_pkg:sv <0x7bb73585>
+			streams:  83, words: 154096
+		worklib.uvm_pkg:sv <0x3cdbd7b8>
 			streams:  22, words: 20734
-		worklib.uvm_pkg:sv <0x07421ec2>
+		worklib.uvm_pkg:sv <0x32264ae8>
 			streams:  23, words: 27304
 		worklib.uvm_pkg:sv <0x518f55de>
 			streams:  30, words: 41842
@@ -401,13 +398,13 @@ xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-
 			streams: 259, words: 313323
 		worklib.uvm_pkg:sv <0x1d258a97>
 			streams:  23, words: 85938
-		worklib.top_tb:sv <0x5488d7c1>
+		worklib.top_tb:sv <0x6d30dfe6>
 			streams: 100, words: 113031
-		worklib.uvm_pkg:sv <0x24a4114e>
+		worklib.uvm_pkg:sv <0x6769a8ed>
 			streams:  25, words: 41855
 		worklib.uvm_pkg:sv <0x4cf7cbdf>
 			streams:  24, words: 27681
-		worklib.uvm_pkg:sv <0x0e75e83f>
+		worklib.uvm_pkg:sv <0x7ecc5912>
 			streams:  24, words: 67422
 		worklib.usb_phy_tb_pkg:sv <0x1cda3ea9>
 			streams:   0, words:     0
@@ -775,222 +772,628 @@ UVM_INFO ../serial_agent/usb_bfm_monitor.sv(191) @ 0: uvm_test_top.env.usb_ag.mo
 UVM_INFO ../env/usb_phy_scb.sv(202) @ 0: uvm_test_top.env.scoreboard [USB_SCB] USB PHY scoreboard started
 UVM_INFO ../apb_agent/phy_monitor.sv(126) @ 0: uvm_test_top.env.phy_ag.monitor [PHY_MON] PHY monitor started
 [TB_TOP] Reset released at time 20
-UVM_INFO ../test/usb_phy_tx_random_test.sv(195) @ 20: uvm_test_top [TX_RANDOM] Starting per-packet speed/payload constrained-random TX: packets=100
+UVM_INFO ../test/usb_phy_tx_random_test.sv(202) @ 20: uvm_test_top [TX_RANDOM] Starting per-packet speed/payload constrained-random TX: packets=100
 UVM_INFO ../serial_agent/usb_bfm_agent_config.sv(113) @ 20: reporter [USB_BFM_CFG] USB speed configured: speed=1 bit_time_cycles=40
 UVM_INFO ../env/usb_phy_env_config.sv(149) @ 20: reporter [USB_PHY_ENV_CFG] Common USB speed updated to 1
 UVM_INFO ../apb_agent/phy_driver.sv(78) @ 21: uvm_test_top.env.phy_ag.driver [PHY_DRV] PHY driver started. Configured USB speed=1
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(92) @ 23: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] USB BFM driver started
-UVM_INFO ../test/usb_phy_tx_random_test.sv(155) @ 35: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=FS (1) after 0 idle clocks
-UVM_INFO ../test/usb_phy_tx_random_test.sv(233) @ 35: uvm_test_top [TX_RANDOM_PACKET] packet=1/100 speed=FS length=8 first_delay=7 inter_byte_gap=6 SOF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 107: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 1: PHY_TXN ID=0 SPEED=1 DATA=0x7a VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 107: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=0 speed=FS data=0x7a SOP=1 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 107: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=0 SPEED=1 DATA=0x7a VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 1387: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 2: PHY_TXN ID=1 SPEED=1 DATA=0x7f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 1387: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=1 speed=FS data=0x7f SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 1387: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=1 SPEED=1 DATA=0x7f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 2107: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 3: PHY_TXN ID=2 SPEED=1 DATA=0xd7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 2107: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=2 speed=FS data=0xd7 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 2107: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=2 SPEED=1 DATA=0xd7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 2747: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 4: PHY_TXN ID=3 SPEED=1 DATA=0x8e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 2747: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=3 speed=FS data=0x8e SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 2747: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=3 SPEED=1 DATA=0x8e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 3387: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 5: PHY_TXN ID=4 SPEED=1 DATA=0xc7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 3387: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=4 speed=FS data=0xc7 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 3387: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=4 SPEED=1 DATA=0xc7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 4027: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 6: PHY_TXN ID=5 SPEED=1 DATA=0x1a VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 4027: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=5 speed=FS data=0x1a SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 4027: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=5 SPEED=1 DATA=0x1a VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 4667: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 7: PHY_TXN ID=6 SPEED=1 DATA=0xea VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 4667: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=6 speed=FS data=0xea SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 4667: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=6 SPEED=1 DATA=0xea VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 5307: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=7 speed=FS data=0x41 SOP=0 EOP=1 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 5307: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=7 SPEED=1 DATA=0x41 VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6261: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 8: PHY_TXN ID=7 SPEED=1 DATA=0x41 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../serial_agent/usb_slave_model.sv(140) @ 6263: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 1    MATCH speed=FS bytes=8 symbols_expected=76 symbols_actual=76 cycles_expected=3040 cycles_actual=3040
-UVM_INFO ../env/usb_phy_scb.sv(465) @ 6263: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[0]    MATCH expected=0x7a actual_wire=0x7a speed_exp=FS speed_actual=FS SOP_exp/actual=1/1 EOP_exp/actual=0/0
-UVM_INFO ../env/usb_phy_scb.sv(465) @ 6263: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[1]    MATCH expected=0x7f actual_wire=0x7f speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
-UVM_INFO ../env/usb_phy_scb.sv(465) @ 6263: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[2]    MATCH expected=0xd7 actual_wire=0xd7 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
-UVM_INFO ../env/usb_phy_scb.sv(465) @ 6263: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[3]    MATCH expected=0x8e actual_wire=0x8e speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
-UVM_INFO ../env/usb_phy_scb.sv(465) @ 6263: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[4]    MATCH expected=0xc7 actual_wire=0xc7 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
-UVM_INFO ../env/usb_phy_scb.sv(465) @ 6263: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[5]    MATCH expected=0x1a actual_wire=0x1a speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
-UVM_INFO ../env/usb_phy_scb.sv(465) @ 6263: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[6]    MATCH expected=0xea actual_wire=0xea speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
-UVM_INFO ../env/usb_phy_scb.sv(465) @ 6263: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[7]    MATCH expected=0x41 actual_wire=0x41 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=1/1
-UVM_INFO ../serial_agent/usb_bfm_agent_config.sv(113) @ 6266: reporter [USB_BFM_CFG] USB speed configured: speed=2 bit_time_cycles=1
-UVM_INFO ../env/usb_phy_env_config.sv(149) @ 6266: reporter [USB_PHY_ENV_CFG] Common USB speed updated to 2
-UVM_INFO ../test/usb_phy_tx_random_test.sv(155) @ 6281: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=HS (2) after 0 idle clocks
-UVM_INFO ../test/usb_phy_tx_random_test.sv(233) @ 6281: uvm_test_top [TX_RANDOM_PACKET] packet=2/100 speed=HS length=57 first_delay=16 inter_byte_gap=9 SOF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6315: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 9: PHY_TXN ID=64 SPEED=2 DATA=0x4f VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6315: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=8 speed=HS data=0x4f SOP=1 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6315: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=8 SPEED=2 DATA=0x4f VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6395: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 10: PHY_TXN ID=65 SPEED=2 DATA=0x89 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6395: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=9 speed=HS data=0x89 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6395: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=9 SPEED=2 DATA=0x89 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_ERROR ../serial_agent/usb_slave_model.sv(111) @ 6431: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] DUT drove a packet without accepted SIE SOP/EOP
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6443: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 11: PHY_TXN ID=66 SPEED=2 DATA=0x46 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6443: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=10 speed=HS data=0x46 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6443: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=10 SPEED=2 DATA=0x46 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6475: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 12: PHY_TXN ID=67 SPEED=2 DATA=0x8d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6475: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=11 speed=HS data=0x8d SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6475: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=11 SPEED=2 DATA=0x8d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6507: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 13: PHY_TXN ID=68 SPEED=2 DATA=0x3d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6507: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=12 speed=HS data=0x3d SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6507: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=12 SPEED=2 DATA=0x3d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6539: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 14: PHY_TXN ID=69 SPEED=2 DATA=0x3d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6539: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=13 speed=HS data=0x3d SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6539: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=13 SPEED=2 DATA=0x3d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6571: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 15: PHY_TXN ID=70 SPEED=2 DATA=0x86 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6571: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=14 speed=HS data=0x86 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6571: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=14 SPEED=2 DATA=0x86 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6603: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 16: PHY_TXN ID=71 SPEED=2 DATA=0x4a VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6603: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=15 speed=HS data=0x4a SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6603: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=15 SPEED=2 DATA=0x4a VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6635: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 17: PHY_TXN ID=72 SPEED=2 DATA=0x25 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6635: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=16 speed=HS data=0x25 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6635: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=16 SPEED=2 DATA=0x25 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6667: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 18: PHY_TXN ID=73 SPEED=2 DATA=0x62 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6667: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=17 speed=HS data=0x62 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6667: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=17 SPEED=2 DATA=0x62 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6699: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 19: PHY_TXN ID=74 SPEED=2 DATA=0x5b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6699: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=18 speed=HS data=0x5b SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6699: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=18 SPEED=2 DATA=0x5b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6731: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 20: PHY_TXN ID=75 SPEED=2 DATA=0x7f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6731: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=19 speed=HS data=0x7f SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6731: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=19 SPEED=2 DATA=0x7f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6763: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 21: PHY_TXN ID=76 SPEED=2 DATA=0x87 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6763: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=20 speed=HS data=0x87 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6763: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=20 SPEED=2 DATA=0x87 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6795: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 22: PHY_TXN ID=77 SPEED=2 DATA=0x14 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6795: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=21 speed=HS data=0x14 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6795: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=21 SPEED=2 DATA=0x14 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6827: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 23: PHY_TXN ID=78 SPEED=2 DATA=0xe3 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6827: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=22 speed=HS data=0xe3 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6827: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=22 SPEED=2 DATA=0xe3 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6859: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 24: PHY_TXN ID=79 SPEED=2 DATA=0xfd VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6859: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=23 speed=HS data=0xfd SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6859: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=23 SPEED=2 DATA=0xfd VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6891: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 25: PHY_TXN ID=80 SPEED=2 DATA=0x22 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6891: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=24 speed=HS data=0x22 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6891: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=24 SPEED=2 DATA=0x22 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6923: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 26: PHY_TXN ID=81 SPEED=2 DATA=0x04 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6923: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=25 speed=HS data=0x04 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6923: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=25 SPEED=2 DATA=0x04 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6955: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 27: PHY_TXN ID=82 SPEED=2 DATA=0xf7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6955: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=26 speed=HS data=0xf7 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6955: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=26 SPEED=2 DATA=0xf7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 6987: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 28: PHY_TXN ID=83 SPEED=2 DATA=0x77 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 6987: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=27 speed=HS data=0x77 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 6987: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=27 SPEED=2 DATA=0x77 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7019: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 29: PHY_TXN ID=84 SPEED=2 DATA=0xc1 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7019: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=28 speed=HS data=0xc1 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7019: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=28 SPEED=2 DATA=0xc1 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7051: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 30: PHY_TXN ID=85 SPEED=2 DATA=0x53 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7051: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=29 speed=HS data=0x53 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7051: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=29 SPEED=2 DATA=0x53 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7083: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 31: PHY_TXN ID=86 SPEED=2 DATA=0x71 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7083: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=30 speed=HS data=0x71 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7083: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=30 SPEED=2 DATA=0x71 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7115: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 32: PHY_TXN ID=87 SPEED=2 DATA=0x74 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7115: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=31 speed=HS data=0x74 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7115: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=31 SPEED=2 DATA=0x74 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7147: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 33: PHY_TXN ID=88 SPEED=2 DATA=0x0c VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7147: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=32 speed=HS data=0x0c SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7147: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=32 SPEED=2 DATA=0x0c VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7179: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 34: PHY_TXN ID=89 SPEED=2 DATA=0x9e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7179: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=33 speed=HS data=0x9e SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7179: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=33 SPEED=2 DATA=0x9e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7211: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 35: PHY_TXN ID=90 SPEED=2 DATA=0x82 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7211: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=34 speed=HS data=0x82 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7211: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=34 SPEED=2 DATA=0x82 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7243: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 36: PHY_TXN ID=91 SPEED=2 DATA=0xcd VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7243: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=35 speed=HS data=0xcd SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7243: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=35 SPEED=2 DATA=0xcd VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7275: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 37: PHY_TXN ID=92 SPEED=2 DATA=0xd9 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7275: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=36 speed=HS data=0xd9 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7275: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=36 SPEED=2 DATA=0xd9 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7307: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 38: PHY_TXN ID=93 SPEED=2 DATA=0xc6 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7307: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=37 speed=HS data=0xc6 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7307: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=37 SPEED=2 DATA=0xc6 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7339: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 39: PHY_TXN ID=94 SPEED=2 DATA=0x04 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7339: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=38 speed=HS data=0x04 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7339: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=38 SPEED=2 DATA=0x04 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7371: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 40: PHY_TXN ID=95 SPEED=2 DATA=0x6e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7371: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=39 speed=HS data=0x6e SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7371: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=39 SPEED=2 DATA=0x6e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7403: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 41: PHY_TXN ID=96 SPEED=2 DATA=0x6d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7403: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=40 speed=HS data=0x6d SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7403: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=40 SPEED=2 DATA=0x6d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7435: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 42: PHY_TXN ID=97 SPEED=2 DATA=0x6d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7435: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=41 speed=HS data=0x6d SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7435: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=41 SPEED=2 DATA=0x6d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7467: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 43: PHY_TXN ID=98 SPEED=2 DATA=0x87 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7467: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=42 speed=HS data=0x87 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7467: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=42 SPEED=2 DATA=0x87 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7499: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 44: PHY_TXN ID=99 SPEED=2 DATA=0x83 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7499: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=43 speed=HS data=0x83 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7499: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=43 SPEED=2 DATA=0x83 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7531: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 45: PHY_TXN ID=100 SPEED=2 DATA=0x3e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7531: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=44 speed=HS data=0x3e SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7531: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=44 SPEED=2 DATA=0x3e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7563: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 46: PHY_TXN ID=101 SPEED=2 DATA=0x0d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7563: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=45 speed=HS data=0x0d SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7563: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=45 SPEED=2 DATA=0x0d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7595: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 47: PHY_TXN ID=102 SPEED=2 DATA=0x99 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7595: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=46 speed=HS data=0x99 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7595: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=46 SPEED=2 DATA=0x99 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7627: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 48: PHY_TXN ID=103 SPEED=2 DATA=0x95 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7627: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=47 speed=HS data=0x95 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7627: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=47 SPEED=2 DATA=0x95 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7659: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 49: PHY_TXN ID=104 SPEED=2 DATA=0xc7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7659: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=48 speed=HS data=0xc7 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7659: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=48 SPEED=2 DATA=0xc7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7691: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 50: PHY_TXN ID=105 SPEED=2 DATA=0x90 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7691: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=49 speed=HS data=0x90 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7691: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=49 SPEED=2 DATA=0x90 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7723: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 51: PHY_TXN ID=106 SPEED=2 DATA=0xbf VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7723: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=50 speed=HS data=0xbf SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7723: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=50 SPEED=2 DATA=0xbf VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7755: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 52: PHY_TXN ID=107 SPEED=2 DATA=0x2e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7755: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=51 speed=HS data=0x2e SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7755: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=51 SPEED=2 DATA=0x2e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7787: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 53: PHY_TXN ID=108 SPEED=2 DATA=0x93 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7787: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=52 speed=HS data=0x93 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7787: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=52 SPEED=2 DATA=0x93 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7819: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 54: PHY_TXN ID=109 SPEED=2 DATA=0xe5 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7819: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=53 speed=HS data=0xe5 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7819: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=53 SPEED=2 DATA=0xe5 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7851: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 55: PHY_TXN ID=110 SPEED=2 DATA=0x4e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7851: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=54 speed=HS data=0x4e SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7851: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=54 SPEED=2 DATA=0x4e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7883: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 56: PHY_TXN ID=111 SPEED=2 DATA=0x2f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7883: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=55 speed=HS data=0x2f SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7883: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=55 SPEED=2 DATA=0x2f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7915: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 57: PHY_TXN ID=112 SPEED=2 DATA=0xbd VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7915: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=56 speed=HS data=0xbd SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7915: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=56 SPEED=2 DATA=0xbd VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7947: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 58: PHY_TXN ID=113 SPEED=2 DATA=0x9e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7947: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=57 speed=HS data=0x9e SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7947: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=57 SPEED=2 DATA=0x9e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 7979: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 59: PHY_TXN ID=114 SPEED=2 DATA=0x5c VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 7979: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=58 speed=HS data=0x5c SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 7979: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=58 SPEED=2 DATA=0x5c VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 8011: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 60: PHY_TXN ID=115 SPEED=2 DATA=0x9a VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 8011: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=59 speed=HS data=0x9a SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 8011: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=59 SPEED=2 DATA=0x9a VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 8043: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 61: PHY_TXN ID=116 SPEED=2 DATA=0x3f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 8043: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=60 speed=HS data=0x3f SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 8043: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=60 SPEED=2 DATA=0x3f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 8075: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 62: PHY_TXN ID=117 SPEED=2 DATA=0x2c VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 8075: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=61 speed=HS data=0x2c SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 8075: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=61 SPEED=2 DATA=0x2c VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 8107: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 63: PHY_TXN ID=118 SPEED=2 DATA=0xb0 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 8107: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=62 speed=HS data=0xb0 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 8107: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=62 SPEED=2 DATA=0xb0 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../apb_agent/phy_driver.sv(265) @ 8139: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 64: PHY_TXN ID=119 SPEED=2 DATA=0x83 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 8139: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=63 speed=HS data=0x83 SOP=0 EOP=0 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 8139: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=63 SPEED=2 DATA=0x83 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_INFO ../env/usb_phy_scb.sv(347) @ 8171: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=64 speed=HS data=0x85 SOP=0 EOP=1 SOF=0
-UVM_INFO ../env/usb_phy_scb.sv(436) @ 8171: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=64 SPEED=2 DATA=0x85 VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
-UVM_FATAL ../apb_agent/phy_driver.sv(238) @ 2008171: uvm_test_top.env.phy_ag.driver [PHY_DRV_TIMEOUT] TX never reached the bus
+UVM_INFO ../test/usb_phy_tx_random_test.sv(162) @ 35: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=FS (1) after 0 idle clocks
+UVM_INFO ../test/usb_phy_tx_random_test.sv(240) @ 35: uvm_test_top [TX_RANDOM_PACKET] packet=1/100 speed=FS length=2 first_delay=2 inter_byte_gap=0 SOF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 107: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 1: PHY_TXN ID=0 SPEED=1 DATA=0xd7 VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 107: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=0 speed=FS data=0xd7 SOP=1 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 107: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=0 SPEED=1 DATA=0xd7 VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 1387: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=1 speed=FS data=0x8e SOP=0 EOP=1 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 1387: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=1 SPEED=1 DATA=0x8e VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 2341: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 2: PHY_TXN ID=1 SPEED=1 DATA=0x8e VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../serial_agent/usb_slave_model.sv(150) @ 2343: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 1    MATCH speed=FS bytes=2 symbols_expected=27 symbols_actual=27 cycles_expected=1080 cycles_actual=1080
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 2343: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[0]    MATCH expected=0xd7 actual_wire=0xd7 speed_exp=FS speed_actual=FS SOP_exp/actual=1/1 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 2343: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[1]    MATCH expected=0x8e actual_wire=0x8e speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=1/1
+UVM_INFO ../serial_agent/usb_bfm_agent_config.sv(113) @ 2346: reporter [USB_BFM_CFG] USB speed configured: speed=0 bit_time_cycles=320
+UVM_INFO ../env/usb_phy_env_config.sv(149) @ 2346: reporter [USB_PHY_ENV_CFG] Common USB speed updated to 0
+UVM_INFO ../test/usb_phy_tx_random_test.sv(162) @ 2361: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=LS (0) after 0 idle clocks
+UVM_INFO ../test/usb_phy_tx_random_test.sv(240) @ 2361: uvm_test_top [TX_RANDOM_PACKET] packet=2/100 speed=LS length=30 first_delay=18 inter_byte_gap=4 SOF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 2987: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 3: PHY_TXN ID=64 SPEED=0 DATA=0x8d VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 2987: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=2 speed=LS data=0x8d SOP=1 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 2987: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=2 SPEED=0 DATA=0x8d VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 13227: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 4: PHY_TXN ID=65 SPEED=0 DATA=0x3d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 13227: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=3 speed=LS data=0x3d SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 13227: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=3 SPEED=0 DATA=0x3d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 18347: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 5: PHY_TXN ID=66 SPEED=0 DATA=0x3d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 18347: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=4 speed=LS data=0x3d SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 18347: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=4 SPEED=0 DATA=0x3d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 23467: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 6: PHY_TXN ID=67 SPEED=0 DATA=0x86 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 23467: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=5 speed=LS data=0x86 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 23467: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=5 SPEED=0 DATA=0x86 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 28587: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 7: PHY_TXN ID=68 SPEED=0 DATA=0x4a VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 28587: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=6 speed=LS data=0x4a SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 28587: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=6 SPEED=0 DATA=0x4a VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 33707: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 8: PHY_TXN ID=69 SPEED=0 DATA=0x25 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 33707: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=7 speed=LS data=0x25 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 33707: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=7 SPEED=0 DATA=0x25 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 38827: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 9: PHY_TXN ID=70 SPEED=0 DATA=0x62 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 38827: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=8 speed=LS data=0x62 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 38827: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=8 SPEED=0 DATA=0x62 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 43947: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 10: PHY_TXN ID=71 SPEED=0 DATA=0x5b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 43947: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=9 speed=LS data=0x5b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 43947: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=9 SPEED=0 DATA=0x5b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 49067: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 11: PHY_TXN ID=72 SPEED=0 DATA=0x7f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 49067: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=10 speed=LS data=0x7f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 49067: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=10 SPEED=0 DATA=0x7f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 54827: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 12: PHY_TXN ID=73 SPEED=0 DATA=0x87 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 54827: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=11 speed=LS data=0x87 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 54827: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=11 SPEED=0 DATA=0x87 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 59947: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 13: PHY_TXN ID=74 SPEED=0 DATA=0x14 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 59947: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=12 speed=LS data=0x14 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 59947: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=12 SPEED=0 DATA=0x14 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 65067: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 14: PHY_TXN ID=75 SPEED=0 DATA=0xe3 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 65067: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=13 speed=LS data=0xe3 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 65067: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=13 SPEED=0 DATA=0xe3 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 70187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 15: PHY_TXN ID=76 SPEED=0 DATA=0xfd VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 70187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=14 speed=LS data=0xfd SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 70187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=14 SPEED=0 DATA=0xfd VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 75307: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 16: PHY_TXN ID=77 SPEED=0 DATA=0x22 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 75307: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=15 speed=LS data=0x22 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 75307: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=15 SPEED=0 DATA=0x22 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 81067: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 17: PHY_TXN ID=78 SPEED=0 DATA=0x04 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 81067: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=16 speed=LS data=0x04 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 81067: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=16 SPEED=0 DATA=0x04 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 86187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 18: PHY_TXN ID=79 SPEED=0 DATA=0xf7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 86187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=17 speed=LS data=0xf7 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 86187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=17 SPEED=0 DATA=0xf7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 91307: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 19: PHY_TXN ID=80 SPEED=0 DATA=0x77 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 91307: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=18 speed=LS data=0x77 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 91307: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=18 SPEED=0 DATA=0x77 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 97067: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 20: PHY_TXN ID=81 SPEED=0 DATA=0xc1 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 97067: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=19 speed=LS data=0xc1 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 97067: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=19 SPEED=0 DATA=0xc1 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 102187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 21: PHY_TXN ID=82 SPEED=0 DATA=0x53 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 102187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=20 speed=LS data=0x53 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 102187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=20 SPEED=0 DATA=0x53 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 107307: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 22: PHY_TXN ID=83 SPEED=0 DATA=0x71 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 107307: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=21 speed=LS data=0x71 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 107307: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=21 SPEED=0 DATA=0x71 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 112427: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 23: PHY_TXN ID=84 SPEED=0 DATA=0x74 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 112427: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=22 speed=LS data=0x74 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 112427: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=22 SPEED=0 DATA=0x74 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 117547: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 24: PHY_TXN ID=85 SPEED=0 DATA=0x0c VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 117547: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=23 speed=LS data=0x0c SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 117547: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=23 SPEED=0 DATA=0x0c VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 122667: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 25: PHY_TXN ID=86 SPEED=0 DATA=0x9e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 122667: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=24 speed=LS data=0x9e SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 122667: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=24 SPEED=0 DATA=0x9e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 127787: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 26: PHY_TXN ID=87 SPEED=0 DATA=0x82 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 127787: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=25 speed=LS data=0x82 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 127787: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=25 SPEED=0 DATA=0x82 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 132907: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 27: PHY_TXN ID=88 SPEED=0 DATA=0xcd VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 132907: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=26 speed=LS data=0xcd SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 132907: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=26 SPEED=0 DATA=0xcd VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 138027: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 28: PHY_TXN ID=89 SPEED=0 DATA=0xd9 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 138027: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=27 speed=LS data=0xd9 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 138027: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=27 SPEED=0 DATA=0xd9 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 143147: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 29: PHY_TXN ID=90 SPEED=0 DATA=0xc6 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 143147: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=28 speed=LS data=0xc6 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 143147: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=28 SPEED=0 DATA=0xc6 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 148267: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 30: PHY_TXN ID=91 SPEED=0 DATA=0x04 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 148267: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=29 speed=LS data=0x04 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 148267: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=29 SPEED=0 DATA=0x04 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 153387: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 31: PHY_TXN ID=92 SPEED=0 DATA=0x6e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 153387: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=30 speed=LS data=0x6e SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 153387: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=30 SPEED=0 DATA=0x6e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 158507: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=31 speed=LS data=0x6d SOP=0 EOP=1 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 158507: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=31 SPEED=0 DATA=0x6d VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 166181: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 32: PHY_TXN ID=93 SPEED=0 DATA=0x6d VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../serial_agent/usb_slave_model.sv(150) @ 166183: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 2    MATCH speed=LS bytes=30 symbols_expected=254 symbols_actual=254 cycles_expected=81280 cycles_actual=81280
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[2]    MATCH expected=0x8d actual_wire=0x8d speed_exp=LS speed_actual=LS SOP_exp/actual=1/1 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[3]    MATCH expected=0x3d actual_wire=0x3d speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[4]    MATCH expected=0x3d actual_wire=0x3d speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[5]    MATCH expected=0x86 actual_wire=0x86 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[6]    MATCH expected=0x4a actual_wire=0x4a speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[7]    MATCH expected=0x25 actual_wire=0x25 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[8]    MATCH expected=0x62 actual_wire=0x62 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[9]    MATCH expected=0x5b actual_wire=0x5b speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[10]    MATCH expected=0x7f actual_wire=0x7f speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[11]    MATCH expected=0x87 actual_wire=0x87 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[12]    MATCH expected=0x14 actual_wire=0x14 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[13]    MATCH expected=0xe3 actual_wire=0xe3 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[14]    MATCH expected=0xfd actual_wire=0xfd speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[15]    MATCH expected=0x22 actual_wire=0x22 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[16]    MATCH expected=0x04 actual_wire=0x04 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[17]    MATCH expected=0xf7 actual_wire=0xf7 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[18]    MATCH expected=0x77 actual_wire=0x77 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[19]    MATCH expected=0xc1 actual_wire=0xc1 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[20]    MATCH expected=0x53 actual_wire=0x53 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[21]    MATCH expected=0x71 actual_wire=0x71 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[22]    MATCH expected=0x74 actual_wire=0x74 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[23]    MATCH expected=0x0c actual_wire=0x0c speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[24]    MATCH expected=0x9e actual_wire=0x9e speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[25]    MATCH expected=0x82 actual_wire=0x82 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[26]    MATCH expected=0xcd actual_wire=0xcd speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[27]    MATCH expected=0xd9 actual_wire=0xd9 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[28]    MATCH expected=0xc6 actual_wire=0xc6 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[29]    MATCH expected=0x04 actual_wire=0x04 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[30]    MATCH expected=0x6e actual_wire=0x6e speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 166183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[31]    MATCH expected=0x6d actual_wire=0x6d speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=1/1
+UVM_INFO ../serial_agent/usb_bfm_agent_config.sv(113) @ 166186: reporter [USB_BFM_CFG] USB speed configured: speed=1 bit_time_cycles=40
+UVM_INFO ../env/usb_phy_env_config.sv(149) @ 166186: reporter [USB_PHY_ENV_CFG] Common USB speed updated to 1
+UVM_INFO ../test/usb_phy_tx_random_test.sv(162) @ 166201: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=FS (1) after 0 idle clocks
+UVM_INFO ../test/usb_phy_tx_random_test.sv(240) @ 166201: uvm_test_top [TX_RANDOM_PACKET] packet=3/100 speed=FS length=44 first_delay=19 inter_byte_gap=3 SOF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 166267: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 33: PHY_TXN ID=128 SPEED=1 DATA=0xfe VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 166267: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=32 speed=FS data=0xfe SOP=1 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 166267: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=32 SPEED=1 DATA=0xfe VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 167627: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 34: PHY_TXN ID=129 SPEED=1 DATA=0xdb VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 167627: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=33 speed=FS data=0xdb SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 167627: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=33 SPEED=1 DATA=0xdb VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 168267: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 35: PHY_TXN ID=130 SPEED=1 DATA=0x72 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 168267: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=34 speed=FS data=0x72 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 168267: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=34 SPEED=1 DATA=0x72 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 168907: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 36: PHY_TXN ID=131 SPEED=1 DATA=0xd0 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 168907: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=35 speed=FS data=0xd0 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 168907: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=35 SPEED=1 DATA=0xd0 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 169547: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 37: PHY_TXN ID=132 SPEED=1 DATA=0xc8 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 169547: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=36 speed=FS data=0xc8 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 169547: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=36 SPEED=1 DATA=0xc8 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 170187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 38: PHY_TXN ID=133 SPEED=1 DATA=0xf1 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 170187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=37 speed=FS data=0xf1 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 170187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=37 SPEED=1 DATA=0xf1 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 170827: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 39: PHY_TXN ID=134 SPEED=1 DATA=0x90 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 170827: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=38 speed=FS data=0x90 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 170827: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=38 SPEED=1 DATA=0x90 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 171467: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 40: PHY_TXN ID=135 SPEED=1 DATA=0x86 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 171467: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=39 speed=FS data=0x86 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 171467: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=39 SPEED=1 DATA=0x86 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 172107: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 41: PHY_TXN ID=136 SPEED=1 DATA=0x78 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 172107: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=40 speed=FS data=0x78 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 172107: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=40 SPEED=1 DATA=0x78 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 172747: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 42: PHY_TXN ID=137 SPEED=1 DATA=0xda VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 172747: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=41 speed=FS data=0xda SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 172747: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=41 SPEED=1 DATA=0xda VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 173387: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 43: PHY_TXN ID=138 SPEED=1 DATA=0xa0 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 173387: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=42 speed=FS data=0xa0 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 173387: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=42 SPEED=1 DATA=0xa0 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 174027: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 44: PHY_TXN ID=139 SPEED=1 DATA=0x60 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 174027: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=43 speed=FS data=0x60 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 174027: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=43 SPEED=1 DATA=0x60 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 174667: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 45: PHY_TXN ID=140 SPEED=1 DATA=0x0f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 174667: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=44 speed=FS data=0x0f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 174667: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=44 SPEED=1 DATA=0x0f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 175307: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 46: PHY_TXN ID=141 SPEED=1 DATA=0xee VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 175307: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=45 speed=FS data=0xee SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 175307: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=45 SPEED=1 DATA=0xee VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 175947: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 47: PHY_TXN ID=142 SPEED=1 DATA=0x49 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 175947: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=46 speed=FS data=0x49 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 175947: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=46 SPEED=1 DATA=0x49 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 176587: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 48: PHY_TXN ID=143 SPEED=1 DATA=0x03 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 176587: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=47 speed=FS data=0x03 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 176587: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=47 SPEED=1 DATA=0x03 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 177227: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 49: PHY_TXN ID=144 SPEED=1 DATA=0xb7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 177227: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=48 speed=FS data=0xb7 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 177227: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=48 SPEED=1 DATA=0xb7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 177867: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 50: PHY_TXN ID=145 SPEED=1 DATA=0xb3 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 177867: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=49 speed=FS data=0xb3 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 177867: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=49 SPEED=1 DATA=0xb3 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 178507: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 51: PHY_TXN ID=146 SPEED=1 DATA=0x33 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 178507: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=50 speed=FS data=0x33 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 178507: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=50 SPEED=1 DATA=0x33 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 179147: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 52: PHY_TXN ID=147 SPEED=1 DATA=0x8e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 179147: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=51 speed=FS data=0x8e SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 179147: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=51 SPEED=1 DATA=0x8e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 179787: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 53: PHY_TXN ID=148 SPEED=1 DATA=0x67 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 179787: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=52 speed=FS data=0x67 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 179787: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=52 SPEED=1 DATA=0x67 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 180427: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 54: PHY_TXN ID=149 SPEED=1 DATA=0xbd VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 180427: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=53 speed=FS data=0xbd SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 180427: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=53 SPEED=1 DATA=0xbd VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 181067: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 55: PHY_TXN ID=150 SPEED=1 DATA=0x59 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 181067: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=54 speed=FS data=0x59 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 181067: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=54 SPEED=1 DATA=0x59 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 181707: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 56: PHY_TXN ID=151 SPEED=1 DATA=0x91 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 181707: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=55 speed=FS data=0x91 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 181707: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=55 SPEED=1 DATA=0x91 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 182347: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 57: PHY_TXN ID=152 SPEED=1 DATA=0x0f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 182347: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=56 speed=FS data=0x0f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 182347: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=56 SPEED=1 DATA=0x0f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 182987: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 58: PHY_TXN ID=153 SPEED=1 DATA=0x4b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 182987: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=57 speed=FS data=0x4b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 182987: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=57 SPEED=1 DATA=0x4b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 183627: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 59: PHY_TXN ID=154 SPEED=1 DATA=0x0e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 183627: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=58 speed=FS data=0x0e SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 183627: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=58 SPEED=1 DATA=0x0e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 184267: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 60: PHY_TXN ID=155 SPEED=1 DATA=0xe5 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 184267: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=59 speed=FS data=0xe5 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 184267: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=59 SPEED=1 DATA=0xe5 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 184907: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 61: PHY_TXN ID=156 SPEED=1 DATA=0xa9 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 184907: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=60 speed=FS data=0xa9 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 184907: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=60 SPEED=1 DATA=0xa9 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 185547: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 62: PHY_TXN ID=157 SPEED=1 DATA=0xe7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 185547: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=61 speed=FS data=0xe7 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 185547: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=61 SPEED=1 DATA=0xe7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 186187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 63: PHY_TXN ID=158 SPEED=1 DATA=0x77 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 186187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=62 speed=FS data=0x77 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 186187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=62 SPEED=1 DATA=0x77 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 186907: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 64: PHY_TXN ID=159 SPEED=1 DATA=0x96 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 186907: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=63 speed=FS data=0x96 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 186907: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=63 SPEED=1 DATA=0x96 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 187547: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 65: PHY_TXN ID=160 SPEED=1 DATA=0xf1 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 187547: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=64 speed=FS data=0xf1 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 187547: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=64 SPEED=1 DATA=0xf1 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 188187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 66: PHY_TXN ID=161 SPEED=1 DATA=0x27 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 188187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=65 speed=FS data=0x27 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 188187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=65 SPEED=1 DATA=0x27 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 188907: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 67: PHY_TXN ID=162 SPEED=1 DATA=0x55 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 188907: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=66 speed=FS data=0x55 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 188907: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=66 SPEED=1 DATA=0x55 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 189547: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 68: PHY_TXN ID=163 SPEED=1 DATA=0xa1 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 189547: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=67 speed=FS data=0xa1 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 189547: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=67 SPEED=1 DATA=0xa1 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 190187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 69: PHY_TXN ID=164 SPEED=1 DATA=0x01 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 190187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=68 speed=FS data=0x01 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 190187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=68 SPEED=1 DATA=0x01 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 190827: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 70: PHY_TXN ID=165 SPEED=1 DATA=0xd7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 190827: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=69 speed=FS data=0xd7 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 190827: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=69 SPEED=1 DATA=0xd7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 191467: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 71: PHY_TXN ID=166 SPEED=1 DATA=0xc2 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 191467: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=70 speed=FS data=0xc2 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 191467: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=70 SPEED=1 DATA=0xc2 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 192107: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 72: PHY_TXN ID=167 SPEED=1 DATA=0x8a VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 192107: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=71 speed=FS data=0x8a SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 192107: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=71 SPEED=1 DATA=0x8a VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 192747: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 73: PHY_TXN ID=168 SPEED=1 DATA=0x7b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 192747: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=72 speed=FS data=0x7b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 192747: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=72 SPEED=1 DATA=0x7b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 193387: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 74: PHY_TXN ID=169 SPEED=1 DATA=0x0a VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 193387: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=73 speed=FS data=0x0a SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 193387: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=73 SPEED=1 DATA=0x0a VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 194027: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 75: PHY_TXN ID=170 SPEED=1 DATA=0xd9 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 194027: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=74 speed=FS data=0xd9 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 194027: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=74 SPEED=1 DATA=0xd9 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 194667: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=75 speed=FS data=0x1b SOP=0 EOP=1 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 194667: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=75 SPEED=1 DATA=0x1b VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 195621: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 76: PHY_TXN ID=171 SPEED=1 DATA=0x1b VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../serial_agent/usb_slave_model.sv(150) @ 195623: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 3    MATCH speed=FS bytes=44 symbols_expected=366 symbols_actual=366 cycles_expected=14640 cycles_actual=14640
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[32]    MATCH expected=0xfe actual_wire=0xfe speed_exp=FS speed_actual=FS SOP_exp/actual=1/1 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[33]    MATCH expected=0xdb actual_wire=0xdb speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[34]    MATCH expected=0x72 actual_wire=0x72 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[35]    MATCH expected=0xd0 actual_wire=0xd0 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[36]    MATCH expected=0xc8 actual_wire=0xc8 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[37]    MATCH expected=0xf1 actual_wire=0xf1 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[38]    MATCH expected=0x90 actual_wire=0x90 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[39]    MATCH expected=0x86 actual_wire=0x86 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[40]    MATCH expected=0x78 actual_wire=0x78 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[41]    MATCH expected=0xda actual_wire=0xda speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[42]    MATCH expected=0xa0 actual_wire=0xa0 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[43]    MATCH expected=0x60 actual_wire=0x60 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[44]    MATCH expected=0x0f actual_wire=0x0f speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[45]    MATCH expected=0xee actual_wire=0xee speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[46]    MATCH expected=0x49 actual_wire=0x49 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[47]    MATCH expected=0x03 actual_wire=0x03 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[48]    MATCH expected=0xb7 actual_wire=0xb7 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[49]    MATCH expected=0xb3 actual_wire=0xb3 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[50]    MATCH expected=0x33 actual_wire=0x33 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[51]    MATCH expected=0x8e actual_wire=0x8e speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[52]    MATCH expected=0x67 actual_wire=0x67 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[53]    MATCH expected=0xbd actual_wire=0xbd speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[54]    MATCH expected=0x59 actual_wire=0x59 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[55]    MATCH expected=0x91 actual_wire=0x91 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[56]    MATCH expected=0x0f actual_wire=0x0f speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[57]    MATCH expected=0x4b actual_wire=0x4b speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[58]    MATCH expected=0x0e actual_wire=0x0e speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[59]    MATCH expected=0xe5 actual_wire=0xe5 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[60]    MATCH expected=0xa9 actual_wire=0xa9 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[61]    MATCH expected=0xe7 actual_wire=0xe7 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[62]    MATCH expected=0x77 actual_wire=0x77 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[63]    MATCH expected=0x96 actual_wire=0x96 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[64]    MATCH expected=0xf1 actual_wire=0xf1 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[65]    MATCH expected=0x27 actual_wire=0x27 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[66]    MATCH expected=0x55 actual_wire=0x55 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[67]    MATCH expected=0xa1 actual_wire=0xa1 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[68]    MATCH expected=0x01 actual_wire=0x01 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[69]    MATCH expected=0xd7 actual_wire=0xd7 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[70]    MATCH expected=0xc2 actual_wire=0xc2 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[71]    MATCH expected=0x8a actual_wire=0x8a speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[72]    MATCH expected=0x7b actual_wire=0x7b speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[73]    MATCH expected=0x0a actual_wire=0x0a speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[74]    MATCH expected=0xd9 actual_wire=0xd9 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 195623: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[75]    MATCH expected=0x1b actual_wire=0x1b speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=1/1
+UVM_INFO ../serial_agent/usb_bfm_agent_config.sv(113) @ 195626: reporter [USB_BFM_CFG] USB speed configured: speed=0 bit_time_cycles=320
+UVM_INFO ../env/usb_phy_env_config.sv(149) @ 195626: reporter [USB_PHY_ENV_CFG] Common USB speed updated to 0
+UVM_INFO ../test/usb_phy_tx_random_test.sv(162) @ 195641: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=LS (0) after 0 idle clocks
+UVM_INFO ../test/usb_phy_tx_random_test.sv(240) @ 195641: uvm_test_top [TX_RANDOM_PACKET] packet=4/100 speed=LS length=19 first_delay=12 inter_byte_gap=7 SOF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 196267: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 77: PHY_TXN ID=192 SPEED=0 DATA=0x40 VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 196267: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=76 speed=LS data=0x40 SOP=1 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 196267: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=76 SPEED=0 DATA=0x40 VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 206507: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 78: PHY_TXN ID=193 SPEED=0 DATA=0xd0 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 206507: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=77 speed=LS data=0xd0 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 206507: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=77 SPEED=0 DATA=0xd0 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 211627: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 79: PHY_TXN ID=194 SPEED=0 DATA=0xc0 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 211627: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=78 speed=LS data=0xc0 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 211627: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=78 SPEED=0 DATA=0xc0 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 216747: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 80: PHY_TXN ID=195 SPEED=0 DATA=0x43 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 216747: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=79 speed=LS data=0x43 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 216747: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=79 SPEED=0 DATA=0x43 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 221867: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 81: PHY_TXN ID=196 SPEED=0 DATA=0x8c VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 221867: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=80 speed=LS data=0x8c SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 221867: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=80 SPEED=0 DATA=0x8c VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 226987: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 82: PHY_TXN ID=197 SPEED=0 DATA=0x87 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 226987: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=81 speed=LS data=0x87 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 226987: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=81 SPEED=0 DATA=0x87 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 232107: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 83: PHY_TXN ID=198 SPEED=0 DATA=0xa6 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 232107: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=82 speed=LS data=0xa6 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 232107: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=82 SPEED=0 DATA=0xa6 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 237227: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 84: PHY_TXN ID=199 SPEED=0 DATA=0x2b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 237227: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=83 speed=LS data=0x2b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 237227: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=83 SPEED=0 DATA=0x2b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 242347: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 85: PHY_TXN ID=200 SPEED=0 DATA=0x55 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 242347: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=84 speed=LS data=0x55 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 242347: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=84 SPEED=0 DATA=0x55 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 247467: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 86: PHY_TXN ID=201 SPEED=0 DATA=0x60 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 247467: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=85 speed=LS data=0x60 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 247467: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=85 SPEED=0 DATA=0x60 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 252587: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 87: PHY_TXN ID=202 SPEED=0 DATA=0xd0 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 252587: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=86 speed=LS data=0xd0 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 252587: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=86 SPEED=0 DATA=0xd0 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 257707: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 88: PHY_TXN ID=203 SPEED=0 DATA=0x90 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 257707: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=87 speed=LS data=0x90 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 257707: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=87 SPEED=0 DATA=0x90 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 262827: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 89: PHY_TXN ID=204 SPEED=0 DATA=0x1c VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 262827: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=88 speed=LS data=0x1c SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 262827: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=88 SPEED=0 DATA=0x1c VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 267947: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 90: PHY_TXN ID=205 SPEED=0 DATA=0x86 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 267947: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=89 speed=LS data=0x86 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 267947: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=89 SPEED=0 DATA=0x86 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 273067: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 91: PHY_TXN ID=206 SPEED=0 DATA=0x95 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 273067: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=90 speed=LS data=0x95 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 273067: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=90 SPEED=0 DATA=0x95 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 278187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 92: PHY_TXN ID=207 SPEED=0 DATA=0xbd VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 278187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=91 speed=LS data=0xbd SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 278187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=91 SPEED=0 DATA=0xbd VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 283307: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 93: PHY_TXN ID=208 SPEED=0 DATA=0x99 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 283307: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=92 speed=LS data=0x99 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 283307: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=92 SPEED=0 DATA=0x99 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 288427: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 94: PHY_TXN ID=209 SPEED=0 DATA=0xad VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 288427: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=93 speed=LS data=0xad SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 288427: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=93 SPEED=0 DATA=0xad VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 293547: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=94 speed=LS data=0x8c SOP=0 EOP=1 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 293547: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=94 SPEED=0 DATA=0x8c VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 301221: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 95: PHY_TXN ID=210 SPEED=0 DATA=0x8c VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../serial_agent/usb_slave_model.sv(150) @ 301223: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 4    MATCH speed=LS bytes=19 symbols_expected=163 symbols_actual=163 cycles_expected=52160 cycles_actual=52160
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[76]    MATCH expected=0x40 actual_wire=0x40 speed_exp=LS speed_actual=LS SOP_exp/actual=1/1 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[77]    MATCH expected=0xd0 actual_wire=0xd0 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[78]    MATCH expected=0xc0 actual_wire=0xc0 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[79]    MATCH expected=0x43 actual_wire=0x43 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[80]    MATCH expected=0x8c actual_wire=0x8c speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[81]    MATCH expected=0x87 actual_wire=0x87 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[82]    MATCH expected=0xa6 actual_wire=0xa6 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[83]    MATCH expected=0x2b actual_wire=0x2b speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[84]    MATCH expected=0x55 actual_wire=0x55 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[85]    MATCH expected=0x60 actual_wire=0x60 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[86]    MATCH expected=0xd0 actual_wire=0xd0 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[87]    MATCH expected=0x90 actual_wire=0x90 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[88]    MATCH expected=0x1c actual_wire=0x1c speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[89]    MATCH expected=0x86 actual_wire=0x86 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[90]    MATCH expected=0x95 actual_wire=0x95 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[91]    MATCH expected=0xbd actual_wire=0xbd speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[92]    MATCH expected=0x99 actual_wire=0x99 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[93]    MATCH expected=0xad actual_wire=0xad speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 301223: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[94]    MATCH expected=0x8c actual_wire=0x8c speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=1/1
+UVM_INFO ../serial_agent/usb_bfm_agent_config.sv(113) @ 301226: reporter [USB_BFM_CFG] USB speed configured: speed=1 bit_time_cycles=40
+UVM_INFO ../env/usb_phy_env_config.sv(149) @ 301226: reporter [USB_PHY_ENV_CFG] Common USB speed updated to 1
+UVM_INFO ../test/usb_phy_tx_random_test.sv(162) @ 301241: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=FS (1) after 0 idle clocks
+UVM_INFO ../test/usb_phy_tx_random_test.sv(240) @ 301241: uvm_test_top [TX_RANDOM_PACKET] packet=5/100 speed=FS length=5 first_delay=18 inter_byte_gap=5 SOF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 301307: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 96: PHY_TXN ID=256 SPEED=1 DATA=0x36 VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 301307: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=95 speed=FS data=0x36 SOP=1 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 301307: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=95 SPEED=1 DATA=0x36 VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 302587: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 97: PHY_TXN ID=257 SPEED=1 DATA=0xe5 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 302587: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=96 speed=FS data=0xe5 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 302587: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=96 SPEED=1 DATA=0xe5 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 303227: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 98: PHY_TXN ID=258 SPEED=1 DATA=0xdf VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 303227: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=97 speed=FS data=0xdf SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 303227: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=97 SPEED=1 DATA=0xdf VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 303947: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 99: PHY_TXN ID=259 SPEED=1 DATA=0x31 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 303947: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=98 speed=FS data=0x31 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 303947: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=98 SPEED=1 DATA=0x31 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 304587: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=99 speed=FS data=0x8c SOP=0 EOP=1 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 304587: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=99 SPEED=1 DATA=0x8c VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 305541: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 100: PHY_TXN ID=260 SPEED=1 DATA=0x8c VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../serial_agent/usb_slave_model.sv(150) @ 305543: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 5    MATCH speed=FS bytes=5 symbols_expected=52 symbols_actual=52 cycles_expected=2080 cycles_actual=2080
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 305543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[95]    MATCH expected=0x36 actual_wire=0x36 speed_exp=FS speed_actual=FS SOP_exp/actual=1/1 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 305543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[96]    MATCH expected=0xe5 actual_wire=0xe5 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 305543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[97]    MATCH expected=0xdf actual_wire=0xdf speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 305543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[98]    MATCH expected=0x31 actual_wire=0x31 speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 305543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[99]    MATCH expected=0x8c actual_wire=0x8c speed_exp=FS speed_actual=FS SOP_exp/actual=0/0 EOP_exp/actual=1/1
+UVM_INFO ../serial_agent/usb_bfm_agent_config.sv(113) @ 305546: reporter [USB_BFM_CFG] USB speed configured: speed=0 bit_time_cycles=320
+UVM_INFO ../env/usb_phy_env_config.sv(149) @ 305546: reporter [USB_PHY_ENV_CFG] Common USB speed updated to 0
+UVM_INFO ../test/usb_phy_tx_random_test.sv(162) @ 305561: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=LS (0) after 0 idle clocks
+UVM_INFO ../test/usb_phy_tx_random_test.sv(240) @ 305561: uvm_test_top [TX_RANDOM_PACKET] packet=6/100 speed=LS length=5 first_delay=10 inter_byte_gap=2 SOF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 306187: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 101: PHY_TXN ID=320 SPEED=0 DATA=0xc2 VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 306187: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=100 speed=LS data=0xc2 SOP=1 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 306187: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=100 SPEED=0 DATA=0xc2 VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 316427: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 102: PHY_TXN ID=321 SPEED=0 DATA=0x75 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 316427: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=101 speed=LS data=0x75 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 316427: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=101 SPEED=0 DATA=0x75 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 321547: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 103: PHY_TXN ID=322 SPEED=0 DATA=0xe1 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 321547: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=102 speed=LS data=0xe1 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 321547: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=102 SPEED=0 DATA=0xe1 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 326667: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 104: PHY_TXN ID=323 SPEED=0 DATA=0x69 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 326667: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=103 speed=LS data=0x69 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 326667: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=103 SPEED=0 DATA=0x69 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 331787: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=104 speed=LS data=0x7f SOP=0 EOP=1 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 331787: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=104 SPEED=0 DATA=0x7f VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340101: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 105: PHY_TXN ID=324 SPEED=0 DATA=0x7f VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../serial_agent/usb_slave_model.sv(150) @ 340103: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 6    MATCH speed=LS bytes=5 symbols_expected=52 symbols_actual=52 cycles_expected=16640 cycles_actual=16640
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 340103: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[100]    MATCH expected=0xc2 actual_wire=0xc2 speed_exp=LS speed_actual=LS SOP_exp/actual=1/1 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 340103: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[101]    MATCH expected=0x75 actual_wire=0x75 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 340103: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[102]    MATCH expected=0xe1 actual_wire=0xe1 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 340103: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[103]    MATCH expected=0x69 actual_wire=0x69 speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
+UVM_INFO ../env/usb_phy_scb.sv(465) @ 340103: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[104]    MATCH expected=0x7f actual_wire=0x7f speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=1/1
+UVM_INFO ../serial_agent/usb_bfm_agent_config.sv(113) @ 340106: reporter [USB_BFM_CFG] USB speed configured: speed=2 bit_time_cycles=1
+UVM_INFO ../env/usb_phy_env_config.sv(149) @ 340106: reporter [USB_PHY_ENV_CFG] Common USB speed updated to 2
+UVM_INFO ../test/usb_phy_tx_random_test.sv(162) @ 340121: uvm_test_top [TX_RANDOM_SPEED] Selected packet speed=HS (2) after 0 idle clocks
+UVM_INFO ../test/usb_phy_tx_random_test.sv(240) @ 340121: uvm_test_top [TX_RANDOM_PACKET] packet=7/100 speed=HS length=50 first_delay=19 inter_byte_gap=0 SOF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340171: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 106: PHY_TXN ID=384 SPEED=2 DATA=0xaa VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340171: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=105 speed=HS data=0xaa SOP=1 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340171: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=105 SPEED=2 DATA=0xaa VALID=1 READY=1 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340251: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 107: PHY_TXN ID=385 SPEED=2 DATA=0x0f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340251: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=106 speed=HS data=0x0f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340251: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=106 SPEED=2 DATA=0x0f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340267: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 108: PHY_TXN ID=386 SPEED=2 DATA=0x17 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340267: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=107 speed=HS data=0x17 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340267: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=107 SPEED=2 DATA=0x17 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340283: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 109: PHY_TXN ID=387 SPEED=2 DATA=0x06 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340283: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=108 speed=HS data=0x06 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340283: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=108 SPEED=2 DATA=0x06 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340299: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 110: PHY_TXN ID=388 SPEED=2 DATA=0x15 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340299: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=109 speed=HS data=0x15 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340299: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=109 SPEED=2 DATA=0x15 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340315: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 111: PHY_TXN ID=389 SPEED=2 DATA=0x3b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340315: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=110 speed=HS data=0x3b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340315: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=110 SPEED=2 DATA=0x3b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340331: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 112: PHY_TXN ID=390 SPEED=2 DATA=0x69 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340331: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=111 speed=HS data=0x69 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340331: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=111 SPEED=2 DATA=0x69 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340347: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 113: PHY_TXN ID=391 SPEED=2 DATA=0xae VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340347: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=112 speed=HS data=0xae SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340347: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=112 SPEED=2 DATA=0xae VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340363: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 114: PHY_TXN ID=392 SPEED=2 DATA=0x3e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340363: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=113 speed=HS data=0x3e SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340363: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=113 SPEED=2 DATA=0x3e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340379: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 115: PHY_TXN ID=393 SPEED=2 DATA=0x94 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340379: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=114 speed=HS data=0x94 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340379: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=114 SPEED=2 DATA=0x94 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340395: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 116: PHY_TXN ID=394 SPEED=2 DATA=0x33 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340395: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=115 speed=HS data=0x33 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340395: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=115 SPEED=2 DATA=0x33 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340411: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 117: PHY_TXN ID=395 SPEED=2 DATA=0x19 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340411: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=116 speed=HS data=0x19 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340411: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=116 SPEED=2 DATA=0x19 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340427: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 118: PHY_TXN ID=396 SPEED=2 DATA=0x8f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340427: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=117 speed=HS data=0x8f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340427: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=117 SPEED=2 DATA=0x8f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340443: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 119: PHY_TXN ID=397 SPEED=2 DATA=0x73 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340443: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=118 speed=HS data=0x73 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340443: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=118 SPEED=2 DATA=0x73 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340459: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 120: PHY_TXN ID=398 SPEED=2 DATA=0x8b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340459: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=119 speed=HS data=0x8b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340459: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=119 SPEED=2 DATA=0x8b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340475: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 121: PHY_TXN ID=399 SPEED=2 DATA=0xa0 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340475: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=120 speed=HS data=0xa0 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340475: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=120 SPEED=2 DATA=0xa0 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340491: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 122: PHY_TXN ID=400 SPEED=2 DATA=0x6b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340491: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=121 speed=HS data=0x6b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340491: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=121 SPEED=2 DATA=0x6b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340507: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 123: PHY_TXN ID=401 SPEED=2 DATA=0xf6 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340507: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=122 speed=HS data=0xf6 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340507: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=122 SPEED=2 DATA=0xf6 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340523: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 124: PHY_TXN ID=402 SPEED=2 DATA=0x8f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340523: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=123 speed=HS data=0x8f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340523: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=123 SPEED=2 DATA=0x8f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340539: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 125: PHY_TXN ID=403 SPEED=2 DATA=0x11 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340539: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=124 speed=HS data=0x11 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340539: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=124 SPEED=2 DATA=0x11 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340555: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 126: PHY_TXN ID=404 SPEED=2 DATA=0x7e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340555: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=125 speed=HS data=0x7e SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340555: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=125 SPEED=2 DATA=0x7e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340571: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 127: PHY_TXN ID=405 SPEED=2 DATA=0x3f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340571: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=126 speed=HS data=0x3f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340571: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=126 SPEED=2 DATA=0x3f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340587: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 128: PHY_TXN ID=406 SPEED=2 DATA=0x3f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340587: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=127 speed=HS data=0x3f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340587: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=127 SPEED=2 DATA=0x3f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340603: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 129: PHY_TXN ID=407 SPEED=2 DATA=0xec VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340603: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=128 speed=HS data=0xec SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340603: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=128 SPEED=2 DATA=0xec VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340619: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 130: PHY_TXN ID=408 SPEED=2 DATA=0x49 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340619: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=129 speed=HS data=0x49 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340619: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=129 SPEED=2 DATA=0x49 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340635: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 131: PHY_TXN ID=409 SPEED=2 DATA=0x7e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340635: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=130 speed=HS data=0x7e SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340635: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=130 SPEED=2 DATA=0x7e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340651: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 132: PHY_TXN ID=410 SPEED=2 DATA=0x2f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340651: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=131 speed=HS data=0x2f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340651: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=131 SPEED=2 DATA=0x2f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340667: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 133: PHY_TXN ID=411 SPEED=2 DATA=0x8e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340667: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=132 speed=HS data=0x8e SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340667: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=132 SPEED=2 DATA=0x8e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340683: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 134: PHY_TXN ID=412 SPEED=2 DATA=0x86 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340683: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=133 speed=HS data=0x86 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340683: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=133 SPEED=2 DATA=0x86 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340699: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 135: PHY_TXN ID=413 SPEED=2 DATA=0x31 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340699: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=134 speed=HS data=0x31 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340699: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=134 SPEED=2 DATA=0x31 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340715: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 136: PHY_TXN ID=414 SPEED=2 DATA=0x6f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340715: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=135 speed=HS data=0x6f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340715: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=135 SPEED=2 DATA=0x6f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340731: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 137: PHY_TXN ID=415 SPEED=2 DATA=0xd3 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340731: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=136 speed=HS data=0xd3 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340731: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=136 SPEED=2 DATA=0xd3 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340747: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 138: PHY_TXN ID=416 SPEED=2 DATA=0xc7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340747: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=137 speed=HS data=0xc7 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340747: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=137 SPEED=2 DATA=0xc7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340763: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 139: PHY_TXN ID=417 SPEED=2 DATA=0xf1 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340763: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=138 speed=HS data=0xf1 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340763: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=138 SPEED=2 DATA=0xf1 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340779: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 140: PHY_TXN ID=418 SPEED=2 DATA=0xd3 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340779: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=139 speed=HS data=0xd3 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340779: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=139 SPEED=2 DATA=0xd3 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340811: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 141: PHY_TXN ID=419 SPEED=2 DATA=0x48 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340811: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=140 speed=HS data=0x48 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340811: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=140 SPEED=2 DATA=0x48 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(116) @ 340833: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] DUT TX terminated before accepted SIE EOP; partial SIE bytes=36. Check SIE byte cadence and TX underrun
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340843: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340843: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 142: PHY_TXN ID=420 SPEED=2 DATA=0x1b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340843: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=141 speed=HS data=0x1b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340843: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=141 SPEED=2 DATA=0x1b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340859: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340859: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 143: PHY_TXN ID=421 SPEED=2 DATA=0x0f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340859: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=142 speed=HS data=0x0f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340859: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=142 SPEED=2 DATA=0x0f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340875: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340875: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 144: PHY_TXN ID=422 SPEED=2 DATA=0x1d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340875: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=143 speed=HS data=0x1d SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340875: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=143 SPEED=2 DATA=0x1d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340891: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340891: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 145: PHY_TXN ID=423 SPEED=2 DATA=0x11 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340891: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=144 speed=HS data=0x11 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340891: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=144 SPEED=2 DATA=0x11 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340907: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340907: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 146: PHY_TXN ID=424 SPEED=2 DATA=0xfe VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340907: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=145 speed=HS data=0xfe SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340907: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=145 SPEED=2 DATA=0xfe VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340923: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340923: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 147: PHY_TXN ID=425 SPEED=2 DATA=0xe7 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340923: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=146 speed=HS data=0xe7 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340923: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=146 SPEED=2 DATA=0xe7 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340939: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340939: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 148: PHY_TXN ID=426 SPEED=2 DATA=0x4d VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340939: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=147 speed=HS data=0x4d SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340939: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=147 SPEED=2 DATA=0x4d VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340955: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340955: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 149: PHY_TXN ID=427 SPEED=2 DATA=0x07 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340955: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=148 speed=HS data=0x07 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340955: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=148 SPEED=2 DATA=0x07 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340971: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340971: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 150: PHY_TXN ID=428 SPEED=2 DATA=0x3f VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340971: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=149 speed=HS data=0x3f SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340971: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=149 SPEED=2 DATA=0x3f VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 340987: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 340987: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 151: PHY_TXN ID=429 SPEED=2 DATA=0xc5 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 340987: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=150 speed=HS data=0xc5 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 340987: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=150 SPEED=2 DATA=0xc5 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 341003: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 341003: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 152: PHY_TXN ID=430 SPEED=2 DATA=0x16 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 341003: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=151 speed=HS data=0x16 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 341003: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=151 SPEED=2 DATA=0x16 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 341019: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 341019: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 153: PHY_TXN ID=431 SPEED=2 DATA=0x0b VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 341019: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=152 speed=HS data=0x0b SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 341019: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=152 SPEED=2 DATA=0x0b VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 341035: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../apb_agent/phy_driver.sv(269) @ 341035: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 154: PHY_TXN ID=432 SPEED=2 DATA=0xe3 VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 341035: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=153 speed=HS data=0xe3 SOP=0 EOP=0 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 341035: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=153 SPEED=2 DATA=0xe3 VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_ERROR ../serial_agent/usb_slave_model.sv(273) @ 341051: uvm_test_top.env.usb_ag.tx_wire_checker [TX_WIRE] SIE byte without SOP
+UVM_INFO ../env/usb_phy_scb.sv(347) @ 341051: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=154 speed=HS data=0x2e SOP=0 EOP=1 SOF=0
+UVM_INFO ../env/usb_phy_scb.sv(436) @ 341051: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=154 SPEED=2 DATA=0x2e VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0 EB_OVF=0
+UVM_FATAL ../apb_agent/phy_driver.sv(242) @ 2341051: uvm_test_top.env.phy_ag.driver [PHY_DRV_TIMEOUT] TX never reached the bus
 
 --- UVM Report catcher Summary ---
 
@@ -1005,35 +1408,35 @@ Number of caught UVM_WARNING reports :    0
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  250
+UVM_INFO :  642
 UVM_WARNING :    0
-UVM_ERROR :    1
+UVM_ERROR :   15
 UVM_FATAL :    1
 ** Report counts by id
 [BASE_TEST]     4
 [PHY_AGENT]     4
-[PHY_DRV]    65
+[PHY_DRV]   155
 [PHY_DRV_TIMEOUT]     1
 [PHY_MON]     1
 [PHY_SEQUENCER]     1
 [RNTST]     1
 [TX_RANDOM]     1
-[TX_RANDOM_PACKET]     2
-[TX_RANDOM_SPEED]     2
-[TX_WIRE]     1
+[TX_RANDOM_PACKET]     7
+[TX_RANDOM_SPEED]     7
+[TX_WIRE]    15
 [USB_BFM_AGENT]     4
-[USB_BFM_CFG]     4
+[USB_BFM_CFG]     9
 [USB_BFM_DRV]     1
 [USB_BFM_MON]     2
 [USB_PHY_ENV]     4
-[USB_PHY_ENV_CFG]    12
+[USB_PHY_ENV_CFG]    17
 [USB_SCB]     1
-[USB_SCB_TX]    65
-[USB_TX_COMPARE]     8
-[USB_TX_SIE]    65
-[USB_TX_WIRE]     1
+[USB_SCB_TX]   155
+[USB_TX_COMPARE]   105
+[USB_TX_SIE]   155
+[USB_TX_WIRE]     6
 [UVMTOP]     2
-Simulation complete via $finish(1) at time 2008171 NS + 5
+Simulation complete via $finish(1) at time 2341051 NS + 5
 /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_report_object.svh:292     $finish;
 xcelium> exit
-TOOL:	xrun(64)	20.09-s009: Exiting on Dec 01, 2026 at 18:14:17 IST  (total: 00:00:13)
+TOOL:	xrun(64)	20.09-s009: Exiting on Dec 01, 2026 at 18:33:51 IST  (total: 00:00:14)

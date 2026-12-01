@@ -28,9 +28,16 @@ class usb_phy_tx_rand_packet_cfg extends uvm_object;
     first_delay_cycles inside {[0:20]};
   }
 
-  // phy_transaction.valid_gap_cycles is constrained to [0:10].
+  // The PHY has a direct SIE-to-PISO path and no TX byte FIFO.
+  // At HS, the 60 MHz SIE must provide one byte every 8 clocks.
+  // Any additional randomized inter-byte gap can starve the PISO and
+  // create an unintended mid-packet underrun. Keep the HS gap at zero.
+  // LS/FS have slower bit rates, so their legal idle gaps remain randomized.
   constraint c_inter_byte_gap {
-    inter_byte_gap_cycles inside {[0:10]};
+    if (speed == HS)
+      inter_byte_gap_cycles == 0;
+    else
+      inter_byte_gap_cycles inside {[0:10]};
   }
 
   constraint c_eop_se0_bits {
