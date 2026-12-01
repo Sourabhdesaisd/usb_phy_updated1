@@ -1,0 +1,188 @@
+
+#
+# Preferences
+#
+preferences set plugin-enable-svdatabrowser-new 1
+preferences set toolbar-Standard-Console {
+  usual
+  position -pos 1
+}
+preferences set toolbar-Search-Console {
+  usual
+  position -pos 2
+}
+preferences set toolbar-Standard-WaveWindow {
+  usual
+  position -pos 1
+}
+preferences set plugin-enable-groupscope 0
+preferences set sb-display-values 1
+preferences set plugin-enable-interleaveandcompare 0
+preferences set plugin-enable-waveformfrequencyplot 0
+preferences set savedlg-simulator ppe
+
+#
+# Databases
+#
+database require wave -search {
+	./wave.shm/wave.trn
+	/home/sgeuser119/Desktop/darshan/usb_phy_simulation/usb_phy_updated/usb_uvm/usb_uvm_uart_layout/sim/wave.shm/wave.trn
+}
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+#
+# Waveform windows
+#
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1920x977+-1+27}] != ""} {
+    window geometry "Waveform 1" 1920x977+-1+27
+}
+window target "Waveform 1" on
+waveform using {Waveform 1}
+waveform sidebar select designbrowser
+waveform set \
+    -primarycursor TimeA \
+    -signalnames name \
+    -signalwidth 175 \
+    -units ns \
+    -valuewidth 75
+waveform baseline set -time 0
+
+set id [waveform add -signals  {
+	{wave::top_tb.dut.LineState[1:0]}
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.RxActive
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.RxError
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.RxValid
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.analog_d_minus
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.analog_d_plus
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.analog_enable
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.analog_serial
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rx_sop
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rx_eop
+	} ]
+set id [waveform add -signals  {
+	{wave::top_tb.dut.DataOut[7:0]}
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dut_rx.line_k
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dut_rx.line_j
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dut_rx.line_se0
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dut_rx.line_se1
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.d_minus
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.d_plus
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.clk
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dm
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dp
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.recovered_bit_clk
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rst_n
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rx_align_err
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rx_bus_reset
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rx_eb_overflow
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rx_line_err
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rx_stuff_err
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rx_sync_err
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.sie_clk_en
+	} ]
+set id [waveform add -signals  {
+	{wave::top_tb.dut.sie_data[7:0]}
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.sie_eop
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.sie_ready
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.sie_sop
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.sie_valid
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.sof_packet
+	} ]
+set id [waveform add -signals  {
+	{wave::top_tb.dut.speed[1:0]}
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.tx_valid
+	} ]
+set id [waveform add -signals  {
+	{wave::top_tb.dut.usb_speed[1:0]}
+	} ]
+
+waveform xview limits 0 173101ns
+
+#
+# Waveform Window Links
+#
+
+#
+# Console windows
+#
+console set -windowname Console
+window geometry Console 600x250+0+0
+
+#
+# Layout selection
+#
