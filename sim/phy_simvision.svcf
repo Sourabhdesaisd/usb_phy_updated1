@@ -1,10 +1,10 @@
-# SimVision Command Script (Tue Dec 01 10:57:09 AM IST 2026)
+# SimVision Command Script (Wed Dec 02 10:16:05 AM IST 2026)
 #
 # Version 20.09.s009
 #
 # You can restore this configuration with:
 #
-#     simvision -input /home/sgeuser8/Desktop/usb_phy_updated/sim/phy_simvision.svcf
+#     simvision -input phy_simvision.svcf
 #
 
 
@@ -68,6 +68,7 @@ group clear 0 end
 
 group insert \
      wave::top_tb.dut.dut_tx.clk  \
+     wave::top_tb.dut.dut_tx.sie_clk_en  \
      wave::top_tb.dut.dut_tx.rst_n  \
      {wave::top_tb.dut.dut_tx.sie_data[7:0]}  \
      wave::top_tb.dut.dut_tx.sie_sop  \
@@ -176,7 +177,6 @@ set groupId0 [waveform add -groups TX_IN]
 
 
 set groupId0 [waveform add -groups TX_OUTPUT]
-waveform hierarchy collapse $groupId0
 
 set id [waveform add -cdivider divider]
 
@@ -218,7 +218,7 @@ set id [waveform add -signals  {
 	wave::top_tb.dut.RxActive
 	} ]
 
-waveform xview limits 0 194251ns
+waveform xview limits 339045ns 342033ns
 
 #
 # Waveform Window Links
