@@ -70,7 +70,6 @@ group insert \
     wave::top_tb.dut.dut_tx.sie_valid \
     wave::top_tb.dut.dut_tx.sof_packet \
     wave::top_tb.dut.dut_tx.usb_speed[1:0] \
-    wave::top_tb.dut.dut_tx.sie_ready \
     {### cdivider}
 group using TX_OUT
 group set -overlay 0
@@ -211,7 +210,7 @@ set id [waveform add -signals  {
 	wave::top_tb.dut.RxActive
 	} ]
 
-waveform xview limits 1983089ns 1998407ns
+waveform xview limits 6397229ns 6410514ns
 
 #
 # Waveform Window Links

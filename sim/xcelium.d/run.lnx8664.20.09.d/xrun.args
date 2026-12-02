@@ -1,0 +1,23 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-64bit
+-uvm
+-sv
+-access
++rwc
+-f
+filelist.f
+-top
+top_tb
++UVM_TESTNAME=usb_phy_tx_random_test
++USB_SPEED=3
++USB_FAULT=1
++RESET_CASE=0
++UVM_VERBOSITY=UVM_MEDIUM
+-seed
+1
++TX_RANDOM_PACKETS=100
+-l
+logs/usb_phy_tx_random_test_speed3_fault1_reset0_seed1.log

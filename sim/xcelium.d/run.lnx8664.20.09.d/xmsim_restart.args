@@ -1,0 +1,48 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-INPUT
+"@source /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl"
++USB_SPEED=3
++USB_FAULT=1
++RESET_CASE=0
++UVM_VERBOSITY=UVM_MEDIUM
++TX_RANDOM_PACKETS=100
++incdir+../rtl
++incdir+../apb_agent
++incdir+../serial_agent
++incdir+../env
++incdir+../test
++incdir+../test_pkg
+-uvmhome
+/tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d
+-sv_lib
+/tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/lib/64bit/libuvmpli.so
++UVM_TESTNAME=usb_phy_tx_random_test
+-MESSAGES
+-svseed
+1
+-sndynseed
+1
+-RUN
+-SV_LIB
+/tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/lib/64bit/libuvmdpi.so
++EMGRLOG
+logs/usb_phy_tx_random_test_speed3_fault1_reset0_seed1.log
+-XLSTIME
+1796188777
+-XLKEEP
+-XLMODE
+./xcelium.d/run.lnx8664.20.09.d
+-RUNMODE
+-CDSLIB
+./xcelium.d/run.lnx8664.20.09.d/cds.lib
+-HDLVAR
+./xcelium.d/run.lnx8664.20.09.d/hdl.var
+-XLNAME
+xrun
+-XLVERSION
+"TOOL:	xrun(64)	20.09-s009"
+-XLNAME
+./xcelium.d/run.lnx8664.20.09.d/compute-srv3.eda.atme.in_31259
