@@ -1,6 +1,4 @@
-module phy_top
-    import usb_phy_pkg::*;
-#(
+module phy_top #(
 	parameter int WIDTH      = 8,
     parameter int FIFO_DEPTH = 16,
     parameter int CLK_HZ            = 480_000_000,
@@ -31,8 +29,6 @@ module phy_top
 	// analog front end inputs to CDR block
    	input logic 			 analog_d_plus,
 	input logic 			 analog_d_minus,
-	input logic 			 analog_enable,
-	input logic 			 analog_serial,
 
 	// SIE <-> PHY interface 
     input  logic             sof_packet,     // HS: use 40-bit SOF EOP
@@ -132,17 +128,16 @@ module phy_top
 				.rx_eb_overflow(rx_eb_overflow)
 	);
 	//clock and data recovery block
-	usb2_cdr_top dut_cdr(
-    			.clk_sys			(clk),
-    			.rstn				(rst_n),
-    			.enable				(analog_enable),
-    			.speed				(speed),
-    			.rx_serial			(analog_serial),
-    			.dp					(analog_d_plus),
-    			.dm					(analog_d_minus),
-    			.dp_out				(d_plus),
-    			.dm_out				(d_minus),
-    			.recovered_bit_clk	(recovered_bit_clk)
+	usb_cdr_top #(.CLK_FREQ_HZ(CLK_HZ)) 
+		dut_cdr(
+    			.clk			(clk),
+    			.rst_n			(rst_n),
+    			.speed			(speed),
+    			.dp				(analog_d_plus),
+    			.dm				(analog_d_minus),
+    			.dp_out			(d_plus),
+    			.dm_out			(d_minus),
+    			.cdr_strobe	    (recovered_bit_clk)
     );
 	
 endmodule

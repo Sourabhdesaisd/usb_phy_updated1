@@ -1,23 +1,28 @@
-# USB 2.0 PHY UVM environment
+# USB PHY UVM for Xcelium: working draft
 
-This project retains the attached UART bench's folder structure. `apb_agent/` contains the USB SIE byte agent (the PHY has no APB port); `serial_agent/` contains the active USB line peer, `env/` contains top, scoreboard, wire oracle and coverage, `rtl/` contains supplied DUT plus interfaces, `test/` contains directed tests, `test_pkg/` contains the UVM package, and `sim/` contains Xcelium commands.
+This is an incomplete and uncompiled testbench, not a complete implementation of the supplied test plan. PHY-22 through PHY-25 are excluded from current scope. The remaining test entries also have known gaps; see `docs/testplan_traceability.csv` and `docs/TEST_COMMANDS.md`. No Xcelium simulation was run. Python is not used or included.
 
-The peer drives received SYNC/NRZI/stuffed payload/EOP through the resolved D+/D- analog front-end pins and separately listens to DUT TX pins. The TX oracle constructs symbols from accepted SIE handshakes, compares line symbols and duration, decodes bytes independently, then the scoreboard compares bytes and packet tags. On RX, expected bytes are published by the peer before it drives SYNC; the scoreboard checks actual DataOut and SOP/EOP and status events. See `SLAVE_MODEL_README.md` and `TESTPLAN.md`.
+From the `sim` directory:
 
-The updated RTL uses `usb_sie_clk_gen` to supply a 60 MHz SIE clock enable from the 480 MHz PHY clock. TX consumes SIE bytes on that enable and no longer uses a TX holding FIFO. The RX elastic buffer queues start, byte and end tokens and presents one SIE snapshot per enable. The RX monitor and scoreboard count each output byte once per SIE period; final packet errors arrive on the end token, after the final data byte. The supplied `phy_top` keeps `rx_eb_overflow` internal, so `top_tb` probes `dut.rx_eb_overflow` for verification. Normal runs leave `sie_clk_gate` high; the overflow test stalls the enable to verify dropped bytes, end status, and recovery.
+```sh
+make run TEST=usb_phy_tx_encoding_test USB_SPEED=1 SEED=1
+make run TEST=usb_phy_rx_valid_packet_test USB_SPEED=1 SEED=1
+make eb_unit
+make eb_sweep
+make cdr_unit
+```
 
-Run `make run TEST=usb_phy_elastic_buffer_test USB_SPEED=1` for one-, two-, and four-byte packets, or `make run TEST=usb_phy_elastic_overflow_test USB_SPEED=1` for an overflow and clean recovery packet. Both also support `USB_SPEED=0`. HS receive still requires a CDR path that is absent from the supplied RTL.
+Speed 0=LS, 1=FS, 2=HS. `make run` invokes Xcelium `xrun` and `check_log.sh` to reject missing UVM summaries or nonzero UVM errors/fatals. The unit targets require their corresponding pass markers. The shell script is only log checking; all stimulus and checkers are SystemVerilog. A clean log is not evidence of complete coverage.
 
-The first clean RX directed suite is `usb_phy_rx_directed_test`. Run `make run TEST=usb_phy_rx_directed_test USB_SPEED=1` for FS or set `USB_SPEED=0` for LS. It drives five scored peer packets: a single byte, a two-byte short packet, FF stuffing across bytes, alternating data, and a twelve-byte patterned packet. It exercises the accepted one-, two-, and three-bit FS/LS SE0 EOP durations. Each packet checks received byte count, SOP/EOP, and clean elastic-buffer status; the existing scoreboard compares every received byte and its tags.
+A working Cadence Xcelium installation with UVM support is required. Code has not been compiled with any HDL simulator and may need correction. The original RTL is included; HS receive discrepancies remain failures, not waived tests.
 
-Read `ANALYSIS.md` and `VERIFICATION_AUDIT.md` for the port contract, source traceability, design mismatches, AFE assumptions and sign-off gaps. Run from `sim/` with Cadence Xcelium and a UVM 1.2 compatible library (`make compile`, `make regression`). No suitable simulator is installed here: all test results remain Pending. The peer emits and checks HS line traffic and HS turnaround, and the wire checker verifies DUT HS TX. HS receive decoding remains unsupported in the supplied CDR. LS/FS external peer replay, randomized packet tests and interface assertions are included. The run scripts require this source tree layout.
+## Scoreboard messages
 
-## Directed and fault regression
+At the end of a test, the scoreboard prints packet totals, packet byte counts, and each comparable byte's expected value, actual value, and MATCH/MISMATCH for SIE TX, decoded wire TX, and SIE RX. Messages are emitted from the UVM check phase. If a packet or length is missing, the existing UVM error is reported; no data comparison is fabricated. To suppress byte-level information for large runs while keeping packet totals and error checks, add `XRUN_FLAGS=+SCB_BYTES=0` to the make command.
 
-Run from `sim/`: `make run TEST=usb_phy_tx_corner_test USB_SPEED=2` checks single and long packets, trailing and across-byte stuffing, every wire symbol, decoded bytes and the HS forty-symbol SOF EOP. Run `make run TEST=usb_phy_rx_directed_test USB_SPEED=1` for five clean scored FS packets, or `make run TEST=usb_phy_rx_error_corner_test USB_SPEED=1` for short/overlong SYNC and mid-packet SE1 followed by scored recovery; use `USB_SPEED=0` for LS. `make regression` registers these with the existing reset, alignment, stuffing, long SE0, underrun, overflow, turnaround, speed-switch and random cases. All simulation results remain pending until Xcelium is run.
+```sh
+make run TEST=usb_phy_tx_encoding_test USB_SPEED=1 SEED=1
+make run TEST=usb_phy_tx_encoding_test USB_SPEED=1 SEED=1 XRUN_FLAGS=+SCB_BYTES=0
+```
 
-The peer's optional `sync_alt_symbols` and `inject_se1_after_byte` controls reside in the same `serial_agent/usb_slave_model.sv`. The supplied HS CDR has no receive strobe, so only TX and peer line generation can be checked at HS. This is digital PHY byte/line verification; USB token PID and CRC policy and analog electrical compliance are outside the implemented top.
-
-## Transaction logs
-
-Default `UVM_MEDIUM` verbosity prints `USB_PEER_PACKET` / `USB_PEER_DATA` for intended device data, `USB_RX_EXPECT` for the queued receive oracle, `USB_TX_SIE` for bytes accepted by the PHY transmitter, and `USB_SLAVE_SENT` for bytes scheduled by the peer. `USB_TX_COMPARE` and `USB_RX_COMPARE` print every expected and actual byte with `MATCH` or `MISMATCH`, speed, SOP and EOP. `USB_RX_UNSCORED` labels fault stimulus for which no expected byte was supplied. `USB_RX_STATUS` prints observed flags and configured error expectations. `USB_TX_WIRE` reports packet-level timing and line-symbol match results; symbol mismatches also produce `UVM_ERROR` with the symbol index and expected/actual D+/D− levels. Logs are event-based, so there is no per-system-clock message flood. In `sim/`, use `make run TEST=usb_phy_full_path_test USB_SPEED=1 UVM_VERBOSITY=UVM_MEDIUM`; inspect `logs/*.log` and search for `USB_TX_COMPARE|USB_RX_COMPARE|MISMATCH|UVM_ERROR`. No simulator was available here, so these messages have not yet been observed in a run.
+This update adds scoreboard information only. It does not claim complete implementation of all plan scenarios. The user reported that the preceding version's FS TX encoding command ran with no errors; this modified version has not been compiled or simulated here.

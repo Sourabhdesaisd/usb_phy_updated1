@@ -1,228 +1,38 @@
-
-#===========================================================
-# USB 2.0 PHY UVM Testbench - Xcelium Makefile
-#===========================================================
-
-# Simulator
-XRUN        ?= xrun
-TOP         ?= top_tb
-FILELIST    ?= filelist.f
-
-# UVM test selection
-TEST        ?= usb_phy_full_path_test
-
-# USB speed:
-# 0 = Low Speed
-# 1 = Full Speed
-# 2 = High Speed
-USB_SPEED   ?= 1
-
-# Simulation control
-SEED        ?= 1
-FAULT       ?= 1
-RESET_CASE  ?= 0
-UVM_VERBOSITY ?= UVM_MEDIUM
-
-# New standalone constrained-random TX / loopback controls.
-RANDOM_USB_SPEED ?= 3
-TX_RANDOM_PACKETS ?= 100
-LOOPBACK_RANDOM_PACKETS ?= 25
-RANDOM_RUNS ?= 10
-EXTRA_ARGS ?=
-
-# Output directories
-LOG_DIR     ?= logs
-WORK_DIR    ?= xcelium_work
-
-# Log file
-LOG_FILE    = $(LOG_DIR)/$(TEST)_speed$(USB_SPEED)_fault$(FAULT)_reset$(RESET_CASE)_seed$(SEED).log
-
-# Xcelium options
-XRUN_FLAGS  = -64bit -uvm -sv -access +rwc
-
-# Runtime arguments
-RUN_ARGS    = +UVM_TESTNAME=$(TEST) \
-              +USB_SPEED=$(USB_SPEED) \
-              +USB_FAULT=$(FAULT) \
-              +RESET_CASE=$(RESET_CASE) \
-              +UVM_VERBOSITY=$(UVM_VERBOSITY) \
-              -seed $(SEED) \
-              $(EXTRA_ARGS)
-
-.PHONY: all run compile ls fs hs regression random_tx random_loopback random_regression clean help
-
-# Default target
-all: run
-
-#-----------------------------------------------------------
-# Run selected test at selected speed
-# Example:
-# make run TEST=usb_phy_base_test USB_SPEED=1 SEED=10
-#-----------------------------------------------------------
+XRUN ?= xrun
+TEST ?= usb_phy_tx_test
+USB_SPEED ?= 1
+SEED ?= 1
+PACKETS ?= 500
+XRUN_FLAGS ?=
+LOG ?= $(TEST)_speed$(USB_SPEED)_seed$(SEED).log
+EB_LOG ?= eb_model.log
+.PHONY: run clean eb_unit eb_model eb_sweep cdr_unit
 run:
-	@mkdir -p $(LOG_DIR)
-	@echo "=================================================="
-	@echo " USB 2.0 PHY UVM Simulation"
-	@echo " Test       : $(TEST)"
-	@echo " USB Speed  : $(USB_SPEED)"
-	@echo " Seed       : $(SEED)"
-	@echo " Log        : $(LOG_FILE)"
-	@echo "=================================================="
-	$(XRUN) $(XRUN_FLAGS) -f $(FILELIST) -top $(TOP) \
-		$(RUN_ARGS) -l $(LOG_FILE)
+	$(XRUN) -64bit -uvm -sv -timescale 1ps/1fs -f files.f -top top_tb \
+	  +UVM_TESTNAME=$(TEST) +USB_SPEED=$(USB_SPEED) +PACKETS=$(PACKETS) \
+	  -svseed $(SEED) -access +rwc $(XRUN_FLAGS) -l $(LOG)
+	./check_log.sh $(LOG) UVM
 
-#-----------------------------------------------------------
-# Speed-specific targets
-#-----------------------------------------------------------
-ls:
-	$(MAKE) run USB_SPEED=0
+eb_unit:
+	$(XRUN) -64bit -sv -timescale 1ps/1fs ../rtl/usb_elbuffer.sv ../unit/eb_overflow_tb.sv -top eb_overflow_tb -l eb_unit.log
+	./check_log.sh eb_unit.log EB_OVERFLOW_UNIT_PASS
 
-fs:
-	$(MAKE) run USB_SPEED=1
+eb_model:
+	$(XRUN) -64bit -sv ../rtl/usb_elbuffer.sv ../unit/eb_model_tb.sv -top eb_model_tb $(XRUN_FLAGS) -l $(EB_LOG)
+	./check_log.sh $(EB_LOG) EB_MODEL_UNIT_PASS
 
-hs:
-	$(MAKE) run USB_SPEED=2
+eb_sweep:
+	@set -e; for depth in 8 16 32; do \
+	  for prefill in 1 2 4; do \
+	    if [ $$prefill -lt $$((depth - 1)) ]; then \
+	      $(MAKE) eb_model XRUN_FLAGS="+define+EB_TEST_DEPTH=$$depth +define+EB_TEST_PREFILL=$$prefill" EB_LOG="eb_model_depth$${depth}_prefill$${prefill}.log"; \
+	    fi; \
+	  done; \
+	done
 
-#-----------------------------------------------------------
-# Basic regression: run the selected test at all speeds
-# Each speed gets a separate log file.
-#-----------------------------------------------------------
-regression:
-	$(MAKE) run TEST=usb_phy_reset_test USB_SPEED=0 RESET_CASE=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_reset_test USB_SPEED=1 RESET_CASE=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_reset_test USB_SPEED=2 RESET_CASE=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_full_path_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_full_path_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_full_path_test USB_SPEED=2 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_tx_corner_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_tx_corner_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_tx_corner_test USB_SPEED=2 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_rx_directed_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_rx_directed_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_rx_error_corner_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_rx_error_corner_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_hs_peer_test USB_SPEED=2 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_peer_replay_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_peer_replay_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_random_path_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_random_path_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_random_path_test USB_SPEED=2 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_back_to_back_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_back_to_back_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_back_to_back_test USB_SPEED=2 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_speed_switch_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_cdr_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_cdr_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_alignment_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_alignment_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_underrun_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_underrun_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_underrun_test USB_SPEED=2 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_reset_test USB_SPEED=0 RESET_CASE=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_reset_test USB_SPEED=1 RESET_CASE=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_reset_test USB_SPEED=2 RESET_CASE=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_reset_test USB_SPEED=0 RESET_CASE=2 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_reset_test USB_SPEED=1 RESET_CASE=2 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_slave_turnaround_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_slave_turnaround_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_fault_test USB_SPEED=0 SEED=$(SEED) FAULT=1
-	$(MAKE) run TEST=usb_phy_fault_test USB_SPEED=1 SEED=$(SEED) FAULT=1
-	$(MAKE) run TEST=usb_phy_fault_test USB_SPEED=0 SEED=$(SEED) FAULT=2
-	$(MAKE) run TEST=usb_phy_fault_test USB_SPEED=1 SEED=$(SEED) FAULT=2
-	$(MAKE) run TEST=usb_phy_fault_test USB_SPEED=0 SEED=$(SEED) FAULT=3
-	$(MAKE) run TEST=usb_phy_fault_test USB_SPEED=1 SEED=$(SEED) FAULT=3
-	$(MAKE) run TEST=usb_phy_fault_test USB_SPEED=0 SEED=$(SEED) FAULT=4
-	$(MAKE) run TEST=usb_phy_fault_test USB_SPEED=1 SEED=$(SEED) FAULT=4
-	$(MAKE) run TEST=usb_phy_elastic_buffer_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_elastic_buffer_test USB_SPEED=1 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_elastic_overflow_test USB_SPEED=0 SEED=$(SEED)
-	$(MAKE) run TEST=usb_phy_elastic_overflow_test USB_SPEED=1 SEED=$(SEED)
+cdr_unit:
+	$(XRUN) -64bit -sv ../rtl/pkg.sv ../rtl/bit_enable.sv ../rtl/phase_acc.sv ../rtl/over.sv ../rtl/sync_deglitch.sv ../rtl/ls_fs_top.sv ../rtl/hs.sv ../rtl/top_ls_fs_hs.sv ../unit/cdr_v8_tb.sv -top cdr_v8_tb -l cdr_unit.log
+	./check_log.sh cdr_unit.log CDR_V8_UNIT_PASS
 
-#-----------------------------------------------------------
-# New standalone constrained-random TX test.
-# The UVM test randomizes speed independently for every packet and
-# changes speed only after the previous packet/bus activity is idle.
-# USB_SPEED=3 sets a randomized initial speed in top_tb.
-#-----------------------------------------------------------
-random_tx:
-	$(MAKE) run TEST=usb_phy_tx_random_test \
-		USB_SPEED=$(RANDOM_USB_SPEED) SEED=$(SEED) \
-		EXTRA_ARGS="+TX_RANDOM_PACKETS=$(TX_RANDOM_PACKETS)"
-
-#-----------------------------------------------------------
-# New standalone constrained-random external-peer loopback.
-# DUT TX is decoded at the pins; the peer replays those actual bytes to RX.
-#-----------------------------------------------------------
-random_loopback:
-	$(MAKE) run TEST=usb_phy_loopback_random_test \
-		USB_SPEED=$(RANDOM_USB_SPEED) SEED=$(SEED) \
-		EXTRA_ARGS="+LOOPBACK_RANDOM_PACKETS=$(LOOPBACK_RANDOM_PACKETS)"
-
-#-----------------------------------------------------------
-# Run only the two new random tests. Generate and save independent seeds.
-# Within each simulation, every packet independently randomizes its speed
-# (LS/FS/HS), payload and packet timing. Adjacent packets use different speeds.
-#-----------------------------------------------------------
-random_regression:
-	@mkdir -p $(LOG_DIR)
-	@set +e; \
-	seed_file="$(LOG_DIR)/tx_loopback_random_seeds_$$(date +%Y%m%d_%H%M%S).txt"; \
-	: > "$$seed_file"; \
-	status=0; \
-	run_idx=1; \
-	while [ $$run_idx -le $(RANDOM_RUNS) ]; do \
-	  tx_seed=$$(od -An -N4 -tu4 /dev/urandom | tr -d ' '); \
-	  tx_seed=$$((tx_seed & 2147483647)); \
-	  lb_seed=$$(od -An -N4 -tu4 /dev/urandom | tr -d ' '); \
-	  lb_seed=$$((lb_seed & 2147483647)); \
-	  echo "RUN=$$run_idx TX_SEED=$$tx_seed LOOPBACK_SEED=$$lb_seed USB_SPEED=RANDOM" | tee -a "$$seed_file"; \
-	  $(MAKE) --no-print-directory random_tx SEED=$$tx_seed || status=1; \
-	  $(MAKE) --no-print-directory random_loopback SEED=$$lb_seed || status=1; \
-	  run_idx=$$((run_idx + 1)); \
-	done; \
-	echo "Random seed schedule: $$seed_file"; \
-	exit $$status
-
-#-----------------------------------------------------------
-# Optional compile-only target
-# - Use this only with the Xcelium elaboration flow.
-#-----------------------------------------------------------
-compile:
-	@mkdir -p $(LOG_DIR)
-	$(XRUN) $(XRUN_FLAGS) -f $(FILELIST) -top $(TOP) \
-		-elaborate -l $(LOG_DIR)/elaborate.log
-
-#-----------------------------------------------------------
-# Clean generated simulation files
-#-----------------------------------------------------------
 clean:
-	rm -rf xcelium.d INCA_libs $(WORK_DIR) *.history
-	rm -rf $(LOG_DIR)
-	rm -f *.key *.log *.diag
-
-#-----------------------------------------------------------
-# Help
-#-----------------------------------------------------------
-help:
-	@echo "USB 2.0 PHY UVM Makefile targets:"
-	@echo "  make run                 Run default test at FS"
-	@echo "  make ls                  Run at Low Speed"
-	@echo "  make fs                  Run at Full Speed"
-	@echo "  make hs                  Run at High Speed"
-	@echo "  make regression          Run existing directed regression"
-	@echo "  make random_tx           Run new constrained-random TX test (random speed by default)"
-	@echo "  make random_loopback     Run new constrained-random TX-to-peer-to-RX loopback test"
-	@echo "  make random_regression   Run only the two new random tests for RANDOM_RUNS iterations"
-	@echo "  make compile             Elaborate the design"
-	@echo "  make clean               Remove generated files"
-	@echo ""
-	@echo "Variables:"
-	@echo "  TEST=usb_phy_base_test"
-	@echo "  USB_SPEED=0|1|2|3 (3 selects random LS/FS/HS once in top_tb)"
-	@echo "  SEED=1"
-	@echo "  UVM_VERBOSITY=UVM_MEDIUM"
-	@echo "  RANDOM_USB_SPEED=3 (3=random LS/FS/HS, selected once by top_tb)"
-	@echo "  TX_RANDOM_PACKETS=100"
-	@echo "  LOOPBACK_RANDOM_PACKETS=25"
-	@echo "  RANDOM_RUNS=10"
-
+	rm -rf xcelium.d xrun.log xrun.history xrun.key waves.shm

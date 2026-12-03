@@ -15,6 +15,13 @@
 //     eop_done releases it.  The next packet may start any time after that.
 //   * SYNC + DATA + (stuff) + EOP are therefore back-to-back symbols,
 //     one per bit time, with no idle symbol inside a packet.
+//   * TX underrun (USB 2.0 8.6.4), FS/LS: the SIE has no next byte at a byte
+//     boundary and the current byte had no sie_eop.  The PISO then sends
+//     ABORT_ONES NRZ '1's with serial_nostuff = 1 (the stuffer inserts no '0'),
+//     i.e. a bit-stuff violation, followed by the normal EOP.  The protocol
+//     layer aborts a packet it cannot reproduce by simply stopping sie_valid
+//     without sie_eop.  HS: unchanged (normal EOP); the protocol layer
+//     complements the CRC16.  No port of this module changed.
 //
 //  No holding register: the SIE drives the PISO directly (clk = 480 MHz,
 //  SIE runs on clk/8 = 60 MHz).
@@ -56,7 +63,7 @@ module phy_tx_top
     logic             tx_underrun;
     logic             piso_pop;
     logic             sie_ready_hold;
-    logic serial_out, serial_valid, serial_sop, serial_last;
+    logic serial_out, serial_valid, serial_sop, serial_last, serial_nostuff;
     logic stuff_ready;
     logic stuffed_bit, stuffed_valid, stuffed_sop, stuffed_last;
     logic nrzi_bit, nrzi_valid, nrzi_last;
@@ -100,6 +107,7 @@ module phy_tx_top
 			   .serial_valid(serial_valid),
         	   .serial_sop	(serial_sop), 
 			   .serial_last	(serial_last),
+			   .serial_nostuff(serial_nostuff),
         	   .busy		(tx_busy), 
 			   .underrun	(tx_underrun)
     );
@@ -112,6 +120,7 @@ module phy_tx_top
 			   .bit_in_valid	(serial_valid),
         	   .bit_in_sop		(serial_sop), 
 			   .bit_in_last		(serial_last),
+			   .bit_in_nostuff	(serial_nostuff),
         	   .bit_in_ready	(stuff_ready),
         	   .bit_out			(stuffed_bit), 
 			   .bit_out_valid	(stuffed_valid),
@@ -184,5 +193,6 @@ module phy_tx_top
 		endcase
 	end
 endmodule
+
 
 

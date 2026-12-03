@@ -2,6 +2,7 @@
 //
 // Packet sequencer + parallel-in/serial-out.
 //   IDLE -> SYNC -> DATA -> HOLD -> IDLE
+//                        -> ABORT -> HOLD          (FS/LS underrun, USB 2.0 8.6.4)
 //
 //  * Starts only on a bit_tick, when the FIFO head is a SOP byte.
 //  * SYNC (NRZ, LSB first, then NRZI-encoded downstream):
@@ -11,16 +12,30 @@
 //    bubble.  The only thing that may pause the PISO is the bit stuffer
 //    (stuff_ready = 0 while a stuffed '0' is being inserted).
 //  * serial_sop  : tags the first SYNC bit
-//    serial_last : tags the last real data bit of the packet
+//    serial_last : tags the last bit of the packet before the EOP
+//                  (last real data bit, or last ABORT bit)
 //  * After the last bit the PISO goes to HOLD and stays there until the
 //    downstream EOP generator reports eop_done.  Nothing new can start
 //    while the EOP is on the line.
-//  * Underrun (FIFO empty / next byte is a SOP at a byte boundary and the
-//    current byte was not flagged EOP) -> packet is terminated cleanly at
-//    that byte boundary and 'underrun' pulses.
+//  * Underrun: at a byte boundary the current byte is not flagged EOP and the
+//    SIE has no next byte (FIFO empty, or the next head is already a new SOP).
+//    'underrun' pulses for 1 clk and the packet is terminated:
+//      FS / LS : ABORT (USB 2.0 8.6.4): ABORT_ONES (>= 7) NRZ '1's are sent with
+//                serial_nostuff = 1, so the bit stuffer does NOT insert a '0'.
+//                The line holds one level for ABORT_ONES bit times = a bit-stuff
+//                violation; the normal EOP (SE0 SE0 J) follows the last '1'.
+//                The receiver sees the complete bytes sent so far, then the
+//                violation, and must discard the packet.
+//      HS      : unchanged: the packet ends at the byte boundary with the normal
+//                EOP.  The HS abort of 8.6.4 (complemented CRC16) belongs to the
+//                protocol layer, which owns the CRC.
+//    How the protocol layer aborts a packet on purpose (for example a
+//    retransmission it cannot reproduce): it simply stops presenting bytes
+//    (sie_valid = 0) after the last byte it has, without sie_eop on that byte.
 module usb_piso
 #(
-    parameter int WIDTH = 8
+    parameter int WIDTH      = 8,
+    parameter int ABORT_ONES = 8     // FS/LS underrun: raw '1's sent (values < 7 are raised to 7)
 )(
     input  logic             clk,
     input  logic             rst_n,
@@ -32,7 +47,7 @@ module usb_piso
     input  logic [WIDTH-1:0] fifo_data,
     input  logic             fifo_sop,
     input  logic             fifo_eop,
-    output logic             fifo_pop,        // 1-clk 
+    output logic             fifo_pop,        // 1-clk
 
     // bit stuffer / EOP generator handshake
     input  logic             stuff_ready,     // 0 = stuffer inserting a 0
@@ -43,37 +58,45 @@ module usb_piso
     output logic             serial_valid,
     output logic             serial_sop,
     output logic             serial_last,
+    output logic             serial_nostuff,  // NEW: bit is not counted / stuffed by the bit stuffer
 
     output logic             busy,
     output logic             underrun
 );
-    typedef enum logic [1:0] { IDLE, SYNC, DATA, HOLD } state_t;
+    typedef enum logic [2:0] { IDLE, SYNC, DATA, ABORT, HOLD } state_t;
     state_t state;
 
     localparam int CNT_W = $clog2(WIDTH);
+    localparam int AB_N  = (ABORT_ONES < 7) ? 7 : ABORT_ONES;   // at least 7 ones = violation
+    localparam int AB_W  = $clog2(AB_N);
 
     logic [5:0]       sync_cnt;
     logic [5:0]       sync_len;
     logic [WIDTH-1:0] sh;
     logic [CNT_W-1:0] bit_cnt;
     logic             cur_last;
+    logic [AB_W-1:0]  ab_cnt;
 
-    logic byte_end, adv, no_next;
+    logic byte_end, adv, no_next, go_abort, ab_end;
 
     assign sync_len = (usb_speed == HS) ? 6'd32 : 6'd8;
     assign byte_end = (bit_cnt == CNT_W'(WIDTH-1));
     assign adv      = bit_tick && stuff_ready;
     // current byte is the last one of the packet, or the SIE ran dry
     assign no_next  = cur_last || !fifo_valid || fifo_sop;
+    // the SIE ran dry (not a normal end): FS/LS abort with a bit-stuff violation
+    assign go_abort = !cur_last && (usb_speed != HS);
+    assign ab_end   = (ab_cnt == AB_W'(AB_N-1));
 
     assign busy = (state != IDLE);
 
     //---------------- combinational serial outputs ----------------
     always_comb begin
-        serial_out   = 1'b0;
-        serial_valid = 1'b0;
-        serial_sop   = 1'b0;
-        serial_last  = 1'b0;
+        serial_out     = 1'b0;
+        serial_valid   = 1'b0;
+        serial_sop     = 1'b0;
+        serial_last    = 1'b0;
+        serial_nostuff = 1'b0;
         unique case (state)
             SYNC: begin
                 serial_valid = 1'b1;
@@ -83,7 +106,14 @@ module usb_piso
             DATA: begin
                 serial_valid = 1'b1;
                 serial_out   = sh[0];
-                serial_last  = byte_end && no_next;
+                // on an FS/LS underrun the EOP comes after the ABORT bits, not here
+                serial_last  = byte_end && no_next && !go_abort;
+            end
+            ABORT: begin
+                serial_valid   = 1'b1;
+                serial_out     = 1'b1;                         // NRZ 1 = no transition
+                serial_nostuff = 1'b1;                         // no stuffed 0 -> violation
+                serial_last    = ab_end;                       // EOP follows the last one
             end
             default: ;
         endcase
@@ -106,6 +136,7 @@ module usb_piso
             sh       <= '0;
             bit_cnt  <= '0;
             cur_last <= 1'b0;
+            ab_cnt   <= '0;
             underrun <= 1'b0;
         end else begin
             underrun <= 1'b0;
@@ -137,7 +168,11 @@ module usb_piso
                         if (byte_end) begin
                             if (no_next) begin
                                 underrun <= !cur_last;
-                                state    <= HOLD;      // last bit consumed
+                                if (go_abort) begin
+                                    ab_cnt <= '0;
+                                    state  <= ABORT;   // FS/LS underrun: send the violation
+                                end else
+                                    state  <= HOLD;    // last bit consumed
                             end else begin
                                 sh       <= fifo_data;
                                 cur_last <= fifo_eop;
@@ -146,8 +181,17 @@ module usb_piso
                         end
                     end
 
+                    ABORT: if (stuff_ready) begin
+                        if (ab_end)
+                            state  <= HOLD;            // last '1' consumed, EOP follows
+                        else
+                            ab_cnt <= ab_cnt + 1'b1;
+                    end
+
                     HOLD: if (eop_done)
                         state <= IDLE;
+
+                    default: state <= IDLE;
                 endcase
             end
         end
